@@ -123,9 +123,23 @@ section.block{padding:72px 0 8px}
 .card .ph img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.16));transition:transform .35s}
 .card:hover .ph img{transform:scale(1.04)}
 .card .ph .noimg{color:var(--muted);font-size:.85rem}
-.badge{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
-.badge.sale{color:#fff;background:var(--sale);border-color:var(--sale)}
-.badge.sold{color:#fff;background:var(--sold);border-color:var(--sold)}
+.badge{position:absolute;z-index:3;top:10px;left:10px;box-shadow:0 1px 3px rgba(0,0,0,.15);font-size:.7rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.badge.disp{color:#fff;background:var(--ok);border-color:var(--ok)}
+.badge.nodisp{color:#fff;background:var(--sold);border-color:var(--sold)}
+.badge.alm{color:#fff;background:var(--gold);border-color:var(--gold)}
+.ph img{z-index:1}
+.fav{position:absolute;z-index:4;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);display:grid;place-items:center;cursor:pointer;color:var(--muted);transition:transform .15s,color .15s;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fav:hover{transform:scale(1.1);color:#c0392b}
+.fav.on{color:#c0392b;border-color:#e8b4ad}
+.fav svg{width:18px;height:18px}
+.fav.on svg path{fill:currentColor}
+.list .fav{width:30px;height:30px;top:5px;right:5px}
+.list .fav svg{width:15px;height:15px}
+.favbtn{display:inline-flex;align-items:center;gap:8px}
+.favbtn.on{border-color:#e8b4ad;color:#c0392b}
+.favbtn.on svg path{fill:currentColor}
+nav.main a .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--gold-2);color:#1c1f22;font-size:.72rem;font-weight:700}
+nav.main a .cnt:empty{display:none}
 .card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card .kicker{font-size:.72rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600}
 .card h3{font:600 1.28rem/1.18 var(--serif);margin:0}
@@ -135,7 +149,7 @@ section.block{padding:72px 0 8px}
 .list .grid{grid-template-columns:1fr;gap:10px}
 .list .card{flex-direction:row}
 .list .card .ph{aspect-ratio:auto;width:170px;min-height:110px;flex:none;padding:10px}
-.list .badge{font-size:.58rem;top:6px;left:6px;padding:3px 7px}
+.list .badge{font-size:.58rem;top:6px;left:6px;padding:3px 7px;max-width:calc(100% - 44px);white-space:nowrap}
 .list .card .tx{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:22px}
 .list .card h3{min-width:220px}
 .list .card .foot{margin:0 0 0 auto;padding:0;gap:16px}
@@ -269,6 +283,7 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
     <nav class="main" id="nav">
       <a href="#/" data-r="inicio">Inicio</a>
       <a href="#/catalogo" data-r="catalogo">Catálogo</a>
+      <a href="#/favoritas" data-r="favoritas" aria-label="Favoritas">♥ Favoritas<span class="cnt" id="favN"></span></a>
       <a href="#/coleccion" data-r="coleccion">La colección</a>
       <a href="#/contacto" data-r="contacto" id="navContacto">Contacto</a>
     </nav>
@@ -348,7 +363,43 @@ function titulo(p){
 }
 function subtitulo(p){ return [p.pais, p.gobernante].filter(Boolean).join(' · '); }
 function familia(p){ const t = norm(p.tipo); return t.startsWith('moneda') ? 'Monedas' : t.startsWith('medalla') ? 'Medallas' : t.startsWith('billete') ? 'Billetes' : 'Otras piezas'; }
-const ESTADO_TXT = {'disponible':'En colección','en venta':'En venta','vendido':'Vendida'};
+// Estados (claves internas del catálogo) → etiqueta que ve el visitante
+const ESTADO_TXT = {'en venta':'Disponible','vendido':'No disponible','disponible':'Almacenada'};
+const ESTADO_CLS = {'en venta':'disp','vendido':'nodisp','disponible':'alm'};
+/* ---------- Favoritas (se guardan en el navegador de cada visitante) ---------- */
+const Fav = {
+  get(){ try{ return new Set(JSON.parse(localStorage.getItem('cn-favoritas') || '[]')); }catch{ return new Set(); } },
+  tiene(id){ return this.get().has(id); },
+  alternar(id){
+    const f = this.get(); const on = !f.has(id); on ? f.add(id) : f.delete(id);
+    try{ localStorage.setItem('cn-favoritas', JSON.stringify([...f])); }catch{}
+    this.pintarContador(); return on;
+  },
+  pintarContador(){ const n = [...this.get()].filter(id => BYID.has(id)).length; const e = $('#favN'); if (e) e.textContent = n || ''; }
+};
+const CORAZON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.8 1.2 5.2 3 1.4-1.8 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+function botonFav(p){ const on = Fav.tiene(p.id); return `<button type="button" class="fav ${on ? 'on' : ''}" data-fav="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Quitar de favoritas' : 'Añadir a favoritas'}" title="${on ? 'Quitar de favoritas' : 'Añadir a favoritas'}">${CORAZON}</button>`; }
+// Un clic en cualquier corazón (tarjeta o ficha) marca o desmarca la pieza sin abrirla
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fav]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = +b.dataset.fav, on = Fav.alternar(id);
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); x.setAttribute('aria-label', on ? 'Quitar de favoritas' : 'Añadir a favoritas'); x.title = x.getAttribute('aria-label'); const t = x.querySelector('.favtxt'); if (t) t.textContent = on ? 'En favoritas' : 'Añadir a favoritas'; });
+  toast(on ? '♥ Añadida a favoritas' : 'Quitada de favoritas');
+  if (!on && ruta().parts[0] === 'favoritas') pintar(false);
+}, true);
+/** Año numérico a partir del texto del año: «1868», «1.868», «1/1/1868», «1868-1870», «440 a. C.», «s. XVI» */
+function anioDe(t){
+  if (typeof t === 'number') return t;
+  let s = String(t || '').trim(); if (!s) return null;
+  s = s.replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2');
+  const ac = /a\.?\s*c\.?|\bac\b|antes de cristo/i.test(s) && !/d\.?\s*c\.?/i.test(s);
+  const m = s.match(/\d{4}/) || s.match(/\d{3}/) || s.match(/\d{1,2}(?![\d\/])/);
+  if (m){ let n = parseInt(m[0], 10); return ac ? -n : n; }
+  const ROM = {I:1,V:5,X:10,L:50,C:100}, r = s.match(/s(?:iglo|\.)?\s*([IVXLC]+)/i);
+  if (r){ let v = 0, prev = 0; for (const ch of r[1].toUpperCase().split('').reverse()){ const x = ROM[ch]; v += x < prev ? -x : x; prev = Math.max(prev, x); } const n = (v - 1) * 100 + 50; return ac ? -n : n; }
+  return null;
+}
 function siglo(n){
   if (n == null) return '';
   const a = n < 0 ? Math.floor((-n - 1)/100) + 1 : Math.floor((n - 1)/100) + 1;
@@ -359,13 +410,13 @@ function ordenTipo(t){ const i = (CFG.ordenTipos || []).indexOf(t); return i < 0
 function ordenSub(p){ const l = (CFG.ordenSubgrupos || {})[p.tipo] || []; const i = l.indexOf(p.subgrupo); return i < 0 ? 999 : i; }
 function cmpTxt(a,b){ return String(a || '￿').localeCompare(String(b || '￿'), 'es', {numeric:true}); }
 function img(p, cls=''){ return p.mini ? `<img class="${cls}" src="${esc(p.mini)}" alt="${esc(titulo(p) + ' — ' + subtitulo(p))}" loading="lazy" decoding="async">` : '<span class="noimg">Sin fotografía</span>'; }
-function toast(t){ const d = document.createElement('div'); d.className = 'toast fade'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function toast(t){ document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast fade'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 
 function tarjeta(p){
-  const badge = p.estado === 'en venta' ? '<span class="badge sale">En venta</span>' : p.estado === 'vendido' ? '<span class="badge sold">Vendida</span>' : '';
+  const badge = ESTADO_TXT[p.estado] ? `<span class="badge ${ESTADO_CLS[p.estado]}">${ESTADO_TXT[p.estado]}</span>` : '';
   const price = (CFG.mostrarPrecios && p.precio > 0 && p.estado === 'en venta') ? `<span class="price">${fmtEur(p.precio)}</span>` : `<span>${esc(p.material || '')}</span>`;
   return `<a class="card fade" href="#/pieza/${p.id}">
-    <div class="ph">${badge}${img(p)}</div>
+    <div class="ph">${img(p)}${badge}${botonFav(p)}</div>
     <div class="tx"><span class="kicker">${esc(p.subgrupo || p.tipo || '')}</span><h3>${esc(titulo(p))}</h3><span class="meta">${esc(subtitulo(p))}</span>
     <div class="foot">${price}<span>${esc(p.ref)}</span></div></div></a>`;
 }
@@ -386,6 +437,7 @@ function pintar(scroll){
   if (r === 'catalogo') vistaCatalogo(app, q, scroll);
   else if (r === 'pieza') vistaPieza(app, +parts[1]);
   else if (r === 'coleccion') vistaColeccion(app);
+  else if (r === 'favoritas') vistaFavoritas(app);
   else if (r === 'contacto') vistaContacto(app);
   else vistaInicio(app);
   if (scroll && r !== 'catalogo') window.scrollTo({top:0, behavior:'instant'});
@@ -593,7 +645,7 @@ function vistaPieza(app, id){
     ['Tipo', p.tipo], ['Época / serie', p.subgrupo], ['País', p.pais], ['Gobernante / autoridad', p.gobernante], ['Valor', p.valor], ['Año', p.anio],
     ['Ceca', p.ceca], ['Material', p.material], ['Peso', p.peso ? p.peso + ' g' : ''], ['Ley', p.ley ? p.ley + ' ‰' : ''], ['Diámetro', p.diametro ? p.diametro + ' mm' : ''],
     ['Conservación', p.conservacion ? p.conservacion + (CONS[p.conservacion] ? ` <span style="color:var(--muted);font-weight:400">(${CONS[p.conservacion]})</span>` : '') : ''],
-    ['Firma', p.firma], ['Canto', p.canto], ['Estuche', p.estuche === 'SI' ? 'Con estuche' : ''], ['Referencia', p.ref]
+    ['Firma', p.firma], ['Canto', p.canto], ['Disponibilidad', ESTADO_TXT[p.estado] || ''], ['Estuche', p.estuche === 'SI' ? 'Con estuche' : ''], ['Referencia', p.ref]
   ].filter(f => f[1]);
   const i = ULTIMA.indexOf(p.id), ant = i > 0 ? ULTIMA[i - 1] : null, sig = i >= 0 && i < ULTIMA.length - 1 ? ULTIMA[i + 1] : null;
   const rel = P.filter(x => x.id !== p.id && x.tipo === p.tipo && (x.subgrupo === p.subgrupo || (!p.subgrupo && x.pais === p.pais))).slice(0, 4);
@@ -613,7 +665,7 @@ function vistaPieza(app, id){
       <div class="sub">${esc(subtitulo(p))} <span class="ref">${esc(p.ref)}</span></div>
       ${p.estado === 'en venta' || p.estado === 'vendido' || precioVisible ? `<div class="buy">
         ${precioVisible ? `<span class="p">${fmtEur(p.precio)}</span>` : ''}
-        <span class="st">${p.estado === 'vendido' ? 'Esta pieza ya ha sido vendida.' : 'Pieza disponible para su adquisición.'}</span>
+        <span class="st"><span class="badge ${ESTADO_CLS[p.estado]}" style="position:static;margin-right:8px">${ESTADO_TXT[p.estado]}</span>${p.estado === 'vendido' ? 'Esta pieza ya no está disponible.' : 'Pieza disponible para su adquisición.'}</span>
         ${Tienda.vendible(p) ? `<button class="btn gold" type="button" id="addCart">Añadir a la cesta</button>` : (consulta && p.estado === 'en venta' ? `<a class="btn gold" href="${consulta}">Me interesa</a>` : '')}
       </div>` : ''}
       <table class="spec"><tbody>${filas.map(([k, v]) => `<tr><th>${k}</th><td>${k === 'Conservación' ? v : esc(v)}</td></tr>`).join('')}</tbody></table>
@@ -622,6 +674,7 @@ function vistaPieza(app, id){
       ${p.descripcion ? `<div class="prose" style="margin-top:14px">${esc(p.descripcion).replace(/\n/g, '<br>')}</div>` : ''}
       <div class="actions">
         ${consulta ? `<a class="btn" href="${consulta}">✉ Consultar sobre esta pieza</a>` : ''}
+        <button class="btn favbtn ${Fav.tiene(p.id) ? 'on' : ''}" type="button" data-fav="${p.id}" aria-pressed="${Fav.tiene(p.id)}" style="position:static">${CORAZON.replace('<svg ', '<svg width="18" height="18" ')}<span class="favtxt">${Fav.tiene(p.id) ? 'En favoritas' : 'Añadir a favoritas'}</span></button>
         <button class="btn" type="button" id="share">🔗 Copiar enlace</button>
       </div>
     </div>
@@ -673,6 +726,17 @@ function vistaColeccion(app){
     ${paises.length ? `<section class="block"><div class="sechead"><h2>Países con más piezas</h2></div>${barras(paises, 'pais')}</section>` : ''}
   </div>`;
 }
+function vistaFavoritas(app){
+  document.title = `Favoritas · ${CFG.titulo || 'Colección Numismática'}`;
+  const f = Fav.get(), lista = P.filter(p => f.has(p.id)).sort(ORDENES.relevancia[1]);
+  ULTIMA = lista.map(p => p.id);
+  app.innerHTML = `
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Favoritas</div><h1>♥ Mis favoritas</h1><p>${lista.length ? `${fmtN(lista.length)} ${lista.length === 1 ? 'pieza guardada' : 'piezas guardadas'} en este navegador` : 'Todavía no ha guardado ninguna pieza'}</p></div></div>
+  <div class="wrap" style="padding-top:28px">
+    ${lista.length ? `<div class="grid">${lista.map(tarjeta).join('')}</div>` : `<div class="empty"><b class="serif" style="font-size:1.5rem;color:var(--ink)">Su lista de favoritas está vacía</b><br>Pulse el corazón <span style="color:#c0392b">♡</span> de cualquier pieza del catálogo para guardarla aquí.<br><br><a class="btn gold" href="#/catalogo">Ir al catálogo</a></div>`}
+    <p style="color:var(--muted);font-size:.85rem;margin-top:22px">Las favoritas se guardan en este navegador y solo las ve usted.</p>
+  </div>`;
+}
 function vistaContacto(app){
   document.title = `Contacto · ${CFG.titulo || 'Colección Numismática'}`;
   app.innerHTML = `
@@ -695,6 +759,7 @@ window.__arrancar = function(){
   const C = window.CATALOGO || {piezas:[]};
   CFG = window.WEBCONFIG || {};
   P = (C.piezas || []).slice();
+  P.forEach(p => { const n = anioDe(p.anio); p.anioNum = n != null ? n : (typeof p.anioNum === 'number' ? p.anioNum : null); });
   BYID = new Map(P.map(p => [p.id, p]));
   ULTIMA = P.slice().sort(ORDENES.relevancia[1]).map(p => p.id);
   const t = CFG.titulo || 'Colección Numismática';
@@ -703,6 +768,7 @@ window.__arrancar = function(){
   $('#navContacto').hidden = !CFG.email && !CFG.contacto;
   if (C.generado) $('#footUpd').textContent = 'Catálogo actualizado el ' + new Date(C.generado).toLocaleDateString('es-ES', {day:'numeric', month:'long', year:'numeric'});
   Tienda.pintar();
+  Fav.pintarContador();
   pintar(false);
 };
 if (window.CATALOGO) window.__arrancar();
