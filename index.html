@@ -591,7 +591,7 @@ function vistaPieza(app, id){
   const fotos = p.fotos && p.fotos.length ? p.fotos : (p.mini ? [p.mini] : []);
   const filas = [
     ['Tipo', p.tipo], ['Época / serie', p.subgrupo], ['País', p.pais], ['Gobernante / autoridad', p.gobernante], ['Valor', p.valor], ['Año', p.anio],
-    ['Ceca', p.ceca], ['Material', p.material], ['Peso', p.peso ? p.peso + ' g' : ''], ['Diámetro', p.diametro ? p.diametro + ' mm' : ''],
+    ['Ceca', p.ceca], ['Material', p.material], ['Peso', p.peso ? p.peso + ' g' : ''], ['Ley', p.ley ? p.ley + ' ‰' : ''], ['Diámetro', p.diametro ? p.diametro + ' mm' : ''],
     ['Conservación', p.conservacion ? p.conservacion + (CONS[p.conservacion] ? ` <span style="color:var(--muted);font-weight:400">(${CONS[p.conservacion]})</span>` : '') : ''],
     ['Firma', p.firma], ['Canto', p.canto], ['Estuche', p.estuche === 'SI' ? 'Con estuche' : ''], ['Referencia', p.ref]
   ].filter(f => f[1]);
