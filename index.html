@@ -236,6 +236,56 @@ details.fac[open] summary::after{content:"–"}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .pnav{display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-top:1px solid var(--line);margin-top:10px}
 @media (max-width:900px){ .piece{grid-template-columns:1fr;gap:26px} }
+/* Ficha de pieza a pantalla completa: todo visible sin desplazarse */
+.pv{height:calc(100vh - 69px);height:calc(100dvh - 69px);min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.pv .wrap{padding-left:84px;padding-right:84px;max-width:1440px;width:100%}
+.pv-top{padding-top:12px;padding-bottom:6px}
+.pv-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;min-height:0;width:100%}
+.pv .gallery{display:flex;flex-direction:column;min-height:0}
+.pv .gallery .main{aspect-ratio:auto;flex:1;min-height:0;padding:20px}
+.pv .gallery .main img{inset:20px;width:calc(100% - 40px);height:calc(100% - 40px)}
+.pv .gallery .thumbs{flex-wrap:nowrap;margin-top:10px}
+.pv .gallery .thumbs button{width:72px;height:56px}
+.pv .gallery .hint{margin-top:4px}
+.pv .info{min-height:0;overflow:auto;padding-right:4px;scrollbar-width:thin}
+.pv .info h1{font-size:clamp(1.7rem,2.6vw,2.4rem);margin:4px 0 2px}
+.pv .info .sub{margin-bottom:12px;font-size:.98rem}
+.pv .buy{padding:10px 14px;margin:0 0 12px;gap:12px}
+.pv .buy .p{font-size:1.4rem}
+.specg{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin:0 0 12px;font-size:.9rem}
+.specg div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);min-width:0}
+.specg dt{color:var(--muted);white-space:nowrap}
+.specg dd{margin:0;font-weight:600;text-align:right;min-width:0;overflow-wrap:break-word}
+.specg .full{grid-column:1/-1}
+.legends{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.legends .legend{margin:0;padding:10px 14px}
+.legends .legend p{font-size:1.02rem;line-height:1.3}
+.legends .legend:only-child{grid-column:1/-1}
+.pv .actions{margin-top:12px}
+.pv .actions .btn{padding:8px 16px;font-size:.9rem}
+.pv-bottom{display:flex;justify-content:center;padding:10px 0 14px}
+.pv-bottom .btn{min-width:180px;justify-content:center}
+.pv-arrow{position:fixed;top:calc(50% + 34px);transform:translateY(-50%);z-index:30;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s,background .15s,border-color .15s}
+.pv-arrow:hover{background:var(--gold-soft);border-color:var(--gold);transform:translateY(-50%) scale(1.06)}
+.pv-arrow svg{width:24px;height:24px}
+.pv-arrow.l{left:16px}.pv-arrow.r{right:16px}
+.pv-arrow span{position:absolute;top:calc(100% + 6px);font-size:.72rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.pv-arrow.off{opacity:.3;pointer-events:none}
+.pv-pos{font-size:.8rem;color:var(--muted);margin-left:10px}
+@media (max-width:900px){
+  .pv{height:auto;min-height:0;display:block}
+  .pv .wrap{padding-left:20px;padding-right:20px}
+  .pv-main{grid-template-columns:1fr;gap:20px}
+  .pv .gallery .main{aspect-ratio:4/3;flex:none}
+  .pv .info{overflow:visible}
+  .specg{grid-template-columns:1fr}
+  .legends{grid-template-columns:1fr}
+  .pv-bottom{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);z-index:20}
+  .pv-arrow{width:42px;height:42px;top:auto;bottom:12px;transform:none}
+  .pv-arrow:hover{transform:scale(1.06)}
+  .pv-arrow span{display:none}
+  .pv-arrow.l{left:12px}.pv-arrow.r{right:12px}
+}
 
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(8,10,9,.92);display:grid;place-items:center;padding:30px;cursor:zoom-out}
 .lightbox img{max-width:min(96vw,1600px);max-height:90vh;object-fit:contain;cursor:default;transition:transform .2s}
@@ -428,9 +478,17 @@ function ruta(){
   return {parts: path.split('/').filter(Boolean), q: new URLSearchParams(qs || '')};
 }
 function ir(h){ location.hash = h; }
+let ORIGEN = '';                          // página (catálogo, favoritas…) desde la que se entró a las fichas
 window.addEventListener('hashchange', () => pintar(true));
+document.addEventListener('keydown', e => {
+  if (ruta().parts[0] !== 'pieza' || document.querySelector('.lightbox') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName)) return;
+  const a = document.querySelector(e.key === 'ArrowLeft' ? '.pv-arrow.l[href]' : e.key === 'ArrowRight' ? '.pv-arrow.r[href]' : null);
+  if (a){ e.preventDefault(); location.hash = a.getAttribute('href'); }
+});
 function pintar(scroll){
   const {parts, q} = ruta(), r = parts[0] || 'inicio';
+  if (r !== 'pieza') ORIGEN = location.hash || '#/';
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r || (r === 'pieza' && a.dataset.r === 'catalogo')));
   $('#nav').classList.remove('open');
   const app = $('#app');
@@ -642,7 +700,7 @@ function vistaPieza(app, id){
   document.title = `${titulo(p)} · ${subtitulo(p)} · ${CFG.titulo || 'Colección Numismática'}`;
   const fotos = p.fotos && p.fotos.length ? p.fotos : (p.mini ? [p.mini] : []);
   const filas = [
-    ['Tipo', p.tipo], ['Época / serie', p.subgrupo], ['País', p.pais], ['Gobernante / autoridad', p.gobernante], ['Valor', p.valor], ['Año', p.anio],
+    ['Tipo', p.tipo], ['Época / serie', p.subgrupo], ['País', p.pais], ['Gobernante', p.gobernante], ['Valor', p.valor], ['Año', p.anio],
     ['Ceca', p.ceca], ['Material', p.material], ['Peso', p.peso ? p.peso + ' g' : ''], ['Ley', p.ley ? p.ley + ' ‰' : ''], ['Diámetro', p.diametro ? p.diametro + ' mm' : ''],
     ['Conservación', p.conservacion ? p.conservacion + (CONS[p.conservacion] ? ` <span style="color:var(--muted);font-weight:400">(${CONS[p.conservacion]})</span>` : '') : ''],
     ['Firma', p.firma], ['Canto', p.canto], ['Disponibilidad', ESTADO_TXT[p.estado] || ''], ['Estuche', p.estuche === 'SI' ? 'Con estuche' : ''], ['Referencia', p.ref]
@@ -651,38 +709,43 @@ function vistaPieza(app, id){
   const rel = P.filter(x => x.id !== p.id && x.tipo === p.tipo && (x.subgrupo === p.subgrupo || (!p.subgrupo && x.pais === p.pais))).slice(0, 4);
   const precioVisible = CFG.mostrarPrecios && p.precio > 0 && p.estado === 'en venta';
   const consulta = CFG.email ? `mailto:${CFG.email}?subject=${encodeURIComponent('Consulta sobre la pieza ' + p.ref)}&body=${encodeURIComponent(`Hola,\n\nMe gustaría recibir información sobre la pieza ${p.ref} (${titulo(p)} · ${subtitulo(p)}).\n\n${location.href}\n`)}` : '';
+  const flecha = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
+  const spec = filas.map(([k, v]) => `<div class="${k === 'Conservación' && String(v).length > 30 ? 'full' : ''}"><dt>${k}</dt><dd>${k === 'Conservación' ? v : esc(v)}</dd></div>`).join('');
+  const leyendas = [p.leyAnverso ? `<div class="legend"><small>Leyenda del anverso</small><p>${esc(p.leyAnverso)}</p></div>` : '', p.leyReverso ? `<div class="legend"><small>Leyenda del reverso</small><p>${esc(p.leyReverso)}</p></div>` : ''].join('');
   app.innerHTML = `
-  <div class="wrap"><div class="crumbs" style="padding-top:26px"><a href="#/">Inicio</a> › <a href="#/catalogo">Catálogo</a> › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo || '')}">${esc(p.tipo || '')}</a>${p.subgrupo ? ` › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo)}&sub=${encodeURIComponent(p.subgrupo)}">${esc(p.subgrupo)}</a>` : ''}</div></div>
-  <div class="wrap piece fade">
-    <div class="gallery">
-      <div class="main" id="gMain" role="button" tabindex="0" aria-label="Ampliar imagen">${fotos.length ? `<img src="${esc(fotos[0])}" alt="${esc(titulo(p))}">` : '<span class="noimg" style="color:var(--muted)">Sin fotografía</span>'}</div>
-      ${fotos.length > 1 ? `<div class="thumbs">${fotos.map((f, k) => `<button type="button" data-k="${k}" class="${k ? '' : 'on'}" aria-label="Imagen ${k + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
-      ${fotos.length ? '<div class="hint">Pulse sobre la imagen para ampliarla.</div>' : ''}
-    </div>
-    <div class="info">
-      <div class="eyebrow" style="color:var(--gold)">${esc(p.tipo || '')}${p.subgrupo ? ' · ' + esc(p.subgrupo) : ''}</div>
-      <h1>${esc(titulo(p))}</h1>
-      <div class="sub">${esc(subtitulo(p))} <span class="ref">${esc(p.ref)}</span></div>
-      ${p.estado === 'en venta' || p.estado === 'vendido' || precioVisible ? `<div class="buy">
-        ${precioVisible ? `<span class="p">${fmtEur(p.precio)}</span>` : ''}
-        <span class="st"><span class="badge ${ESTADO_CLS[p.estado]}" style="position:static;margin-right:8px">${ESTADO_TXT[p.estado]}</span>${p.estado === 'vendido' ? 'Esta pieza ya no está disponible.' : 'Pieza disponible para su adquisición.'}</span>
-        ${Tienda.vendible(p) ? `<button class="btn gold" type="button" id="addCart">Añadir a la cesta</button>` : (consulta && p.estado === 'en venta' ? `<a class="btn gold" href="${consulta}">Me interesa</a>` : '')}
-      </div>` : ''}
-      <table class="spec"><tbody>${filas.map(([k, v]) => `<tr><th>${k}</th><td>${k === 'Conservación' ? v : esc(v)}</td></tr>`).join('')}</tbody></table>
-      ${p.leyAnverso ? `<div class="legend"><small>Leyenda del anverso</small><p>${esc(p.leyAnverso)}</p></div>` : ''}
-      ${p.leyReverso ? `<div class="legend"><small>Leyenda del reverso</small><p>${esc(p.leyReverso)}</p></div>` : ''}
-      ${p.descripcion ? `<div class="prose" style="margin-top:14px">${esc(p.descripcion).replace(/\n/g, '<br>')}</div>` : ''}
-      <div class="actions">
-        ${consulta ? `<a class="btn" href="${consulta}">✉ Consultar sobre esta pieza</a>` : ''}
-        <button class="btn favbtn ${Fav.tiene(p.id) ? 'on' : ''}" type="button" data-fav="${p.id}" aria-pressed="${Fav.tiene(p.id)}" style="position:static">${CORAZON.replace('<svg ', '<svg width="18" height="18" ')}<span class="favtxt">${Fav.tiene(p.id) ? 'En favoritas' : 'Añadir a favoritas'}</span></button>
-        <button class="btn" type="button" id="share">🔗 Copiar enlace</button>
+  <div class="pv fade">
+    <div class="wrap pv-top"><div class="crumbs"><a href="#/">Inicio</a> › <a href="#/catalogo">Catálogo</a> › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo || '')}">${esc(p.tipo || '')}</a>${p.subgrupo ? ` › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo)}&sub=${encodeURIComponent(p.subgrupo)}">${esc(p.subgrupo)}</a>` : ''}${i >= 0 ? `<span class="pv-pos">· Pieza ${fmtN(i + 1)} de ${fmtN(ULTIMA.length)}</span>` : ''}</div></div>
+    <div class="wrap pv-main">
+      <div class="gallery">
+        <div class="main" id="gMain" role="button" tabindex="0" aria-label="Ampliar imagen">${fotos.length ? `<img src="${esc(fotos[0])}" alt="${esc(titulo(p))}">` : '<span class="noimg" style="color:var(--muted)">Sin fotografía</span>'}</div>
+        ${fotos.length > 1 ? `<div class="thumbs">${fotos.map((f, k) => `<button type="button" data-k="${k}" class="${k ? '' : 'on'}" aria-label="Imagen ${k + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+        ${fotos.length ? '<div class="hint">Pulse sobre la imagen para ampliarla.</div>' : ''}
+      </div>
+      <div class="info">
+        <div class="eyebrow" style="color:var(--gold)">${esc(p.tipo || '')}${p.subgrupo ? ' · ' + esc(p.subgrupo) : ''}</div>
+        <h1>${esc(titulo(p))}</h1>
+        <div class="sub">${esc(subtitulo(p))} <span class="ref">${esc(p.ref)}</span></div>
+        ${p.estado === 'en venta' || p.estado === 'vendido' || precioVisible ? `<div class="buy">
+          ${precioVisible ? `<span class="p">${fmtEur(p.precio)}</span>` : ''}
+          <span class="st"><span class="badge ${ESTADO_CLS[p.estado]}" style="position:static;margin-right:8px">${ESTADO_TXT[p.estado]}</span>${p.estado === 'vendido' ? 'Esta pieza ya no está disponible.' : 'Pieza disponible para su adquisición.'}</span>
+          ${Tienda.vendible(p) ? `<button class="btn gold" type="button" id="addCart">Añadir a la cesta</button>` : (consulta && p.estado === 'en venta' ? `<a class="btn gold" href="${consulta}">Me interesa</a>` : '')}
+        </div>` : ''}
+        <dl class="specg">${spec}</dl>
+        ${leyendas ? `<div class="legends">${leyendas}</div>` : ''}
+        ${p.descripcion ? `<div class="prose" style="margin-top:10px;font-size:.95rem">${esc(p.descripcion).replace(/\n/g, '<br>')}</div>` : ''}
+        <div class="actions">
+          ${consulta ? `<a class="btn" href="${consulta}">✉ Consultar</a>` : ''}
+          <button class="btn favbtn ${Fav.tiene(p.id) ? 'on' : ''}" type="button" data-fav="${p.id}" aria-pressed="${Fav.tiene(p.id)}" style="position:static">${CORAZON.replace('<svg ', '<svg width="18" height="18" ')}<span class="favtxt">${Fav.tiene(p.id) ? 'En favoritas' : 'Añadir a favoritas'}</span></button>
+          <button class="btn" type="button" id="share">🔗 Copiar enlace</button>
+        </div>
       </div>
     </div>
+    <div class="pv-bottom"><button class="btn" type="button" id="volver">↩ Volver</button></div>
   </div>
-  <div class="wrap">
-    <div class="pnav">${ant ? `<a class="btn" href="#/pieza/${ant}">← Anterior</a>` : '<span></span>'}<a class="btn" href="javascript:history.back()">Volver</a>${sig ? `<a class="btn" href="#/pieza/${sig}">Siguiente →</a>` : '<span></span>'}</div>
-    ${rel.length ? `<section class="block" style="padding-top:30px"><div class="sechead"><h2>Piezas relacionadas</h2></div><div class="grid">${rel.map(tarjeta).join('')}</div></section>` : ''}
-  </div>`;
+  <a class="pv-arrow l ${ant ? '' : 'off'}" ${ant ? `href="#/pieza/${ant}"` : 'aria-disabled="true"'} aria-label="Pieza anterior" title="Pieza anterior (tecla ←)">${flecha('l')}<span>Anterior</span></a>
+  <a class="pv-arrow r ${sig ? '' : 'off'}" ${sig ? `href="#/pieza/${sig}"` : 'aria-disabled="true"'} aria-label="Pieza siguiente" title="Pieza siguiente (tecla →)">${flecha('r')}<span>Siguiente</span></a>
+  ${rel.length ? `<div class="wrap"><section class="block" style="padding-top:40px"><div class="sechead"><h2>Piezas relacionadas</h2></div><div class="grid">${rel.map(tarjeta).join('')}</div></section></div>` : ''}`;
+  $('#volver').onclick = () => { location.hash = ORIGEN || '#/catalogo'; };
   let cur = 0;
   const show = k => { cur = k; $('#gMain img').src = fotos[k]; $$('.thumbs button', app).forEach(b => b.classList.toggle('on', +b.dataset.k === k)); };
   $$('.thumbs button', app).forEach(b => b.onclick = () => show(+b.dataset.k));
