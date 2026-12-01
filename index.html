@@ -142,6 +142,7 @@ section.block{padding:72px 0 8px}
 nav.main a .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--gold-2);color:#1c1f22;font-size:.72rem;font-weight:700}
 nav.main a .cnt:empty{display:none}
 .card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.estrella{color:var(--gold-2);font-size:.95rem}
 .card .kicker{font-size:.72rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600}
 .card h3{font:600 1.28rem/1.18 var(--serif);margin:0}
 .card .meta{color:var(--muted);font-size:.86rem}
@@ -272,6 +273,9 @@ details.fac[open] summary::after{content:"–"}
 .specg dt{color:var(--muted);white-space:nowrap}
 .specg dd{margin:0;font-weight:600;text-align:right;min-width:0;overflow-wrap:break-word}
 .specg .full{grid-column:1/-1}
+.texto-pieza{margin-top:12px;font-size:.95rem;line-height:1.55}
+.texto-pieza small{display:block;font-size:.72rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
+.texto-pieza p{margin:0 0 .6em}
 .legends{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
 .legends .legend{margin:0;padding:10px 14px}
 .legends .legend p{font-size:1.02rem;line-height:1.3}
@@ -560,7 +564,7 @@ function tarjeta(p){
   const price = (CFG.mostrarPrecios && p.precio > 0 && p.estado === 'en venta') ? `<span class="price">${fmtEur(p.precio)}</span>` : `<span>${esc(p.material || '')}</span>`;
   return `<a class="card fade" href="#/pieza/${p.id}">
     <div class="ph">${img(p)}${badge}${botonFav(p)}</div>
-    <div class="tx"><span class="kicker">${esc(p.subgrupo || p.tipo || '')}</span><h3>${esc(titulo(p))}</h3><span class="meta">${esc(subtitulo(p))}</span>
+    <div class="tx"><span class="kicker">${p.destacada ? '<span class="estrella" title="Pieza destacada">★</span> ' : ''}${esc(p.subgrupo || p.tipo || '')}</span><h3>${esc(titulo(p))}</h3><span class="meta">${esc(subtitulo(p))}</span>
     <div class="foot">${price}<span>${esc(p.ref)}</span></div></div></a>`;
 }
 
@@ -602,7 +606,10 @@ function vistaInicio(app){
   const conFoto = P.filter(p => p.mini);
   // Selección destacada: cambia cada día, prioriza piezas con foto de anverso y reverso
   const dia = Math.floor(Date.now() / 864e5);
-  const dest = conFoto.slice().sort((a,b) => ((a.id * 7919 + dia) % 997) - ((b.id * 7919 + dia) % 997)).slice(0, 6);
+  // Portada: primero las piezas «destacadas» elegidas en la aplicación; si faltan, se completa con una selección que cambia cada día
+  const mezcla = l => l.slice().sort((a,b) => ((a.id * 7919 + dia) % 997) - ((b.id * 7919 + dia) % 997));
+  const destacadas = P.filter(p => p.destacada);
+  const dest = mezcla(destacadas.filter(p => p.mini)).concat(mezcla(conFoto.filter(p => !p.destacada))).slice(0, 6);
   const paises = new Set(P.map(p => p.pais).filter(Boolean));
   const anios = P.map(p => p.anioNum).filter(n => n != null);
   const min = anios.length ? Math.min(...anios) : null;
@@ -627,6 +634,11 @@ function vistaInicio(app){
     </div>
     <div class="showcase" aria-label="Piezas destacadas">${dest.map(p => `<a href="#/pieza/${p.id}" title="${esc(titulo(p) + ' · ' + subtitulo(p))}"><img src="${esc(p.mini)}" alt="${esc(titulo(p))}"></a>`).join('')}</div>
   </div></section>
+
+  ${destacadas.length ? `<section class="block"><div class="wrap">
+    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">Selección del coleccionista</div><h2>Piezas destacadas</h2></div>${destacadas.length > 8 ? `<a href="#/catalogo?dest=1">Ver las ${fmtN(destacadas.length)} →</a>` : ''}</div>
+    <div class="grid">${mezcla(destacadas).slice(0, 8).map(tarjeta).join('')}</div>
+  </div></section>` : ''}
 
   <section class="block"><div class="wrap">
     <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">Categorías</div><h2>Explore la colección</h2></div><a href="#/catalogo">Ver todo el catálogo →</a></div>
@@ -692,6 +704,7 @@ function filtrar(q, excepto){
   const d = q.get('desde') ? +q.get('desde') : null, h = q.get('hasta') ? +q.get('hasta') : null;
   return P.filter(p => {
     for (const f of FACETAS){ if (f.q === excepto) continue; const sel = q.getAll(f.q); if (sel.length && !sel.includes(valoresFacet(p, f.k))) return false; }
+    if (q.get('dest') && !p.destacada) return false;
     if (d != null && (p.anioNum == null || p.anioNum < d)) return false;
     if (h != null && (p.anioNum == null || p.anioNum > h)) return false;
     if (t.length){ const txt = p.__txt || (p.__txt = norm([p.ref,p.tipo,p.subgrupo,p.pais,p.gobernante,p.valor,p.anio,p.ceca,p.material,p.leyAnverso,p.leyReverso,p.firma,p.canto,p.descripcion].join(' '))); if (!t.every(w => txt.includes(w))) return false; }
@@ -710,7 +723,7 @@ function vistaCatalogo(app, q, scroll){
   lista.sort(ORDENES[orden][1]);
   ULTIMA = lista.map(p => p.id);
   const tipoSel = q.getAll('tipo');
-  const titulo1 = tipoSel.length === 1 ? tipoSel[0] : (q.get('pais') && !tipoSel.length ? q.get('pais') : 'Catálogo');
+  const titulo1 = q.get('dest') && !tipoSel.length ? 'Piezas destacadas' : tipoSel.length === 1 ? tipoSel[0] : (q.get('pais') && !tipoSel.length ? q.get('pais') : 'Catálogo');
   document.title = `${titulo1} · ${CFG.titulo || 'Colección Numismática'}`;
   const prevFoco = document.activeElement && document.activeElement.id;
   const fac = FACETAS.map(f => {
@@ -729,6 +742,7 @@ function vistaCatalogo(app, q, scroll){
   const chips = [];
   FACETAS.forEach(f => q.getAll(f.q).forEach(v => chips.push(`<button type="button" data-quita="${f.q}" data-v="${esc(v)}">${esc(f.fmt ? f.fmt(v) : v)} ✕</button>`)));
   if (q.get('q')) chips.push(`<button type="button" data-quita="q">«${esc(q.get('q'))}» ✕</button>`);
+  if (q.get('dest')) chips.push(`<button type="button" data-quita="dest">★ Destacadas ✕</button>`);
   if (q.get('desde') || q.get('hasta')) chips.push(`<button type="button" data-quita="anios">Años ${esc(q.get('desde') || '…')}–${esc(q.get('hasta') || '…')} ✕</button>`);
   if (chips.length) chips.push(`<button type="button" class="clear" data-quita="todo">Quitar filtros</button>`);
   let cuerpo = '';
@@ -782,6 +796,7 @@ function vistaCatalogo(app, q, scroll){
     if (k === 'todo') h = qsCon(new URLSearchParams(), {orden: q.get('orden') || '', agrupar: q.get('agrupar') || ''});
     else if (k === 'anios') h = qsCon(q, {desde:'', hasta:''});
     else if (k === 'q') h = qsCon(q, {q:''});
+    else if (k === 'dest') h = qsCon(q, {dest:''});
     else { const resto = q.getAll(k).filter(v => v !== b.dataset.v); const c = {[k]: resto}; if (k === 'tipo') c.sub = []; h = qsCon(q, c); }
     history.replaceState(null, '', h); pintarCat();
   });
@@ -842,7 +857,7 @@ function vistaPieza(app, id){
         </div>` : ''}
         <dl class="specg">${spec}</dl>
         ${leyendas ? `<div class="legends">${leyendas}</div>` : ''}
-        ${p.descripcion ? `<div class="prose" style="margin-top:10px;font-size:.95rem">${esc(p.descripcion).replace(/\n/g, '<br>')}</div>` : ''}
+        ${p.descripcion ? `<div class="texto-pieza"><small>Sobre esta pieza</small>${p.descripcion.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : ''}
         <div class="actions">
           ${consulta ? `<a class="btn" href="${consulta}">✉ Consultar</a>` : ''}
           <button class="btn favbtn ${Fav.tiene(p.id) ? 'on' : ''}" type="button" data-fav="${p.id}" aria-pressed="${Fav.tiene(p.id)}" style="position:static">${CORAZON.replace('<svg ', '<svg width="18" height="18" ')}<span class="favtxt">${Fav.tiene(p.id) ? 'En favoritas' : 'Añadir a favoritas'}</span></button>
