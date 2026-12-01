@@ -50,13 +50,14 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--g
 .brand b{font:600 1.55rem/1 var(--serif);letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;font:500 .68rem/1.2 var(--sans);letter-spacing:2.2px;text-transform:uppercase;color:var(--gold-2);margin-top:3px}
 nav.main{display:flex;gap:4px;margin-left:auto}
-nav.main a{text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:500;font-size:.95rem;color:#e9dfc8}
+nav.main a{text-decoration:none;padding:8px 12px;white-space:nowrap;border-radius:999px;font-weight:500;font-size:.95rem;color:#e9dfc8}
 nav.main a:hover{background:rgba(255,255,255,.08)}
 nav.main a.on{background:rgba(201,162,79,.18);color:#fff}
 .iconbtn{appearance:none;border:1px solid rgba(255,255,255,.18);background:transparent;color:#f4ecd8;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;cursor:pointer;position:relative}
 .iconbtn:hover{background:rgba(255,255,255,.08)}
 .iconbtn .n{position:absolute;top:-4px;right:-4px;background:var(--gold-2);color:#1c1f22;font-size:.7rem;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .menuBtn{display:none}
+@media (max-width:1120px){ .brand small{display:none} nav.main a{padding:8px 9px;font-size:.9rem} }
 @media (max-width:860px){
   nav.main{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--green);padding:10px 16px 18px;display:none;border-bottom:1px solid rgba(201,162,79,.35)}
   nav.main.open{display:flex}
@@ -215,7 +216,7 @@ details.fac[open] summary::after{content:"–"}
 /* ---------- Ficha de pieza ---------- */
 .piece{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;padding-top:30px;padding-bottom:40px;align-items:start}
 .gallery .main{position:relative;border-radius:18px;background:radial-gradient(circle at 50% 45%,var(--surface),var(--surface-2));border:1px solid var(--line);aspect-ratio:4/3;display:grid;place-items:center;padding:26px;cursor:zoom-in;overflow:hidden}
-.gallery .main img{position:absolute;inset:26px;width:calc(100% - 52px);height:calc(100% - 52px);object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.2))}
+.gallery .main > img{position:absolute;inset:26px;width:calc(100% - 52px);height:calc(100% - 52px);object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.2))}
 .gallery .thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .gallery .thumbs button{appearance:none;width:84px;height:68px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:5px;cursor:pointer}
 .gallery .thumbs button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
@@ -236,6 +237,20 @@ details.fac[open] summary::after{content:"–"}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .pnav{display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-top:1px solid var(--line);margin-top:10px}
 @media (max-width:900px){ .piece{grid-template-columns:1fr;gap:26px} }
+/* Moneda giratoria (anverso / reverso) y lupa */
+.flip{position:absolute;inset:20px;perspective:1800px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .85s cubic-bezier(.45,.05,.25,1);transform-style:preserve-3d}
+.flip.girada .in{transform:rotateY(180deg)}
+.flip .cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .cara img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 22px rgba(0,0,0,.22))}
+.flip .cara.r{transform:rotateY(180deg)}
+.gtools{position:absolute;z-index:6;top:12px;right:12px;display:flex;gap:8px}
+.gtools button{appearance:none;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.gtools button:hover{border-color:var(--gold);background:var(--gold-soft)}
+.gcara{position:absolute;z-index:6;left:50%;bottom:12px;transform:translateX(-50%);font-size:.72rem;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--gold)}
+.lupa{position:absolute;z-index:7;width:190px;height:190px;border-radius:50%;pointer-events:none;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.35);background-repeat:no-repeat;background-color:var(--surface);display:none}
+.gallery .main.conlupa{cursor:none}
+.gallery .thumbs button .tl{display:block;font-size:.62rem;color:var(--muted);text-align:center;margin-top:-2px}
 /* Ficha de pieza a pantalla completa: todo visible sin desplazarse */
 .pv{height:calc(100vh - 69px);height:calc(100dvh - 69px);min-height:520px;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .pv .wrap{padding-left:84px;padding-right:84px;max-width:1440px;width:100%}
@@ -243,7 +258,7 @@ details.fac[open] summary::after{content:"–"}
 .pv-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;min-height:0;width:100%}
 .pv .gallery{display:flex;flex-direction:column;min-height:0}
 .pv .gallery .main{aspect-ratio:auto;flex:1;min-height:0;padding:20px}
-.pv .gallery .main img{inset:20px;width:calc(100% - 40px);height:calc(100% - 40px)}
+.pv .gallery .main > img{inset:20px;width:calc(100% - 40px);height:calc(100% - 40px)}
 .pv .gallery .thumbs{flex-wrap:nowrap;margin-top:10px}
 .pv .gallery .thumbs button{width:72px;height:56px}
 .pv .gallery .hint{margin-top:4px}
@@ -293,6 +308,81 @@ details.fac[open] summary::after{content:"–"}
 .lightbox .nav{position:absolute;top:50%;transform:translateY(-50%)}
 .lightbox .nav.l{left:16px}.lightbox .nav.r{right:16px}
 
+/* ---------- Portada: accesos a mapa y cronología ---------- */
+.explora{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.exp-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:28px 30px;border-radius:var(--radius);text-decoration:none;color:#f4ecd8;background:linear-gradient(150deg,var(--green),var(--green-2));box-shadow:var(--shadow);min-height:170px;transition:transform .2s}
+.exp-card:hover{transform:translateY(-3px)}
+.exp-card b{font:600 1.9rem/1.1 var(--serif);color:#fff}
+.exp-card span:not(.eyebrow){color:#d9cfb8;max-width:30em}
+.exp-card i{font-style:normal;font-weight:600;color:var(--gold-2);margin-top:auto}
+.exp-card::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:26px solid rgba(201,162,79,.16)}
+.exp-card.tiempo::after{border-radius:0;transform:rotate(45deg);width:160px;height:160px;right:-30px;bottom:-80px}
+@media (max-width:760px){ .explora{grid-template-columns:1fr} }
+/* ---------- Mapa ---------- */
+.mapbox{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.mapbox svg{display:block;width:100%;height:auto;max-height:calc(100vh - 200px);cursor:grab;touch-action:none}
+.mapbox svg:active{cursor:grabbing}
+.maploading{padding:120px 20px;text-align:center;color:var(--muted)}
+.mapbox .mar{fill:color-mix(in srgb,var(--surface-2) 70%,#cfe0e8)}
+.mapbox .reticula{fill:none;stroke:var(--line);stroke-width:.4;opacity:.6}
+.mapbox .pais{fill:var(--surface);stroke:#b9ad95;stroke-width:.5;transition:fill .15s}
+.mapbox .pais.con{cursor:pointer;stroke:#7a5c1b}
+.mapbox .pais.con:hover,.mapbox .micro:hover{fill:var(--green-2)!important}
+.mapbox .micro{cursor:pointer;stroke:#5b440f;stroke-width:1}
+.mapctl{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mapctl button{appearance:none;min-width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.1);padding:0 10px}
+.mapctl button:hover{border-color:var(--gold);background:var(--gold-soft)}
+.maptip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 12px;font-size:.88rem;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:120px}
+.maptip span{opacity:.8;font-size:.8rem}
+.mapleg{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.mapleg .esc i{display:block;width:160px;height:12px;border-radius:6px}
+.mapleg .sinp i{display:inline-block;width:14px;height:12px;border-radius:3px;background:var(--surface);border:1px solid #b9ad95;vertical-align:middle;margin-right:4px}
+.mapleg .nota{flex-basis:100%;font-size:.8rem}
+/* ---------- Línea del tiempo ---------- */
+.tl-barra{position:sticky;top:68px;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tl-barra .wrap{display:flex;gap:16px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.seg button{padding:7px 12px;font-size:.88rem;font-weight:500}
+.tl-saltos{display:flex;gap:4px;flex-wrap:wrap}
+.tl-saltos a{text-decoration:none;font-size:.82rem;font-weight:600;padding:5px 9px;border-radius:8px;color:var(--gold);border:1px solid transparent}
+.tl-saltos a:hover{border-color:var(--gold);background:var(--gold-soft)}
+.tl{padding-top:24px;padding-bottom:40px}
+.tl-siglo{content-visibility:auto;contain-intrinsic-size:auto 600px;margin-bottom:26px}
+.tl-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:6px 0 10px;border-bottom:2px solid var(--gold);margin-bottom:6px}
+.tl-head h2{font:600 2rem/1.1 var(--serif);margin:0}
+.tl-head span{color:var(--muted);font-size:.9rem}
+.tl-anio{display:grid;grid-template-columns:120px 1fr;position:relative}
+.tl-anio::before{content:"";position:absolute;left:119px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl-marca{position:relative;padding:18px 22px 0 0;text-align:right}
+.tl-marca span{font:600 1.35rem/1 var(--serif);color:var(--ink)}
+.tl-marca::after{content:"";position:absolute;right:-7px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--gold)}
+.tl-piezas{display:flex;flex-wrap:wrap;gap:12px;padding:12px 0 12px 24px}
+.tl-card{display:flex;gap:10px;align-items:center;width:250px;padding:8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.tl-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.tl-ph{flex:none;width:84px;height:64px;display:grid;place-items:center;background:radial-gradient(circle,var(--surface),var(--surface-2));border-radius:8px;overflow:hidden}
+.tl-ph img{width:100%;height:100%;object-fit:contain}
+.tl-ph .noimg{font-size:.7rem;color:var(--muted)}
+.tl-tx{display:flex;flex-direction:column;min-width:0}
+.tl-tx b{font:600 1.05rem/1.2 var(--serif)}
+.tl-tx span{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){ .tl-anio{grid-template-columns:70px 1fr} .tl-anio::before{left:69px} .tl-marca{padding-right:14px} .tl-marca span{font-size:1.05rem} .tl-piezas{padding-left:16px} .tl-card{width:100%} }
+/* ---------- Formulario de contacto ---------- */
+.contacto{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;padding-top:36px;padding-bottom:40px;align-items:start}
+.ctform{display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.ctform label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem}
+.ctform label small{font-weight:400;color:var(--muted)}
+.ctform input:not([type=checkbox]),.ctform textarea{padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:400;outline:none;resize:vertical}
+.ctform input:focus,.ctform textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.ct2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.ctform .ct-ok{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:.85rem;color:var(--muted)}
+.ct-ok input{accent-color:var(--gold);width:17px;height:17px;margin-top:2px;flex:none}
+.ct-env{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ct-est{font-size:.9rem;color:var(--muted)}
+.ct-est.err{color:#b2321f;font-weight:600}
+.ct-gracias{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+.ct-pieza{display:flex;gap:12px;align-items:center;margin-top:16px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none}
+.ct-pieza img{width:96px;height:70px;object-fit:contain}
+@media (max-width:860px){ .contacto{grid-template-columns:1fr;gap:24px} .ct2{grid-template-columns:1fr} }
 /* ---------- Colección / contacto ---------- */
 .prose{max-width:760px;font-size:1.06rem}
 .prose p{margin:0 0 1em}
@@ -333,6 +423,8 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
     <nav class="main" id="nav">
       <a href="#/" data-r="inicio">Inicio</a>
       <a href="#/catalogo" data-r="catalogo">Catálogo</a>
+      <a href="#/mapa" data-r="mapa">Mapa</a>
+      <a href="#/cronologia" data-r="cronologia">Cronología</a>
       <a href="#/favoritas" data-r="favoritas" aria-label="Favoritas">♥ Favoritas<span class="cnt" id="favN"></span></a>
       <a href="#/coleccion" data-r="coleccion">La colección</a>
       <a href="#/contacto" data-r="contacto" id="navContacto">Contacto</a>
@@ -394,6 +486,7 @@ const Tienda = {
   pagar(){
     // Punto de conexión con la pasarela de pago (Stripe, PayPal, Redsys…) cuando se active la tienda.
     if (CFG.tienda && CFG.tienda.urlPago){ location.href = CFG.tienda.urlPago; return; }
+    if (CFG.formulario){ $('#drawer').classList.remove('open'); location.hash = '#/contacto?pedido=1'; return; }
     if (CFG.email){ const a = this.items().map(id => BYID.get(id)).filter(Boolean);
       location.href = `mailto:${CFG.email}?subject=${encodeURIComponent('Pedido desde la web')}&body=${encodeURIComponent('Me interesan estas piezas:\n' + a.map(p => `- ${p.ref} · ${titulo(p)} · ${fmtEur(p.precio)}`).join('\n'))}`; }
   }
@@ -496,7 +589,9 @@ function pintar(scroll){
   else if (r === 'pieza') vistaPieza(app, +parts[1]);
   else if (r === 'coleccion') vistaColeccion(app);
   else if (r === 'favoritas') vistaFavoritas(app);
-  else if (r === 'contacto') vistaContacto(app);
+  else if (r === 'contacto') vistaContacto(app, q);
+  else if (r === 'mapa') vistaMapa(app);
+  else if (r === 'cronologia') vistaCronologia(app, q);
   else vistaInicio(app);
   if (scroll && r !== 'catalogo') window.scrollTo({top:0, behavior:'instant'});
 }
@@ -543,8 +638,13 @@ function vistaInicio(app){
     <div class="timeline">${epocas.map(([s, l]) => `<a href="#/catalogo?tipo=${encodeURIComponent('Moneda española')}&sub=${encodeURIComponent(s)}"><b>${esc(s)}</b><span>${fmtN(l.length)} ${l.length === 1 ? 'pieza' : 'piezas'}</span></a>`).join('')}</div>
   </div></section>` : ''}
 
+  ${P.length ? `<section class="block"><div class="wrap"><div class="explora">
+    <a href="#/mapa" class="exp-card mapa"><span class="eyebrow">Explorar</span><b>La colección en el mapa</b><span>Descubra de qué países procede cada pieza y pulse un país para verlas.</span><i>Ver el mapa →</i></a>
+    <a href="#/cronologia" class="exp-card tiempo"><span class="eyebrow">Explorar</span><b>Línea del tiempo</b><span>Un viaje por la historia, de la pieza más antigua a la más moderna${min != null ? ` (desde ${min < 0 ? -min + ' a. C.' : min})` : ''}.</span><i>Ver la cronología →</i></a>
+  </div></div></section>` : ''}
+
   ${topP.length ? `<section class="block"><div class="wrap">
-    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">Procedencia geográfica</div><h2>Por países</h2></div></div>
+    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">Procedencia geográfica</div><h2>Por países</h2></div><a href="#/mapa">Ver en el mapa →</a></div>
     <div class="chips">${topP.map(([n, l]) => `<a class="chip" href="#/catalogo?pais=${encodeURIComponent(n)}">${esc(n)} <i>${fmtN(l.length)}</i></a>`).join('')}</div>
   </div></section>` : ''}
 
@@ -708,7 +808,13 @@ function vistaPieza(app, id){
   const i = ULTIMA.indexOf(p.id), ant = i > 0 ? ULTIMA[i - 1] : null, sig = i >= 0 && i < ULTIMA.length - 1 ? ULTIMA[i + 1] : null;
   const rel = P.filter(x => x.id !== p.id && x.tipo === p.tipo && (x.subgrupo === p.subgrupo || (!p.subgrupo && x.pais === p.pais))).slice(0, 4);
   const precioVisible = CFG.mostrarPrecios && p.precio > 0 && p.estado === 'en venta';
-  const consulta = CFG.email ? `mailto:${CFG.email}?subject=${encodeURIComponent('Consulta sobre la pieza ' + p.ref)}&body=${encodeURIComponent(`Hola,\n\nMe gustaría recibir información sobre la pieza ${p.ref} (${titulo(p)} · ${subtitulo(p)}).\n\n${location.href}\n`)}` : '';
+  const consulta = enlaceConsulta(p);
+  // Anverso (Imagen 2) y reverso (Imagen 3) para girar la moneda
+  const anv = p.anv || fotos.find(f => /-2\.webp/.test(f)), rev = p.rev || fotos.find(f => /-3\.webp/.test(f));
+  const moneda = !!(anv && rev);
+  const vistas = moneda
+    ? [{t:'Moneda (pulse para girar)', src:anv, tipo:'moneda'}, ...fotos.filter(f => f !== anv && f !== rev).map((f, k) => ({t:'Imagen ' + (k + 1), src:f, tipo:'foto'}))]
+    : fotos.map((f, k) => ({t:'Imagen ' + (k + 1), src:f, tipo:'foto'}));
   const flecha = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
   const spec = filas.map(([k, v]) => `<div class="${k === 'Conservación' && String(v).length > 30 ? 'full' : ''}"><dt>${k}</dt><dd>${k === 'Conservación' ? v : esc(v)}</dd></div>`).join('');
   const leyendas = [p.leyAnverso ? `<div class="legend"><small>Leyenda del anverso</small><p>${esc(p.leyAnverso)}</p></div>` : '', p.leyReverso ? `<div class="legend"><small>Leyenda del reverso</small><p>${esc(p.leyReverso)}</p></div>` : ''].join('');
@@ -717,9 +823,13 @@ function vistaPieza(app, id){
     <div class="wrap pv-top"><div class="crumbs"><a href="#/">Inicio</a> › <a href="#/catalogo">Catálogo</a> › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo || '')}">${esc(p.tipo || '')}</a>${p.subgrupo ? ` › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo)}&sub=${encodeURIComponent(p.subgrupo)}">${esc(p.subgrupo)}</a>` : ''}${i >= 0 ? `<span class="pv-pos">· Pieza ${fmtN(i + 1)} de ${fmtN(ULTIMA.length)}</span>` : ''}</div></div>
     <div class="wrap pv-main">
       <div class="gallery">
-        <div class="main" id="gMain" role="button" tabindex="0" aria-label="Ampliar imagen">${fotos.length ? `<img src="${esc(fotos[0])}" alt="${esc(titulo(p))}">` : '<span class="noimg" style="color:var(--muted)">Sin fotografía</span>'}</div>
-        ${fotos.length > 1 ? `<div class="thumbs">${fotos.map((f, k) => `<button type="button" data-k="${k}" class="${k ? '' : 'on'}" aria-label="Imagen ${k + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
-        ${fotos.length ? '<div class="hint">Pulse sobre la imagen para ampliarla.</div>' : ''}
+        <div class="main" id="gMain" aria-label="Fotografía de la pieza">
+          ${moneda ? `<div class="flip" id="gFlip" role="button" tabindex="0" aria-label="Girar la moneda"><div class="in"><div class="cara a"><img src="${esc(anv)}" alt="Anverso"></div><div class="cara r"><img src="${esc(rev)}" alt="Reverso"></div></div></div><span class="gcara" id="gCara">Anverso</span>`
+            : fotos.length ? `<img src="${esc(fotos[0])}" alt="${esc(titulo(p))}">` : '<span class="noimg" style="color:var(--muted)">Sin fotografía</span>'}
+          ${fotos.length ? `<div class="gtools">${moneda ? '<button type="button" id="gGirar" title="Ver el otro lado">🔄 Girar</button>' : ''}<button type="button" id="gAmpliar" title="Ver a pantalla completa">⤢ Ampliar</button></div><div class="lupa" id="gLupa" aria-hidden="true"></div>` : ''}
+        </div>
+        ${vistas.length > 1 ? `<div class="thumbs">${vistas.map((v, k) => `<button type="button" data-k="${k}" class="${k ? '' : 'on'}" aria-label="${esc(v.t)}" title="${esc(v.t)}"><img src="${esc(v.src)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+        ${fotos.length ? `<div class="hint">${moneda ? 'Pulse la moneda para girarla · ' : ''}<span class="sololupa">pase el ratón para verla con lupa (la rueda cambia el aumento) · </span>«Ampliar» para pantalla completa.</div>` : ''}
       </div>
       <div class="info">
         <div class="eyebrow" style="color:var(--gold)">${esc(p.tipo || '')}${p.subgrupo ? ' · ' + esc(p.subgrupo) : ''}</div>
@@ -746,10 +856,7 @@ function vistaPieza(app, id){
   <a class="pv-arrow r ${sig ? '' : 'off'}" ${sig ? `href="#/pieza/${sig}"` : 'aria-disabled="true"'} aria-label="Pieza siguiente" title="Pieza siguiente (tecla →)">${flecha('r')}<span>Siguiente</span></a>
   ${rel.length ? `<div class="wrap"><section class="block" style="padding-top:40px"><div class="sechead"><h2>Piezas relacionadas</h2></div><div class="grid">${rel.map(tarjeta).join('')}</div></section></div>` : ''}`;
   $('#volver').onclick = () => { location.hash = ORIGEN || '#/catalogo'; };
-  let cur = 0;
-  const show = k => { cur = k; $('#gMain img').src = fotos[k]; $$('.thumbs button', app).forEach(b => b.classList.toggle('on', +b.dataset.k === k)); };
-  $$('.thumbs button', app).forEach(b => b.onclick = () => show(+b.dataset.k));
-  const gm = $('#gMain'); if (fotos.length){ gm.onclick = () => lightbox(fotos, cur); gm.onkeydown = e => { if (e.key === 'Enter') lightbox(fotos, cur); }; }
+  galeria(app, p, fotos, vistas, moneda, anv, rev);
   $('#share').onclick = async () => { try{ await navigator.clipboard.writeText(location.href); toast('Enlace copiado'); }catch{ toast(location.href); } };
   const ac = $('#addCart'); if (ac) ac.onclick = () => Tienda.add(p.id);
   // Datos estructurados para buscadores (y futura tienda)
@@ -757,6 +864,62 @@ function vistaPieza(app, id){
   const prod = {'@context':'https://schema.org','@type':'Product', name:`${titulo(p)} · ${subtitulo(p)}`, sku:p.ref, category:p.tipo, image:fotos.map(f => new URL(f, location.href).href), description:[p.leyAnverso, p.leyReverso].filter(Boolean).join(' / ') || undefined, material:p.material || undefined};
   if (precioVisible) prod.offers = {'@type':'Offer', price:p.precio, priceCurrency:(CFG.tienda && CFG.tienda.moneda) || 'EUR', availability:'https://schema.org/InStock'};
   ld.textContent = JSON.stringify(prod);
+}
+/* ---------- Galería de la ficha: moneda giratoria, lupa y ampliación ---------- */
+function galeria(app, p, fotos, vistas, moneda, anv, rev){
+  const gm = $('#gMain', app); if (!gm || !fotos.length) return;
+  let vista = 0, girada = false, girando = false, Z = 2.6;
+  const lupa = $('#gLupa', app);
+  const imgVisible = () => vistas[vista].tipo === 'moneda' ? $(girada ? '.cara.r img' : '.cara.a img', gm) : $(':scope > img', gm);
+  const actual = () => vistas[vista].tipo === 'moneda' ? (girada ? rev : anv) : vistas[vista].src;
+  const pintarVista = () => {
+    const v = vistas[vista];
+    if (v.tipo === 'moneda'){
+      if (!$('#gFlip', gm)){ const st = $(':scope > img', gm); if (st) st.remove();
+        gm.insertAdjacentHTML('afterbegin', `<div class="flip ${girada ? 'girada' : ''}" id="gFlip" role="button" tabindex="0" aria-label="Girar la moneda"><div class="in"><div class="cara a"><img src="${esc(anv)}" alt="Anverso"></div><div class="cara r"><img src="${esc(rev)}" alt="Reverso"></div></div></div><span class="gcara" id="gCara">${girada ? 'Reverso' : 'Anverso'}</span>`); enlazarFlip(); }
+    } else {
+      const f = $('#gFlip', gm); if (f){ f.remove(); const c = $('#gCara', gm); if (c) c.remove(); }
+      let im = $(':scope > img', gm); if (!im){ gm.insertAdjacentHTML('afterbegin', `<img src="" alt="${esc(titulo(p))}">`); im = $(':scope > img', gm); }
+      im.src = v.src;
+    }
+    const gb = $('#gGirar', gm); if (gb) gb.hidden = v.tipo !== 'moneda';
+    $$('.thumbs button', app).forEach(b => b.classList.toggle('on', +b.dataset.k === vista));
+  };
+  const girar = () => {
+    const f = $('#gFlip', gm); if (!f) return;
+    girada = !girada; girando = true; lupa.style.display = 'none';
+    f.classList.toggle('girada', girada);
+    const c = $('#gCara', gm); if (c) c.textContent = girada ? 'Reverso' : 'Anverso';
+    setTimeout(() => { girando = false; }, 850);
+  };
+  const enlazarFlip = () => { const f = $('#gFlip', gm); if (!f) return; f.onclick = girar; f.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); girar(); } }; };
+  enlazarFlip();
+  $$('.thumbs button', app).forEach(b => b.onclick = () => { vista = +b.dataset.k; pintarVista(); });
+  const gg = $('#gGirar', gm); if (gg) gg.onclick = e => { e.stopPropagation(); girar(); };
+  $('#gAmpliar', gm).onclick = e => { e.stopPropagation(); const lista = moneda ? [anv, rev, ...fotos.filter(f => f !== anv && f !== rev)] : fotos; lightbox(lista, Math.max(0, lista.indexOf(actual()))); };
+  gm.addEventListener('click', e => { if (e.target.closest('.gtools,#gFlip')) return; if ($(':scope > img', gm)) $('#gAmpliar', gm).click(); });
+  // Lupa (solo con ratón)
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches){ $$('.sololupa', app).forEach(x => x.remove()); return; }
+  const caja = im => {           // zona que ocupa la foto dentro de su recuadro (object-fit: contain)
+    const r = im.getBoundingClientRect(), nw = im.naturalWidth || r.width, nh = im.naturalHeight || r.height;
+    const k = Math.min(r.width / nw, r.height / nh), w = nw * k, h = nh * k;
+    return {x:r.left + (r.width - w) / 2, y:r.top + (r.height - h) / 2, w, h};
+  };
+  const mover = e => {
+    const im = imgVisible();
+    if (girando || !im || !im.complete || e.target.closest('.gtools')){ lupa.style.display = 'none'; gm.classList.remove('conlupa'); return; }
+    const c = caja(im), x = e.clientX - c.x, y = e.clientY - c.y;
+    if (x < 0 || y < 0 || x > c.w || y > c.h){ lupa.style.display = 'none'; gm.classList.remove('conlupa'); return; }
+    const g = gm.getBoundingClientRect(), R = 95;
+    lupa.style.display = 'block'; gm.classList.add('conlupa');
+    lupa.style.left = (e.clientX - g.left - R) + 'px'; lupa.style.top = (e.clientY - g.top - R) + 'px';
+    lupa.style.backgroundImage = `url("${im.currentSrc || im.src}")`;
+    lupa.style.backgroundSize = `${c.w * Z}px ${c.h * Z}px`;
+    lupa.style.backgroundPosition = `${R - x * Z}px ${R - y * Z}px`;
+  };
+  gm.addEventListener('mousemove', mover);
+  gm.addEventListener('mouseleave', () => { lupa.style.display = 'none'; gm.classList.remove('conlupa'); });
+  gm.addEventListener('wheel', e => { if (lupa.style.display !== 'block') return; e.preventDefault(); Z = Math.min(6, Math.max(1.5, Z * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); mover(e); }, {passive:false});
 }
 const CONS = {SC:'sin circular', XF:'extraordinariamente bien conservada', VF:'muy bien conservada', F:'bien conservada'};
 function lightbox(fotos, k){
@@ -800,15 +963,216 @@ function vistaFavoritas(app){
     <p style="color:var(--muted);font-size:.85rem;margin-top:22px">Las favoritas se guardan en este navegador y solo las ve usted.</p>
   </div>`;
 }
-function vistaContacto(app){
-  document.title = `Contacto · ${CFG.titulo || 'Colección Numismática'}`;
+/* ---------- Mapa del mundo ---------- */
+// País (como se escribe en la colección) → código ISO numérico del mapa. Incluye nombres históricos.
+const PAISES_ISO = [
+ ['724','España','ESPAÑA','ESPANA','REINO DE ESPAÑA','AL-ANDALUS','HISPANIA','CASTILLA','ARAGON','CATALUÑA','NAVARRA','LEON'],
+ ['620','Portugal','PORTUGAL'],['250','Francia','FRANCIA','GALIA'],['826','Reino Unido','REINO UNIDO','GRAN BRETAÑA','INGLATERRA','ESCOCIA','GALES','IRLANDA DEL NORTE','UK'],
+ ['372','Irlanda','IRLANDA','EIRE'],['276','Alemania','ALEMANIA','PRUSIA','BAVIERA','SAJONIA','REP. FED. ALEMANA','REPUBLICA FEDERAL ALEMANA','RFA','RDA','REPUBLICA DEMOCRATICA ALEMANA','IMPERIO ALEMAN','TERCER REICH'],
+ ['380','Italia','ITALIA','ROMA','IMPERIO ROMANO','REPUBLICA ROMANA','ESTADOS PAPALES','ESTADOS PONTIFICIOS','NAPOLES','SICILIA','CERDEÑA','VENECIA','GENOVA','FLORENCIA','TOSCANA','MILAN'],
+ ['336','Vaticano','VATICANO','CIUDAD DEL VATICANO','SANTA SEDE'],['674','San Marino','SAN MARINO'],['492','Mónaco','MONACO'],['020','Andorra','ANDORRA'],['470','Malta','MALTA','ORDEN DE MALTA'],['438','Liechtenstein','LIECHTENSTEIN'],
+ ['442','Luxemburgo','LUXEMBURGO'],['056','Bélgica','BELGICA'],['528','Países Bajos','PAISES BAJOS','HOLANDA'],['756','Suiza','SUIZA'],['040','Austria','AUSTRIA','AUSTRIA-HUNGRIA','IMPERIO AUSTROHUNGARO'],
+ ['348','Hungría','HUNGRIA'],['203','Chequia','CHEQUIA','REPUBLICA CHECA','CHECOSLOVAQUIA','BOHEMIA'],['703','Eslovaquia','ESLOVAQUIA'],['616','Polonia','POLONIA'],
+ ['643','Rusia','RUSIA','URSS','UNION SOVIETICA','IMPERIO RUSO'],['804','Ucrania','UCRANIA'],['112','Bielorrusia','BIELORRUSIA','BELARUS'],
+ ['440','Lituania','LITUANIA'],['428','Letonia','LETONIA'],['233','Estonia','ESTONIA'],['246','Finlandia','FINLANDIA'],['752','Suecia','SUECIA'],['578','Noruega','NORUEGA'],['208','Dinamarca','DINAMARCA'],['352','Islandia','ISLANDIA'],['304','Groenlandia','GROENLANDIA'],
+ ['705','Eslovenia','ESLOVENIA'],['191','Croacia','CROACIA'],['070','Bosnia y Herzegovina','BOSNIA','BOSNIA Y HERZEGOVINA','BOSNIA-HERZEGOVINA'],['688','Serbia','SERBIA','YUGOSLAVIA'],['499','Montenegro','MONTENEGRO'],
+ ['807','Macedonia del Norte','MACEDONIA','MACEDONIA DEL NORTE'],['008','Albania','ALBANIA'],['300','Grecia','GRECIA','GRECIA ANTIGUA','ATENAS','MACEDONIA ANTIGUA'],['100','Bulgaria','BULGARIA'],['642','Rumanía','RUMANIA','RUMANÍA'],['498','Moldavia','MOLDAVIA'],
+ ['792','Turquía','TURQUIA','IMPERIO OTOMANO','BIZANCIO','IMPERIO BIZANTINO'],['196','Chipre','CHIPRE'],['376','Israel','ISRAEL','JUDEA','PALESTINA'],['422','Líbano','LIBANO'],['760','Siria','SIRIA'],['400','Jordania','JORDANIA'],['368','Irak','IRAK','IRAQ','MESOPOTAMIA'],['364','Irán','IRAN','PERSIA','IMPERIO PERSA'],
+ ['682','Arabia Saudí','ARABIA SAUDI','ARABIA SAUDITA'],['784','Emiratos Árabes Unidos','EMIRATOS ARABES UNIDOS','EMIRATOS ARABES'],['634','Catar','CATAR','QATAR'],['414','Kuwait','KUWAIT'],['048','Baréin','BAREIN','BAHREIN'],['512','Omán','OMAN'],['887','Yemen','YEMEN'],
+ ['818','Egipto','EGIPTO'],['504','Marruecos','MARRUECOS'],['012','Argelia','ARGELIA'],['788','Túnez','TUNEZ','CARTAGO'],['434','Libia','LIBIA'],['729','Sudán','SUDAN'],['231','Etiopía','ETIOPIA'],['706','Somalia','SOMALIA'],['404','Kenia','KENIA'],['834','Tanzania','TANZANIA'],['800','Uganda','UGANDA'],
+ ['566','Nigeria','NIGERIA'],['288','Ghana','GHANA'],['686','Senegal','SENEGAL'],['384','Costa de Marfil','COSTA DE MARFIL'],['466','Malí','MALI'],['478','Mauritania','MAURITANIA'],['562','Níger','NIGER'],['148','Chad','CHAD'],['120','Camerún','CAMERUN'],['226','Guinea Ecuatorial','GUINEA ECUATORIAL'],
+ ['178','Congo','CONGO'],['180','R. D. del Congo','REPUBLICA DEMOCRATICA DEL CONGO','ZAIRE','CONGO BELGA'],['024','Angola','ANGOLA'],['508','Mozambique','MOZAMBIQUE'],['716','Zimbabue','ZIMBABUE','ZIMBABWE','RODESIA'],['894','Zambia','ZAMBIA'],['450','Madagascar','MADAGASCAR'],['516','Namibia','NAMIBIA'],['072','Botsuana','BOTSUANA'],['710','Sudáfrica','SUDAFRICA'],
+ ['840','Estados Unidos','ESTADOS UNIDOS','EEUU','EE.UU.','EE. UU.','USA','ESTADOS UNIDOS DE AMERICA'],['124','Canadá','CANADA'],['484','México','MEXICO','NUEVA ESPAÑA'],['320','Guatemala','GUATEMALA'],['084','Belice','BELICE'],['340','Honduras','HONDURAS'],['222','El Salvador','EL SALVADOR'],['558','Nicaragua','NICARAGUA'],['188','Costa Rica','COSTA RICA'],['591','Panamá','PANAMA'],
+ ['192','Cuba','CUBA'],['214','República Dominicana','REPUBLICA DOMINICANA','SANTO DOMINGO'],['332','Haití','HAITI'],['388','Jamaica','JAMAICA'],['044','Bahamas','BAHAMAS'],['630','Puerto Rico','PUERTO RICO'],['780','Trinidad y Tobago','TRINIDAD Y TOBAGO'],
+ ['170','Colombia','COLOMBIA','NUEVA GRANADA'],['862','Venezuela','VENEZUELA'],['218','Ecuador','ECUADOR'],['604','Perú','PERU'],['068','Bolivia','BOLIVIA','POTOSI'],['152','Chile','CHILE'],['032','Argentina','ARGENTINA'],['858','Uruguay','URUGUAY'],['600','Paraguay','PARAGUAY'],['076','Brasil','BRASIL'],['328','Guyana','GUYANA'],['740','Surinam','SURINAM'],
+ ['156','China','CHINA'],['158','Taiwán','TAIWAN','FORMOSA'],['344','Hong Kong','HONG KONG'],['392','Japón','JAPON'],['410','Corea del Sur','COREA DEL SUR','COREA'],['408','Corea del Norte','COREA DEL NORTE'],['496','Mongolia','MONGOLIA'],
+ ['356','India','INDIA'],['586','Pakistán','PAKISTAN'],['050','Bangladés','BANGLADES','BANGLADESH'],['144','Sri Lanka','SRI LANKA','CEILAN'],['524','Nepal','NEPAL'],['004','Afganistán','AFGANISTAN'],
+ ['764','Tailandia','TAILANDIA','SIAM'],['704','Vietnam','VIETNAM'],['116','Camboya','CAMBOYA'],['418','Laos','LAOS'],['104','Myanmar','MYANMAR','BIRMANIA'],['458','Malasia','MALASIA'],['702','Singapur','SINGAPUR'],['360','Indonesia','INDONESIA'],['608','Filipinas','FILIPINAS'],
+ ['036','Australia','AUSTRALIA'],['554','Nueva Zelanda','NUEVA ZELANDA'],['398','Kazajistán','KAZAJISTAN'],['860','Uzbekistán','UZBEKISTAN'],['268','Georgia','GEORGIA'],['051','Armenia','ARMENIA'],['031','Azerbaiyán','AZERBAIYAN'],['292','Gibraltar','GIBRALTAR']
+];
+const normPais = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+const ISO_DE = new Map(), NOMBRE_ISO = new Map();
+PAISES_ISO.forEach(([iso, nombre, ...al]) => { NOMBRE_ISO.set(iso, nombre); [nombre, ...al].forEach(a => ISO_DE.set(normPais(a), iso)); });
+function isoDe(pais){
+  const k = normPais(pais); if (ISO_DE.has(k)) return ISO_DE.get(k);
+  const k2 = k.replace(/^(REPUBLICA|REINO|IMPERIO|PRINCIPADO|ESTADO|GRAN DUCADO|DUCADO|CONFEDERACION|FEDERACION)( DE(L)?| DE LA)? /, '');
+  return ISO_DE.get(k2) || null;
+}
+// Países pequeños: se marcan con un punto para que se vean y se puedan pulsar
+const MICRO = {'336':[12.45,41.90],'674':[12.46,43.94],'492':[7.42,43.74],'020':[1.52,42.51],'470':[14.40,35.90],'438':[9.55,47.16],'442':[6.13,49.61],'292':[-5.35,36.14],'702':[103.82,1.35],'344':[114.17,22.32],'048':[50.55,26.07]};
+const CDN = window.__CDN || 'https://cdn.jsdelivr.net/npm/';
+const MAPA = {geo:null};
+function cargarScript(src){
+  return new Promise((ok, ko) => { if (document.querySelector(`script[data-src="${src}"]`)) return ok();
+    const s = document.createElement('script'); s.src = src; s.dataset.src = src; s.onload = ok; s.onerror = () => { s.remove(); ko(new Error('red')); }; document.head.appendChild(s); });
+}
+function cargarMapa(){
+  if (!MAPA.geo) MAPA.geo = (async () => {
+    await cargarScript(CDN + 'd3@7.9.0/dist/d3.min.js');
+    await cargarScript(CDN + 'topojson-client@3.1.0/dist/topojson-client.min.js');
+    const r = await fetch(CDN + 'world-atlas@2.0.2/countries-50m.json'); if (!r.ok) throw new Error('red');
+    const w = await r.json();
+    return topojson.feature(w, w.objects.countries).features;
+  })().catch(e => { MAPA.geo = null; throw e; });
+  return MAPA.geo;
+}
+async function vistaMapa(app){
+  document.title = `Mapa · ${CFG.titulo || 'Colección Numismática'}`;
+  const porIso = new Map(), fuera = new Map();
+  P.forEach(p => { if (!p.pais) return; const iso = isoDe(p.pais);
+    if (iso){ const e = porIso.get(iso) || {n:0, nombres:new Set()}; e.n++; e.nombres.add(p.pais); porIso.set(iso, e); }
+    else fuera.set(p.pais, (fuera.get(p.pais) || 0) + 1); });
+  const nPaises = porIso.size + fuera.size;
   app.innerHTML = `
-  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Contacto</div><h1>Contacto</h1><p>¿Tiene alguna pregunta sobre una pieza?</p></div></div>
-  <div class="wrap"><section class="block" style="padding-top:40px"><div class="prose">
-    ${CFG.contacto ? CFG.contacto.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('') : '<p>Si está interesado en alguna pieza de la colección o desea hacer cualquier consulta, escríbanos.</p>'}
-    ${CFG.email ? `<p><a class="btn gold" href="mailto:${esc(CFG.email)}">✉ ${esc(CFG.email)}</a></p>` : ''}
-    <p style="color:var(--muted);font-size:.92rem">Para consultar por una pieza concreta, ábrala en el catálogo y pulse «Consultar sobre esta pieza»: el mensaje incluirá su referencia.</p>
-  </div></section></div>`;
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Mapa</div><h1>La colección en el mapa</h1><p>${fmtN(nPaises)} ${nPaises === 1 ? 'país' : 'países'} · pulse un país para ver sus piezas</p></div></div>
+  <div class="wrap" style="padding-top:24px">
+    <div class="mapbox" id="mapBox"><div class="maploading">Cargando el mapa…</div>
+      <div class="mapctl"><button type="button" data-z="in" aria-label="Acercar">+</button><button type="button" data-z="out" aria-label="Alejar">−</button><button type="button" data-z="eu" title="Ver Europa">Europa</button><button type="button" data-z="all" title="Ver el mundo entero">Mundo</button></div>
+      <div class="maptip" id="mapTip" hidden></div></div>
+    <div class="mapleg" id="mapLeg"></div>
+    <div id="mapLista"></div>
+  </div>`;
+  const lista = [...porIso.entries()].map(([iso, e]) => ({nombre:[...e.nombres].join(' / '), n:e.n, q:[...e.nombres]})).concat([...fuera.entries()].map(([k, n]) => ({nombre:k, n, q:[k], fuera:true}))).sort((a, b) => b.n - a.n || cmpTxt(a.nombre, b.nombre));
+  $('#mapLista').innerHTML = lista.length ? `<h2 class="serif" style="font-size:1.6rem;margin:26px 0 12px">Todos los países</h2><div class="chips">${lista.map(x => `<a class="chip" href="${qsCon(new URLSearchParams(), {pais:x.q})}">${esc(x.nombre)} <i>${fmtN(x.n)}</i>${x.fuera ? ' <i title="No se ha podido situar en el mapa">·</i>' : ''}</a>`).join('')}</div>` : '';
+  let feats;
+  try{ feats = await cargarMapa(); }
+  catch{ if (ruta().parts[0] === 'mapa') $('#mapBox').innerHTML = '<div class="empty" style="margin:0">No se ha podido cargar el mapa (¿sin conexión?). Puede usar la lista de países de abajo.</div>'; return; }
+  if (ruta().parts[0] !== 'mapa' || !$('#mapBox')) return;
+  $('.maploading').remove();
+  const W = 960, H = 500, box = $('#mapBox');
+  const proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], {type:'Sphere'}), path = d3.geoPath(proj);
+  const max = Math.max(1, ...[...porIso.values()].map(e => e.n));
+  const col = d3.scaleSequential(d3.interpolateRgb('#f1dfae', '#6e4f0e')).domain([0, Math.log(max + 1)]);
+  const color = n => col(Math.log(n + 1));
+  const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Mapa del mundo con el número de piezas de cada país');
+  const g = svg.append('g');
+  g.append('path').attr('class', 'mar').attr('d', path({type:'Sphere'}));
+  g.append('path').attr('class', 'reticula').attr('d', path(d3.geoGraticule10()));
+  const tip = $('#mapTip');
+  const ir_ = e => { if (e) location.hash = qsCon(new URLSearchParams(), {pais:[...e.nombres]}); };
+  const mostrar = (ev, iso) => {
+    const e = porIso.get(iso), r = box.getBoundingClientRect();
+    tip.hidden = false; tip.innerHTML = `<b>${esc(e ? [...e.nombres].join(' / ') : (NOMBRE_ISO.get(iso) || ''))}</b><span>${e ? fmtN(e.n) + (e.n === 1 ? ' pieza' : ' piezas') : 'Sin piezas'}</span>`;
+    if (!tip.textContent.trim()){ tip.hidden = true; return; }
+    tip.style.left = Math.min(r.width - 170, ev.clientX - r.left + 14) + 'px'; tip.style.top = (ev.clientY - r.top + 14) + 'px';
+  };
+  g.selectAll('path.pais').data(feats).join('path')
+    .attr('class', d => 'pais' + (porIso.has(d.id) ? ' con' : ''))
+    .attr('d', path).style('fill', d => porIso.has(d.id) ? color(porIso.get(d.id).n) : null)
+    .on('mousemove', (ev, d) => mostrar(ev, d.id)).on('mouseleave', () => { tip.hidden = true; })
+    .on('click', (ev, d) => ir_(porIso.get(d.id)));
+  const micros = Object.entries(MICRO).filter(([iso]) => porIso.has(iso));
+  g.selectAll('circle.micro').data(micros).join('circle').attr('class', 'micro')
+    .attr('cx', d => proj(d[1])[0]).attr('cy', d => proj(d[1])[1]).attr('r', 4).style('fill', d => color(porIso.get(d[0]).n))
+    .on('mousemove', (ev, d) => mostrar(ev, d[0])).on('mouseleave', () => { tip.hidden = true; }).on('click', (ev, d) => ir_(porIso.get(d[0])));
+  const zoom = d3.zoom().scaleExtent([1, 14]).translateExtent([[0, 0], [W, H]]).on('zoom', ev => {
+    g.attr('transform', ev.transform);
+    g.selectAll('path.pais').style('stroke-width', .5 / ev.transform.k);
+    g.selectAll('path.reticula').style('stroke-width', .4 / ev.transform.k);
+    g.selectAll('circle.micro').attr('r', 4 / Math.sqrt(ev.transform.k)).style('stroke-width', 1 / ev.transform.k);
+  });
+  svg.call(zoom).on('dblclick.zoom', null);
+  const verZona = (lon0, lat0, lon1, lat1) => { const [x0, y0] = proj([lon0, lat1]), [x1, y1] = proj([lon1, lat0]); const k = Math.min(14, 0.92 / Math.max((x1 - x0) / W, (y1 - y0) / H));
+    svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)); };
+  box.querySelectorAll('[data-z]').forEach(b => b.onclick = () => {
+    const z = b.dataset.z;
+    if (z === 'in') svg.transition().duration(300).call(zoom.scaleBy, 1.6);
+    else if (z === 'out') svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6);
+    else if (z === 'eu') verZona(-12, 34, 35, 61);
+    else svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
+  });
+  // Si casi todo está en Europa, empezar ahí
+  const enEuropa = [...porIso.entries()].filter(([iso]) => { const f = feats.find(x => x.id === iso); if (!f) return false; const [lon, lat] = d3.geoCentroid(f); return lon > -25 && lon < 45 && lat > 33 && lat < 72; }).reduce((t, [, e]) => t + e.n, 0);
+  const total = [...porIso.values()].reduce((t, e) => t + e.n, 0);
+  if (total && enEuropa / total > 0.6) verZona(-12, 34, 35, 61);
+  $('#mapLeg').innerHTML = `<span>Nº de piezas:</span><span>1</span><span class="esc"><i style="background:linear-gradient(90deg,${color(1)},${color(max)})"></i></span><span>${fmtN(max)}</span><span class="sinp"><i></i> Sin piezas</span>${fuera.size ? `<span class="nota">${fuera.size} ${fuera.size === 1 ? 'país no se puede situar' : 'países no se pueden situar'} en el mapa actual (están en la lista de abajo)</span>` : ''}`;
+}
+
+/* ---------- Línea del tiempo ---------- */
+function vistaCronologia(app, q){
+  document.title = `Línea del tiempo · ${CFG.titulo || 'Colección Numismática'}`;
+  const fam = q.get('f') || '';
+  const FAM = [['', 'Todas'], ['Monedas', 'Monedas'], ['Medallas', 'Medallas'], ['Billetes', 'Billetes'], ['Otras piezas', 'Otras']];
+  const base = P.filter(p => !fam || familia(p) === fam);
+  const lista = base.filter(p => p.anioNum != null).sort((a, b) => a.anioNum - b.anioNum || ordenTipo(a.tipo) - ordenTipo(b.tipo) || a.id - b.id);
+  const sinFecha = base.filter(p => p.anioNum == null);
+  ULTIMA = lista.concat(sinFecha).map(p => p.id);
+  const siglos = agrupar(lista, p => siglo(p.anioNum));
+  const anioTxt = n => n < 0 ? `${-n} a. C.` : String(n);
+  const item = p => `<a class="tl-card" href="#/pieza/${p.id}" title="${esc(titulo(p) + ' · ' + subtitulo(p))}">
+      <span class="tl-ph">${p.mini ? `<img src="${esc(p.mini)}" alt="" loading="lazy" decoding="async">` : '<span class="noimg">Sin foto</span>'}</span>
+      <span class="tl-tx"><b>${esc(p.valor || p.tipo || 'Pieza')}</b><span>${esc(p.pais || '')}${p.gobernante ? ' · ' + esc(p.gobernante) : ''}</span></span></a>`;
+  const seccion = ([sg, l]) => {
+    const anios = agrupar(l, p => p.anioNum);
+    const id = 'sg-' + norm(sg).replace(/[^a-z0-9]+/g, '-');
+    return `<section class="tl-siglo" id="${id}"><div class="tl-head"><h2>${esc(sg)}</h2><span>${l[0].anioNum === l[l.length - 1].anioNum ? anioTxt(l[0].anioNum) : anioTxt(l[0].anioNum) + ' – ' + anioTxt(l[l.length - 1].anioNum)} · ${fmtN(l.length)} ${l.length === 1 ? 'pieza' : 'piezas'}</span></div>
+      ${anios.map(([a, ps]) => `<div class="tl-anio"><div class="tl-marca"><span>${anioTxt(a)}</span></div><div class="tl-piezas">${ps.map(item).join('')}</div></div>`).join('')}</section>`;
+  };
+  app.innerHTML = `
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Línea del tiempo</div><h1>Línea del tiempo</h1>
+    <p>${lista.length ? `${fmtN(lista.length)} piezas desde ${anioTxt(lista[0].anioNum)} hasta ${anioTxt(lista[lista.length - 1].anioNum)}` : 'No hay piezas con año'}</p></div></div>
+  <div class="tl-barra"><div class="wrap">
+    <div class="seg" role="group" aria-label="Tipo de pieza">${FAM.map(([k, t]) => `<button type="button" data-fam="${esc(k)}" class="${k === fam ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <nav class="tl-saltos" aria-label="Ir al siglo">${siglos.map(([sg]) => `<a href="#" data-ir="sg-${norm(sg).replace(/[^a-z0-9]+/g, '-')}">${esc(sg.replace('Siglo ', ''))}</a>`).join('')}${sinFecha.length ? '<a href="#" data-ir="sg-sin-fecha">Sin fecha</a>' : ''}</nav>
+  </div></div>
+  <div class="wrap tl">
+    ${siglos.map(seccion).join('')}
+    ${sinFecha.length ? `<section class="tl-siglo" id="sg-sin-fecha"><div class="tl-head"><h2>Sin fecha</h2><span>${fmtN(sinFecha.length)} ${sinFecha.length === 1 ? 'pieza' : 'piezas'}</span></div><div class="tl-anio"><div class="tl-marca"><span>—</span></div><div class="tl-piezas">${sinFecha.map(item).join('')}</div></div></section>` : ''}
+    ${!base.length ? '<div class="empty">No hay piezas de este tipo.</div>' : ''}
+  </div>`;
+  $$('[data-fam]', app).forEach(b => b.onclick = () => { history.replaceState(null, '', '#/cronologia' + (b.dataset.fam ? '?f=' + encodeURIComponent(b.dataset.fam) : '')); vistaCronologia(app, ruta().q); });
+  $$('[data-ir]', app).forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.ir); if (t) window.scrollTo({top:t.getBoundingClientRect().top + scrollY - 140, behavior:'smooth'}); });
+}
+
+/* ---------- Contacto: formulario que llega por correo sin publicar la dirección (Web3Forms) ---------- */
+const FORM_URL = window.__FORM_URL || 'https://api.web3forms.com/submit';
+const enlaceConsulta = p => CFG.formulario ? `#/contacto?pieza=${p.id}` : CFG.email ? `mailto:${CFG.email}?subject=${encodeURIComponent('Consulta sobre la pieza ' + p.ref)}&body=${encodeURIComponent(`Hola,\n\nMe gustaría recibir información sobre la pieza ${p.ref} (${titulo(p)} · ${subtitulo(p)}).\n\n${location.href}\n`)}` : '';
+function vistaContacto(app, q){
+  document.title = `Contacto · ${CFG.titulo || 'Colección Numismática'}`;
+  const pieza = q && q.get('pieza') ? BYID.get(+q.get('pieza')) : null;
+  const pedido = q && q.get('pedido') ? Tienda.items().map(id => BYID.get(id)).filter(Boolean) : [];
+  const intro = CFG.contacto ? CFG.contacto.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('') : '<p>Si está interesado en alguna pieza de la colección o desea hacer cualquier consulta, escríbanos y le responderemos lo antes posible.</p>';
+  const asunto = pieza ? `Consulta sobre la pieza ${pieza.ref}` : pedido.length ? 'Pedido desde la web' : '';
+  const mensaje = pieza ? `Hola,\n\nMe gustaría recibir información sobre la pieza ${pieza.ref} (${titulo(pieza)} · ${subtitulo(pieza)}).\n\n` : pedido.length ? `Hola,\n\nMe interesan estas piezas:\n${pedido.map(p => `- ${p.ref} · ${titulo(p)}${p.precio ? ' · ' + fmtEur(p.precio) : ''}`).join('\n')}\n\n` : '';
+  app.innerHTML = `
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Contacto</div><h1>Contacto</h1><p>${pieza ? 'Consulta sobre una pieza de la colección' : '¿Tiene alguna pregunta sobre una pieza?'}</p></div></div>
+  <div class="wrap contacto">
+    <div class="prose">${intro}
+      ${pieza ? `<a class="ct-pieza" href="#/pieza/${pieza.id}">${pieza.mini ? `<img src="${esc(pieza.mini)}" alt="">` : ''}<span><b>${esc(titulo(pieza))}</b><br><small>${esc(subtitulo(pieza))} · ${esc(pieza.ref)}</small></span></a>` : ''}
+      ${!CFG.formulario && CFG.email ? `<p><a class="btn gold" href="mailto:${esc(CFG.email)}">✉ ${esc(CFG.email)}</a></p>` : ''}
+      ${!CFG.formulario ? '<p style="color:var(--muted);font-size:.92rem">Para consultar por una pieza concreta, ábrala en el catálogo y pulse «Consultar»: el mensaje incluirá su referencia.</p>' : ''}
+    </div>
+    ${CFG.formulario ? `<form class="ctform" id="ctForm" novalidate>
+      <div class="ct2"><label>Nombre *<input name="name" required autocomplete="name" maxlength="120"></label>
+      <label>Correo electrónico *<input name="email" type="email" required autocomplete="email" maxlength="160"></label></div>
+      <label>Teléfono <small>(opcional)</small><input name="telefono" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>Asunto<input name="asunto" value="${esc(asunto)}" maxlength="160"></label>
+      <label>Mensaje *<textarea name="message" rows="7" required maxlength="5000">${esc(mensaje)}</textarea></label>
+      <input type="checkbox" name="botcheck" class="ct-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="ct-ok"><input type="checkbox" name="acepto" required> He leído y acepto que mis datos se usen únicamente para responder a esta consulta.</label>
+      <div class="ct-env"><button class="btn gold" type="submit" id="ctEnviar">✉ Enviar mensaje</button><span class="ct-est" id="ctEst" role="status"></span></div>
+    </form>` : ''}
+  </div>`;
+  const f = $('#ctForm'); if (!f) return;
+  const ta = f.message; if (mensaje){ ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const est = $('#ctEst'), d = Object.fromEntries(new FormData(f));
+    if (d.botcheck) return;                                         // casilla trampa para robots
+    const falta = !d.name.trim() ? 'su nombre' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim()) ? 'un correo válido' : !d.message.trim() ? 'el mensaje' : !d.acepto ? 'la aceptación del uso de sus datos' : '';
+    if (falta){ est.className = 'ct-est err'; est.textContent = `Falta ${falta}.`; return; }
+    const btn = $('#ctEnviar'); btn.disabled = true; est.className = 'ct-est'; est.textContent = 'Enviando…';
+    const cuerpo = {access_key:CFG.formulario, subject:`[${CFG.titulo || 'Colección Numismática'}] ${d.asunto.trim() || 'Mensaje desde la web'}`, from_name:CFG.titulo || 'Colección Numismática',
+      name:d.name.trim(), email:d.email.trim(), telefono:d.telefono.trim() || undefined, message:d.message.trim(),
+      pieza: pieza ? `${pieza.ref} · ${titulo(pieza)} · ${subtitulo(pieza)} · ${location.origin + location.pathname}#/pieza/${pieza.id}` : undefined};
+    try{
+      const r = await fetch(FORM_URL, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(cuerpo)});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === false) throw new Error(j.message || 'Error ' + r.status);
+      f.outerHTML = `<div class="ct-gracias fade"><div class="serif" style="font-size:2rem;color:var(--ink)">¡Gracias, ${esc(d.name.trim().split(' ')[0])}!</div><p>Su mensaje se ha enviado correctamente. Le responderemos a <b>${esc(d.email.trim())}</b> lo antes posible.</p><a class="btn" href="#/catalogo">Volver al catálogo</a></div>`;
+      if (pedido.length) Tienda.guardar([]);
+    }catch(err){ btn.disabled = false; est.className = 'ct-est err'; est.textContent = 'No se ha podido enviar el mensaje. Compruebe su conexión e inténtelo de nuevo.'; console.warn(err); }
+  };
 }
 
 /* ---------- Arranque ---------- */
@@ -862,7 +1226,7 @@ window.__arrancar = function(){
   const t = CFG.titulo || 'Colección Numismática';
   $('#siteTitle').textContent = t; $('#footTitle').textContent = t;
   if (CFG.etiqueta) $('#siteTag').textContent = CFG.etiqueta;
-  $('#navContacto').hidden = !CFG.email && !CFG.contacto;
+  $('#navContacto').hidden = !CFG.email && !CFG.contacto && !CFG.formulario;
   if (C.generado) $('#footUpd').textContent = 'Catálogo actualizado el ' + new Date(C.generado).toLocaleDateString('es-ES', {day:'numeric', month:'long', year:'numeric'});
   Tienda.pintar();
   Fav.pintarContador();
