@@ -346,7 +346,7 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
 <footer class="site">
   <div class="wrap">
     <div><b id="footTitle">Colección Numismática</b><div class="small" id="footUpd"></div></div>
-    <div><a href="#/catalogo">Catálogo</a> · <a href="#/coleccion">La colección</a> · <a href="#/contacto">Contacto</a><div class="small">Imágenes y textos propiedad de la colección. Prohibida su reproducción sin permiso.</div></div>
+    <div><a href="#/catalogo">Catálogo</a> · <a href="#/coleccion">La colección</a> · <a href="#/contacto">Contacto</a><div class="small">Imágenes y textos propiedad de la colección. Prohibida su reproducción sin permiso.</div><div class="small" id="footVisitas" hidden>Esta web cuenta las visitas de forma anónima, sin cookies ni datos personales.</div><div class="small" id="footAdmin" hidden>👤 Modo propietario: sus visitas no se cuentan en este navegador.</div></div>
   </div>
 </footer>
 <aside class="drawer" id="drawer" aria-label="Cesta"></aside>
@@ -818,6 +818,40 @@ $('#themeBtn').onclick = () => {
   r.dataset.theme = oscuro ? 'light' : 'dark'; try{ localStorage.setItem('cn-tema', r.dataset.theme); }catch{}
 };
 try{ const t = localStorage.getItem('cn-tema'); if (t) document.documentElement.dataset.theme = t; }catch{}
+/* ---------- Contador de visitas privado (GoatCounter, sin cookies) ----------
+   Las visitas del propietario no se cuentan: al abrir la web desde la aplicación (enlace con ?yo=1)
+   este navegador queda marcado y ya no carga el contador. Con ?yo=0 se vuelve a contar. */
+const Visitas = {
+  iniciado:false,
+  propietario(){
+    const q = new URLSearchParams(location.search);
+    if (q.has('yo')){
+      try{
+        if (q.get('yo') === '0'){ localStorage.removeItem('cn-propietario'); localStorage.removeItem('skipgc'); }
+        else { localStorage.setItem('cn-propietario', '1'); localStorage.setItem('skipgc', 't'); }
+      }catch{}
+      q.delete('yo'); const qs = q.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+    try{ return localStorage.getItem('cn-propietario') === '1' || localStorage.getItem('skipgc') === 't'; }catch{ return false; }
+  },
+  ruta(){ const h = location.hash.replace(/^#\/?/, '').split('?')[0]; return '/' + (h || ''); },
+  contar(){ try{ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:this.ruta(), title:document.title}); }catch{} },
+  iniciar(){
+    if (this.iniciado) return; this.iniciado = true;
+    const v = CFG.visitas || {}, yo = this.propietario();
+    $('#footAdmin').hidden = !yo;
+    if (!v.codigo || window.__VISTA_PREVIA) return;
+    $('#footVisitas').hidden = false;
+    if (yo || (!v.script && (/^(localhost|127\.|192\.168\.)/.test(location.hostname) || location.protocol === 'file:'))) return;
+    window.goatcounter = {no_onload:true};
+    const sc = document.createElement('script'); sc.async = true;
+    sc.src = v.script || 'https://gc.zgo.at/count.js';
+    sc.dataset.goatcounter = `https://${v.codigo}.goatcounter.com/count`;
+    sc.onload = () => { this.contar(); window.addEventListener('hashchange', () => setTimeout(() => this.contar(), 300)); };
+    document.head.appendChild(sc);
+  }
+};
 window.__arrancar = function(){
   const C = window.CATALOGO || {piezas:[]};
   CFG = window.WEBCONFIG || {};
@@ -833,6 +867,7 @@ window.__arrancar = function(){
   Tienda.pintar();
   Fav.pintarContador();
   pintar(false);
+  Visitas.iniciar();
 };
 if (window.CATALOGO) window.__arrancar();
 </script>
