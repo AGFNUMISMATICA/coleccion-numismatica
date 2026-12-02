@@ -6,6 +6,21 @@
 <title>Colección Numismática</title>
 <meta name="description" content="Catálogo de monedas, medallas y billetes de una colección numismática particular.">
 <meta name="theme-color" content="#16302b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Colección Numismática">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Colección Numismática">
+<meta property="og:description" content="Monedas, medallas y billetes catalogados pieza a pieza: historia que cabe en la palma de la mano. · 592 piezas">
+<meta property="og:image" content="https://agfnumismatica.github.io/coleccion-numismatica/comp/172.jpg?v=75eab1a1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colección Numismática">
+<meta property="og:url" content="https://agfnumismatica.github.io/coleccion-numismatica/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Colección Numismática">
+<meta name="twitter:description" content="Monedas, medallas y billetes catalogados pieza a pieza: historia que cabe en la palma de la mano. · 592 piezas">
+<meta name="twitter:image" content="https://agfnumismatica.github.io/coleccion-numismatica/comp/172.jpg?v=75eab1a1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23b8913a'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23fff6dc' stroke-width='2.5'/%3E%3Ctext x='32' y='41' font-family='Georgia' font-size='24' text-anchor='middle' fill='%23fff6dc'%3ECN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +72,15 @@ nav.main a.on{background:rgba(201,162,79,.18);color:#fff}
 .iconbtn:hover{background:rgba(255,255,255,.08)}
 .iconbtn .n{position:absolute;top:-4px;right:-4px;background:var(--gold-2);color:#1c1f22;font-size:.7rem;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .menuBtn{display:none}
+.langbtn{width:auto;min-width:40px;padding:0 10px;font-weight:700;font-size:.8rem;letter-spacing:.5px;margin-left:6px}
+nav.main + .langbtn{margin-left:8px}
+@media (max-width:860px){ .langbtn{margin-left:auto} .langbtn ~ .menuBtn{margin-left:0} }
+/* Menú de compartir */
+.sharemenu{position:absolute;z-index:80;min-width:230px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22);padding:6px}
+.sharemenu a,.sharemenu button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:10px;text-decoration:none;border:0;background:none;font:inherit;font-size:.94rem;cursor:pointer;text-align:left;color:var(--ink)}
+.sharemenu a:hover,.sharemenu button:hover{background:var(--gold-soft)}
+.sharemenu svg{width:20px;height:20px;flex:none}
+.sharemenu .sep{height:1px;background:var(--line);margin:4px 6px}
 @media (max-width:1120px){ .brand small{display:none} nav.main a{padding:8px 9px;font-size:.9rem} }
 @media (max-width:860px){
   nav.main{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--green);padding:10px 16px 18px;display:none;border-bottom:1px solid rgba(201,162,79,.35)}
@@ -422,17 +446,18 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
   <div class="wrap">
     <a class="brand" href="#/" aria-label="Inicio">
       <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#b8913a"/><circle cx="32" cy="32" r="23.5" fill="none" stroke="#fff6dc" stroke-width="2" stroke-dasharray="2 3"/><text x="32" y="40.5" font-family="Georgia,serif" font-size="22" text-anchor="middle" fill="#fff6dc">CN</text></svg>
-      <span><b id="siteTitle">Colección Numismática</b><small id="siteTag">Monedas · Medallas · Billetes</small></span>
+      <span><b id="siteTitle">Colección Numismática</b><small id="siteTag" data-t="Monedas · Medallas · Billetes|Coins · Medals · Banknotes">Monedas · Medallas · Billetes</small></span>
     </a>
     <nav class="main" id="nav">
-      <a href="#/" data-r="inicio">Inicio</a>
-      <a href="#/catalogo" data-r="catalogo">Catálogo</a>
-      <a href="#/mapa" data-r="mapa">Mapa</a>
-      <a href="#/cronologia" data-r="cronologia">Cronología</a>
-      <a href="#/favoritas" data-r="favoritas" aria-label="Favoritas">♥ Favoritas<span class="cnt" id="favN"></span></a>
-      <a href="#/coleccion" data-r="coleccion">La colección</a>
-      <a href="#/contacto" data-r="contacto" id="navContacto">Contacto</a>
+      <a href="#/" data-r="inicio" data-t="Inicio|Home">Inicio</a>
+      <a href="#/catalogo" data-r="catalogo" data-t="Catálogo|Catalogue">Catálogo</a>
+      <a href="#/mapa" data-r="mapa" data-t="Mapa|Map">Mapa</a>
+      <a href="#/cronologia" data-r="cronologia" data-t="Cronología|Timeline">Cronología</a>
+      <a href="#/favoritas" data-r="favoritas"><span data-t="♥ Favoritas|♥ Favourites">♥ Favoritas</span><span class="cnt" id="favN"></span></a>
+      <a href="#/coleccion" data-r="coleccion" data-t="La colección|The collection">La colección</a>
+      <a href="#/contacto" data-r="contacto" id="navContacto" data-t="Contacto|Contact">Contacto</a>
     </nav>
+    <button class="iconbtn langbtn" id="langBtn" type="button" title="English / Español"><span id="langTxt">EN</span></button>
     <button class="iconbtn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" title="Tema claro / oscuro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="iconbtn" id="cartBtn" type="button" aria-label="Cesta" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="cartN">0</span></button>
     <button class="iconbtn menuBtn" id="menuBtn" type="button" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -442,11 +467,12 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
 <footer class="site">
   <div class="wrap">
     <div><b id="footTitle">Colección Numismática</b><div class="small" id="footUpd"></div></div>
-    <div><a href="#/catalogo">Catálogo</a> · <a href="#/coleccion">La colección</a> · <a href="#/contacto">Contacto</a><div class="small">Imágenes y textos propiedad de la colección. Prohibida su reproducción sin permiso.</div><div class="small" id="footVisitas" hidden>Esta web cuenta las visitas de forma anónima, sin cookies ni datos personales.</div><div class="small" id="footAdmin" hidden>👤 Modo propietario: sus visitas no se cuentan en este navegador.</div></div>
+    <div><a href="#/catalogo" data-t="Catálogo|Catalogue">Catálogo</a> · <a href="#/coleccion" data-t="La colección|The collection">La colección</a> · <a href="#/contacto" data-t="Contacto|Contact">Contacto</a><div class="small" data-t="Imágenes y textos propiedad de la colección. Prohibida su reproducción sin permiso.|Images and texts belong to the collection. Reproduction without permission is prohibited.">Imágenes y textos propiedad de la colección. Prohibida su reproducción sin permiso.</div><div class="small" id="footVisitas" hidden data-t="Esta web cuenta las visitas de forma anónima, sin cookies ni datos personales.|This website counts visits anonymously, without cookies or personal data.">Esta web cuenta las visitas de forma anónima, sin cookies ni datos personales.</div><div class="small" id="footAdmin" hidden data-t="👤 Modo propietario: sus visitas no se cuentan en este navegador.|👤 Owner mode: your visits are not counted in this browser.">👤 Modo propietario: sus visitas no se cuentan en este navegador.</div></div>
   </div>
 </footer>
 <aside class="drawer" id="drawer" aria-label="Cesta"></aside>
 
+<script id="dic" type="application/json">{"paises": [["724", "España", "Spain", "ESPAÑA", "ESPANA", "REINO DE ESPAÑA", "AL-ANDALUS", "HISPANIA", "CASTILLA", "ARAGON", "CATALUÑA", "NAVARRA", "LEON"], ["620", "Portugal", "Portugal", "PORTUGAL"], ["250", "Francia", "France", "FRANCIA", "GALIA"], ["826", "Reino Unido", "United Kingdom", "REINO UNIDO", "GRAN BRETAÑA", "INGLATERRA", "ESCOCIA", "GALES", "IRLANDA DEL NORTE", "UK"], ["372", "Irlanda", "Ireland", "IRLANDA", "EIRE"], ["276", "Alemania", "Germany", "ALEMANIA", "PRUSIA", "BAVIERA", "SAJONIA", "REP. FED. ALEMANA", "REPUBLICA FEDERAL ALEMANA", "RFA", "RDA", "REPUBLICA DEMOCRATICA ALEMANA", "IMPERIO ALEMAN", "TERCER REICH"], ["380", "Italia", "Italy", "ITALIA", "ROMA", "IMPERIO ROMANO", "REPUBLICA ROMANA", "ESTADOS PAPALES", "ESTADOS PONTIFICIOS", "NAPOLES", "SICILIA", "CERDEÑA", "VENECIA", "GENOVA", "FLORENCIA", "TOSCANA", "MILAN"], ["336", "Vaticano", "Vatican City", "VATICANO", "CIUDAD DEL VATICANO", "SANTA SEDE"], ["674", "San Marino", "San Marino", "SAN MARINO"], ["492", "Mónaco", "Monaco", "MONACO"], ["020", "Andorra", "Andorra", "ANDORRA"], ["470", "Malta", "Malta", "MALTA", "ORDEN DE MALTA"], ["438", "Liechtenstein", "Liechtenstein", "LIECHTENSTEIN"], ["442", "Luxemburgo", "Luxembourg", "LUXEMBURGO"], ["056", "Bélgica", "Belgium", "BELGICA"], ["528", "Países Bajos", "Netherlands", "PAISES BAJOS", "HOLANDA"], ["756", "Suiza", "Switzerland", "SUIZA"], ["040", "Austria", "Austria", "AUSTRIA", "AUSTRIA-HUNGRIA", "IMPERIO AUSTROHUNGARO"], ["348", "Hungría", "Hungary", "HUNGRIA"], ["203", "Chequia", "Czechia", "CHEQUIA", "REPUBLICA CHECA", "CHECOSLOVAQUIA", "BOHEMIA"], ["703", "Eslovaquia", "Slovakia", "ESLOVAQUIA"], ["616", "Polonia", "Poland", "POLONIA"], ["643", "Rusia", "Russia", "RUSIA", "URSS", "UNION SOVIETICA", "IMPERIO RUSO"], ["804", "Ucrania", "Ukraine", "UCRANIA"], ["112", "Bielorrusia", "Belarus", "BIELORRUSIA", "BELARUS"], ["440", "Lituania", "Lithuania", "LITUANIA"], ["428", "Letonia", "Latvia", "LETONIA"], ["233", "Estonia", "Estonia", "ESTONIA"], ["246", "Finlandia", "Finland", "FINLANDIA"], ["752", "Suecia", "Sweden", "SUECIA"], ["578", "Noruega", "Norway", "NORUEGA"], ["208", "Dinamarca", "Denmark", "DINAMARCA"], ["352", "Islandia", "Iceland", "ISLANDIA"], ["304", "Groenlandia", "Greenland", "GROENLANDIA"], ["705", "Eslovenia", "Slovenia", "ESLOVENIA"], ["191", "Croacia", "Croatia", "CROACIA"], ["070", "Bosnia y Herzegovina", "Bosnia and Herzegovina", "BOSNIA", "BOSNIA Y HERZEGOVINA", "BOSNIA-HERZEGOVINA"], ["688", "Serbia", "Serbia", "SERBIA", "YUGOSLAVIA"], ["499", "Montenegro", "Montenegro", "MONTENEGRO"], ["807", "Macedonia del Norte", "North Macedonia", "MACEDONIA", "MACEDONIA DEL NORTE"], ["008", "Albania", "Albania", "ALBANIA"], ["300", "Grecia", "Greece", "GRECIA", "GRECIA ANTIGUA", "ATENAS", "MACEDONIA ANTIGUA"], ["100", "Bulgaria", "Bulgaria", "BULGARIA"], ["642", "Rumanía", "Romania", "RUMANIA", "RUMANÍA"], ["498", "Moldavia", "Moldova", "MOLDAVIA"], ["792", "Turquía", "Turkey", "TURQUIA", "IMPERIO OTOMANO", "BIZANCIO", "IMPERIO BIZANTINO"], ["196", "Chipre", "Cyprus", "CHIPRE"], ["376", "Israel", "Israel", "ISRAEL", "JUDEA", "PALESTINA"], ["422", "Líbano", "Lebanon", "LIBANO"], ["760", "Siria", "Syria", "SIRIA"], ["400", "Jordania", "Jordan", "JORDANIA"], ["368", "Irak", "Iraq", "IRAK", "IRAQ", "MESOPOTAMIA"], ["364", "Irán", "Iran", "IRAN", "PERSIA", "IMPERIO PERSA"], ["682", "Arabia Saudí", "Saudi Arabia", "ARABIA SAUDI", "ARABIA SAUDITA"], ["784", "Emiratos Árabes Unidos", "United Arab Emirates", "EMIRATOS ARABES UNIDOS", "EMIRATOS ARABES"], ["634", "Catar", "Qatar", "CATAR", "QATAR"], ["414", "Kuwait", "Kuwait", "KUWAIT"], ["048", "Baréin", "Bahrain", "BAREIN", "BAHREIN"], ["512", "Omán", "Oman", "OMAN"], ["887", "Yemen", "Yemen", "YEMEN"], ["818", "Egipto", "Egypt", "EGIPTO"], ["504", "Marruecos", "Morocco", "MARRUECOS"], ["012", "Argelia", "Algeria", "ARGELIA"], ["788", "Túnez", "Tunisia", "TUNEZ", "CARTAGO"], ["434", "Libia", "Libya", "LIBIA"], ["729", "Sudán", "Sudan", "SUDAN"], ["231", "Etiopía", "Ethiopia", "ETIOPIA"], ["706", "Somalia", "Somalia", "SOMALIA"], ["404", "Kenia", "Kenya", "KENIA"], ["834", "Tanzania", "Tanzania", "TANZANIA"], ["800", "Uganda", "Uganda", "UGANDA"], ["566", "Nigeria", "Nigeria", "NIGERIA"], ["288", "Ghana", "Ghana", "GHANA"], ["686", "Senegal", "Senegal", "SENEGAL"], ["384", "Costa de Marfil", "Ivory Coast", "COSTA DE MARFIL"], ["466", "Malí", "Mali", "MALI"], ["478", "Mauritania", "Mauritania", "MAURITANIA"], ["562", "Níger", "Niger", "NIGER"], ["148", "Chad", "Chad", "CHAD"], ["120", "Camerún", "Cameroon", "CAMERUN"], ["226", "Guinea Ecuatorial", "Equatorial Guinea", "GUINEA ECUATORIAL"], ["178", "Congo", "Congo", "CONGO"], ["180", "R. D. del Congo", "DR Congo", "REPUBLICA DEMOCRATICA DEL CONGO", "ZAIRE", "CONGO BELGA"], ["024", "Angola", "Angola", "ANGOLA"], ["508", "Mozambique", "Mozambique", "MOZAMBIQUE"], ["716", "Zimbabue", "Zimbabwe", "ZIMBABUE", "ZIMBABWE", "RODESIA"], ["894", "Zambia", "Zambia", "ZAMBIA"], ["450", "Madagascar", "Madagascar", "MADAGASCAR"], ["516", "Namibia", "Namibia", "NAMIBIA"], ["072", "Botsuana", "Botswana", "BOTSUANA"], ["710", "Sudáfrica", "South Africa", "SUDAFRICA"], ["840", "Estados Unidos", "United States", "ESTADOS UNIDOS", "EEUU", "EE.UU.", "EE. UU.", "USA", "ESTADOS UNIDOS DE AMERICA"], ["124", "Canadá", "Canada", "CANADA"], ["484", "México", "Mexico", "MEXICO", "NUEVA ESPAÑA"], ["320", "Guatemala", "Guatemala", "GUATEMALA"], ["084", "Belice", "Belize", "BELICE"], ["340", "Honduras", "Honduras", "HONDURAS"], ["222", "El Salvador", "El Salvador", "EL SALVADOR"], ["558", "Nicaragua", "Nicaragua", "NICARAGUA"], ["188", "Costa Rica", "Costa Rica", "COSTA RICA"], ["591", "Panamá", "Panama", "PANAMA"], ["192", "Cuba", "Cuba", "CUBA"], ["214", "República Dominicana", "Dominican Republic", "REPUBLICA DOMINICANA", "SANTO DOMINGO"], ["332", "Haití", "Haiti", "HAITI"], ["388", "Jamaica", "Jamaica", "JAMAICA"], ["044", "Bahamas", "Bahamas", "BAHAMAS"], ["630", "Puerto Rico", "Puerto Rico", "PUERTO RICO"], ["780", "Trinidad y Tobago", "Trinidad and Tobago", "TRINIDAD Y TOBAGO"], ["170", "Colombia", "Colombia", "COLOMBIA", "NUEVA GRANADA"], ["862", "Venezuela", "Venezuela", "VENEZUELA"], ["218", "Ecuador", "Ecuador", "ECUADOR"], ["604", "Perú", "Peru", "PERU"], ["068", "Bolivia", "Bolivia", "BOLIVIA", "POTOSI"], ["152", "Chile", "Chile", "CHILE"], ["032", "Argentina", "Argentina", "ARGENTINA"], ["858", "Uruguay", "Uruguay", "URUGUAY"], ["600", "Paraguay", "Paraguay", "PARAGUAY"], ["076", "Brasil", "Brazil", "BRASIL"], ["328", "Guyana", "Guyana", "GUYANA"], ["740", "Surinam", "Suriname", "SURINAM"], ["156", "China", "China", "CHINA"], ["158", "Taiwán", "Taiwan", "TAIWAN", "FORMOSA"], ["344", "Hong Kong", "Hong Kong", "HONG KONG"], ["392", "Japón", "Japan", "JAPON"], ["410", "Corea del Sur", "South Korea", "COREA DEL SUR", "COREA"], ["408", "Corea del Norte", "North Korea", "COREA DEL NORTE"], ["496", "Mongolia", "Mongolia", "MONGOLIA"], ["356", "India", "India", "INDIA"], ["586", "Pakistán", "Pakistan", "PAKISTAN"], ["050", "Bangladés", "Bangladesh", "BANGLADES", "BANGLADESH"], ["144", "Sri Lanka", "Sri Lanka", "SRI LANKA", "CEILAN"], ["524", "Nepal", "Nepal", "NEPAL"], ["004", "Afganistán", "Afghanistan", "AFGANISTAN"], ["764", "Tailandia", "Thailand", "TAILANDIA", "SIAM"], ["704", "Vietnam", "Vietnam", "VIETNAM"], ["116", "Camboya", "Cambodia", "CAMBOYA"], ["418", "Laos", "Laos", "LAOS"], ["104", "Myanmar", "Myanmar", "MYANMAR", "BIRMANIA"], ["458", "Malasia", "Malaysia", "MALASIA"], ["702", "Singapur", "Singapore", "SINGAPUR"], ["360", "Indonesia", "Indonesia", "INDONESIA"], ["608", "Filipinas", "Philippines", "FILIPINAS"], ["036", "Australia", "Australia", "AUSTRALIA"], ["554", "Nueva Zelanda", "New Zealand", "NUEVA ZELANDA"], ["398", "Kazajistán", "Kazakhstan", "KAZAJISTAN"], ["860", "Uzbekistán", "Uzbekistan", "UZBEKISTAN"], ["268", "Georgia", "Georgia", "GEORGIA"], ["051", "Armenia", "Armenia", "ARMENIA"], ["031", "Azerbaiyán", "Azerbaijan", "AZERBAIYAN"], ["292", "Gibraltar", "Gibraltar", "GIBRALTAR"]], "historicos": {"ROMA": "Rome", "IMPERIO ROMANO": "Roman Empire", "REPUBLICA ROMANA": "Roman Republic", "PRUSIA": "Prussia", "URSS": "USSR", "UNION SOVIETICA": "Soviet Union", "PERSIA": "Persia", "IMPERIO OTOMANO": "Ottoman Empire", "BIZANCIO": "Byzantium", "IMPERIO BIZANTINO": "Byzantine Empire", "YUGOSLAVIA": "Yugoslavia", "CHECOSLOVAQUIA": "Czechoslovakia", "INGLATERRA": "England", "ESCOCIA": "Scotland", "GALES": "Wales", "HOLANDA": "Holland", "AUSTRIA-HUNGRIA": "Austria-Hungary", "IMPERIO AUSTROHUNGARO": "Austro-Hungarian Empire", "ESTADOS PONTIFICIOS": "Papal States", "ESTADOS PAPALES": "Papal States", "NUEVA ESPAÑA": "New Spain", "GRECIA ANTIGUA": "Ancient Greece", "CARTAGO": "Carthage", "AL-ANDALUS": "Al-Andalus", "HISPANIA": "Hispania", "CASTILLA": "Castile", "ARAGON": "Aragon", "CATALUÑA": "Catalonia", "NAVARRA": "Navarre", "LEON": "León", "NAPOLES": "Naples", "SICILIA": "Sicily", "CERDEÑA": "Sardinia", "VENECIA": "Venice", "GENOVA": "Genoa", "FLORENCIA": "Florence", "TOSCANA": "Tuscany", "MILAN": "Milan", "BAVIERA": "Bavaria", "SAJONIA": "Saxony", "IMPERIO ALEMAN": "German Empire", "TERCER REICH": "Third Reich", "RFA": "West Germany", "RDA": "East Germany", "REPUBLICA DEMOCRATICA ALEMANA": "East Germany", "REPUBLICA FEDERAL ALEMANA": "West Germany", "REP. FED. ALEMANA": "West Germany", "IMPERIO RUSO": "Russian Empire", "BOHEMIA": "Bohemia", "RODESIA": "Rhodesia", "ZAIRE": "Zaire", "CONGO BELGA": "Belgian Congo", "CEILAN": "Ceylon", "BIRMANIA": "Burma", "SIAM": "Siam", "FORMOSA": "Formosa", "NUEVA GRANADA": "New Granada", "POTOSI": "Potosí", "MESOPOTAMIA": "Mesopotamia", "JUDEA": "Judea", "ATENAS": "Athens", "MACEDONIA ANTIGUA": "Ancient Macedonia", "IMPERIO PERSA": "Persian Empire", "ORDEN DE MALTA": "Order of Malta", "SANTA SEDE": "Holy See", "SANTO DOMINGO": "Santo Domingo"}, "tipo": {"Moneda antigua": "Ancient coin", "Moneda española": "Spanish coin", "Moneda extranjera": "Foreign coin", "Medalla española": "Spanish medal", "Medalla extranjera": "Foreign medal", "Ficha": "Token (ficha)", "Token": "Token", "Jetón": "Jeton", "Billete": "Banknote", "Otro": "Other"}, "sub": {"Moneda ibérica": "Iberian coinage", "Moneda Hispanomusulmana": "Hispano-Muslim coinage", "Moneda Medieval": "Medieval coinage", "RRCC-Felipe II": "Catholic Monarchs – Philip II", "Felipe III-Felipe IV-Carlos II": "Philip III – Philip IV – Charles II", "Felipe V-Fernando VI": "Philip V – Ferdinand VI", "Carlos III-Carlos IV": "Charles III – Charles IV", "Bonaparte-Fernando VII": "Joseph Bonaparte – Ferdinand VII", "Isabel II": "Isabella II", "Gob. Provisional-Amadeo-Alfonso XII": "Provisional Government – Amadeo I – Alfonso XII", "Alfonso XIII": "Alfonso XIII", "2ª República-Guerra Civil": "Second Republic – Civil War", "Francisco Franco": "Francisco Franco", "Juan Carlos I-Felipe VI": "Juan Carlos I – Felipe VI", "Rusia / URSS": "Russia / USSR", "Otro": "Other", "Otras": "Others", "Grecia antigua": "Ancient Greece", "República romana": "Roman Republic", "Imperio romano": "Roman Empire", "Provinciales romanas": "Roman provincial", "Billete español": "Spanish banknote", "Billete extranjero": "Foreign banknote"}, "mat": {"Oro": "Gold", "Plata": "Silver", "Cobre": "Copper", "Bronce": "Bronze", "Bronce dorado": "Gilt bronze", "Bronce plateado": "Silvered bronze", "Níquel": "Nickel", "Metal blanco": "White metal", "Aluminio": "Aluminium", "Latón": "Brass", "Metal esmaltado": "Enamelled metal", "Porcelana": "Porcelain", "Cartón": "Cardboard", "Otro": "Other"}, "cons": {"SC": ["sin circular", "UNC", "uncirculated"], "XF": ["extraordinariamente bien conservada", "XF", "extremely fine"], "VF": ["muy bien conservada", "VF", "very fine"], "F": ["bien conservada", "F", "fine"]}}</script>
 <script>
 /* Datos: los genera la aplicación «Mi Colección Numismática» en datos/catalogo.js
    (window.CATALOGO y window.WEBCONFIG). Se cargan con marca de tiempo para no usar copias antiguas. */
@@ -464,8 +490,51 @@ const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
-const fmtN = n => Number(n).toLocaleString('es-ES');
-const fmtEur = n => Number(n).toLocaleString('es-ES',{style:'currency',currency:(CFG.tienda && CFG.tienda.moneda) || 'EUR'});
+/* ---------- Idiomas: español / inglés ---------- */
+const DIC = JSON.parse(document.getElementById('dic').textContent);
+let LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'es'){ try{ localStorage.setItem('cn-lang', q); }catch{} return q; }
+  try{ const g = localStorage.getItem('cn-lang'); if (g === 'en' || g === 'es') return g; }catch{}
+  return /^(es|ca|gl|eu)\b/i.test(navigator.language || 'es') ? 'es' : 'en';     // visitantes de fuera: inglés
+})();
+const L = (es, en) => LANG === 'en' ? en : es;
+const LOC = () => LANG === 'en' ? 'en-GB' : 'es-ES';
+const fmtN = n => Number(n).toLocaleString(LOC());
+const fmtEur = n => Number(n).toLocaleString(LOC(),{style:'currency',currency:(CFG.tienda && CFG.tienda.moneda) || 'EUR'});
+const nP = n => `${fmtN(n)} ${n === 1 ? L('pieza', 'piece') : L('piezas', 'pieces')}`;
+// Valores de los datos (tipo, época, material, país…) en el idioma del visitante; los filtros siguen usando el valor original
+const tTipo = v => v && LANG === 'en' ? (DIC.tipo[v] || v) : (v || '');
+const tMat = v => v && LANG === 'en' ? (DIC.mat[v] || v) : (v || '');
+function paisEn(v){ const k = normPais(v); if (DIC.historicos[k]) return DIC.historicos[k]; const iso = isoDe(v); return iso ? NOMBRE_ISO_EN.get(iso) : null; }
+const tPais = v => v && LANG === 'en' ? (paisEn(v) || v) : (v || '');
+const tSub = v => v && LANG === 'en' ? (DIC.sub[v] || DIC.tipo[v] || paisEn(v) || v) : (v || '');
+const tCons = v => v && LANG === 'en' ? ((DIC.cons[v] || [])[1] || v) : (v || '');
+const consTxt = v => (DIC.cons[v] || [])[LANG === 'en' ? 2 : 0] || '';
+const FAMS = {'Monedas':['Monedas','Coins'], 'Medallas':['Medallas','Medals'], 'Billetes':['Billetes','Banknotes'], 'Otras piezas':['Otras piezas','Other items']};
+const tFam = v => (FAMS[v] || [v, v])[LANG === 'en' ? 1 : 0];
+const anioTxt = n => n < 0 ? L(`${-n} a. C.`, `${-n} BC`) : String(n);
+function tSiglo(s){
+  if (LANG !== 'en' || !s) return s;
+  const m = s.match(/^Siglo ([IVXLC]+)( a\. C\.)?$/); if (!m) return s;
+  const ROM = {I:1,V:5,X:10,L:50,C:100}; let v = 0, prev = 0;
+  for (const ch of m[1].split('').reverse()){ const x = ROM[ch]; v += x < prev ? -x : x; prev = Math.max(prev, x); }
+  const suf = v % 100 >= 11 && v % 100 <= 13 ? 'th' : ({1:'st', 2:'nd', 3:'rd'}[v % 10] || 'th');
+  return `${v}${suf} century${m[2] ? ' BC' : ''}`;
+}
+// Textos propios de la web (con versión inglesa opcional). Si no hay versión inglesa y el texto es el que viene por defecto, se traduce.
+const POR_DEFECTO = {
+  titulo:['Colección Numismática', 'Numismatic Collection'], etiqueta:['Colección particular', 'Private collection'],
+  subtitulo:['Monedas, medallas y billetes catalogados pieza a pieza: historia que cabe en la palma de la mano.', 'Coins, medals and banknotes catalogued piece by piece: history that fits in the palm of your hand.']
+};
+const TXT = k => {
+  const en = (CFG.en || {})[k];
+  if (LANG !== 'en') return CFG[k];
+  if (en) return en;
+  const d = POR_DEFECTO[k]; if (d && norm(CFG[k]) === norm(d[0])) return d[1];
+  return CFG[k];
+};
+const anioVis = t => LANG === 'en' ? String(t || '').replace(/\s*a\.?\s*de\s*C\.?|\s*a\.?\s*C\.?/i, ' BC').replace(/\s*d\.?\s*C\.?/i, ' AD') : (t || '');
 let P = [], CFG = {}, BYID = new Map(), ULTIMA = [];
 
 /* ---------- Tienda (preparada; se activa desde la aplicación cuando se quiera vender online) ---------- */
@@ -474,7 +543,7 @@ const Tienda = {
   items(){ try{ return JSON.parse(localStorage.getItem('cn-cesta') || '[]'); }catch{ return []; } },
   guardar(a){ try{ localStorage.setItem('cn-cesta', JSON.stringify(a)); }catch{} this.pintar(); },
   vendible(p){ return this.activa && p.estado === 'en venta' && p.precio > 0; },
-  add(id){ const a = this.items(); if (!a.includes(id)) a.push(id); this.guardar(a); toast('Añadida a la cesta'); },
+  add(id){ const a = this.items(); if (!a.includes(id)) a.push(id); this.guardar(a); toast(L('Añadida a la cesta', 'Added to basket')); },
   quitar(id){ this.guardar(this.items().filter(x => x !== id)); },
   total(){ return this.items().reduce((t,id) => t + ((BYID.get(id) || {}).precio || 0), 0); },
   pintar(){
@@ -482,10 +551,10 @@ const Tienda = {
     if (!this.activa) return;
     const a = this.items().filter(id => BYID.has(id));
     $('#cartN').textContent = a.length;
-    $('#drawer').innerHTML = `<header><b class="serif" style="font-size:1.5rem">Su cesta</b><button class="btn" type="button" data-cerrar>Cerrar</button></header>
-      <div class="items">${a.length ? a.map(id => { const p = BYID.get(id); return `<div class="it">${p.mini ? `<img src="${esc(p.mini)}" alt="">` : '<span></span>'}<div><b>${esc(titulo(p))}</b><br><small>${esc(p.ref)}</small></div><div style="text-align:right">${fmtEur(p.precio)}<br><button class="btn" style="padding:3px 10px;font-size:.75rem" data-quitar="${p.id}">Quitar</button></div></div>`; }).join('') : '<p style="color:var(--muted)">La cesta está vacía.</p>'}</div>
+    $('#drawer').innerHTML = `<header><b class="serif" style="font-size:1.5rem">${L('Su cesta', 'Your basket')}</b><button class="btn" type="button" data-cerrar>${L('Cerrar', 'Close')}</button></header>
+      <div class="items">${a.length ? a.map(id => { const p = BYID.get(id); return `<div class="it">${p.mini ? `<img src="${esc(p.mini)}" alt="">` : '<span></span>'}<div><b>${esc(titulo(p))}</b><br><small>${esc(p.ref)}</small></div><div style="text-align:right">${fmtEur(p.precio)}<br><button class="btn" style="padding:3px 10px;font-size:.75rem" data-quitar="${p.id}">${L('Quitar', 'Remove')}</button></div></div>`; }).join('') : `<p style="color:var(--muted)">${L('La cesta está vacía.', 'Your basket is empty.')}</p>`}</div>
       <footer><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px"><span>Total</span><span>${fmtEur(this.total())}</span></div>
-      <button class="btn gold" style="width:100%;justify-content:center" type="button" data-pagar ${a.length ? '' : 'disabled'}>Finalizar compra</button></footer>`;
+      <button class="btn gold" style="width:100%;justify-content:center" type="button" data-pagar ${a.length ? '' : 'disabled'}>${L('Finalizar compra', 'Checkout')}</button></footer>`;
   },
   pagar(){
     // Punto de conexión con la pasarela de pago (Stripe, PayPal, Redsys…) cuando se active la tienda.
@@ -504,14 +573,14 @@ $('#drawer').addEventListener('click', e => {
 
 /* ---------- Utilidades de datos ---------- */
 function titulo(p){
-  const v = [p.valor, p.anio].filter(Boolean).join(' · ');
+  const v = [p.valor, anioVis(p.anio)].filter(Boolean).join(' · ');
   if (v) return v;
-  return p.tipo || 'Pieza';
+  return tTipo(p.tipo) || L('Pieza', 'Piece');
 }
-function subtitulo(p){ return [p.pais, p.gobernante].filter(Boolean).join(' · '); }
+function subtitulo(p){ return [tPais(p.pais), p.gobernante].filter(Boolean).join(' · '); }
 function familia(p){ const t = norm(p.tipo); return t.startsWith('moneda') ? 'Monedas' : t.startsWith('medalla') ? 'Medallas' : t.startsWith('billete') ? 'Billetes' : 'Otras piezas'; }
 // Estados (claves internas del catálogo) → etiqueta que ve el visitante
-const ESTADO_TXT = {'en venta':'Disponible','vendido':'No disponible','disponible':'Almacenada'};
+const ESTADO_TXT = {get 'en venta'(){ return L('Disponible', 'Available'); }, get 'vendido'(){ return L('No disponible', 'Not available'); }, get 'disponible'(){ return L('Almacenada', 'In collection'); }};
 const ESTADO_CLS = {'en venta':'disp','vendido':'nodisp','disponible':'alm'};
 /* ---------- Favoritas (se guardan en el navegador de cada visitante) ---------- */
 const Fav = {
@@ -525,14 +594,15 @@ const Fav = {
   pintarContador(){ const n = [...this.get()].filter(id => BYID.has(id)).length; const e = $('#favN'); if (e) e.textContent = n || ''; }
 };
 const CORAZON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.8 1.2 5.2 3 1.4-1.8 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>';
-function botonFav(p){ const on = Fav.tiene(p.id); return `<button type="button" class="fav ${on ? 'on' : ''}" data-fav="${p.id}" aria-pressed="${on}" aria-label="${on ? 'Quitar de favoritas' : 'Añadir a favoritas'}" title="${on ? 'Quitar de favoritas' : 'Añadir a favoritas'}">${CORAZON}</button>`; }
+function botonFav(p){ const on = Fav.tiene(p.id); return `<button type="button" class="fav ${on ? 'on' : ''}" data-fav="${p.id}" aria-pressed="${on}" aria-label="${favTxt(on)}" title="${favTxt(on)}">${CORAZON}</button>`; }
+const favTxt = on => on ? L('Quitar de favoritas', 'Remove from favourites') : L('Añadir a favoritas', 'Add to favourites');
 // Un clic en cualquier corazón (tarjeta o ficha) marca o desmarca la pieza sin abrirla
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-fav]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
   const id = +b.dataset.fav, on = Fav.alternar(id);
-  document.querySelectorAll(`[data-fav="${id}"]`).forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); x.setAttribute('aria-label', on ? 'Quitar de favoritas' : 'Añadir a favoritas'); x.title = x.getAttribute('aria-label'); const t = x.querySelector('.favtxt'); if (t) t.textContent = on ? 'En favoritas' : 'Añadir a favoritas'; });
-  toast(on ? '♥ Añadida a favoritas' : 'Quitada de favoritas');
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); x.setAttribute('aria-label', favTxt(on)); x.title = x.getAttribute('aria-label'); const t = x.querySelector('.favtxt'); if (t) t.textContent = on ? L('En favoritas', 'In favourites') : L('Añadir a favoritas', 'Add to favourites'); });
+  toast(on ? L('♥ Añadida a favoritas', '♥ Added to favourites') : L('Quitada de favoritas', 'Removed from favourites'));
   if (!on && ruta().parts[0] === 'favoritas') pintar(false);
 }, true);
 /** Año numérico a partir del texto del año: «1868», «1.868», «1/1/1868», «1868-1870», «440 a. C.», «s. XVI» */
@@ -555,16 +625,16 @@ function siglo(n){
 }
 function ordenTipo(t){ const i = (CFG.ordenTipos || []).indexOf(t); return i < 0 ? 999 : i; }
 function ordenSub(p){ const l = (CFG.ordenSubgrupos || {})[p.tipo] || []; const i = l.indexOf(p.subgrupo); return i < 0 ? 999 : i; }
-function cmpTxt(a,b){ return String(a || '￿').localeCompare(String(b || '￿'), 'es', {numeric:true}); }
-function img(p, cls=''){ return p.mini ? `<img class="${cls}" src="${esc(p.mini)}" alt="${esc(titulo(p) + ' — ' + subtitulo(p))}" loading="lazy" decoding="async">` : '<span class="noimg">Sin fotografía</span>'; }
+function cmpTxt(a,b){ return String(a || '￿').localeCompare(String(b || '￿'), LANG, {numeric:true}); }
+function img(p, cls=''){ return p.mini ? `<img class="${cls}" src="${esc(p.mini)}" alt="${esc(titulo(p) + ' — ' + subtitulo(p))}" loading="lazy" decoding="async">` : `<span class="noimg">${L('Sin fotografía', 'No photo')}</span>`; }
 function toast(t){ document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast fade'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 
 function tarjeta(p){
   const badge = ESTADO_TXT[p.estado] ? `<span class="badge ${ESTADO_CLS[p.estado]}">${ESTADO_TXT[p.estado]}</span>` : '';
-  const price = (CFG.mostrarPrecios && p.precio > 0 && p.estado === 'en venta') ? `<span class="price">${fmtEur(p.precio)}</span>` : `<span>${esc(p.material || '')}</span>`;
+  const price = (CFG.mostrarPrecios && p.precio > 0 && p.estado === 'en venta') ? `<span class="price">${fmtEur(p.precio)}</span>` : `<span>${esc(tMat(p.material))}</span>`;
   return `<a class="card fade" href="#/pieza/${p.id}">
     <div class="ph">${img(p)}${badge}${botonFav(p)}</div>
-    <div class="tx"><span class="kicker">${p.destacada ? '<span class="estrella" title="Pieza destacada">★</span> ' : ''}${esc(p.subgrupo || p.tipo || '')}</span><h3>${esc(titulo(p))}</h3><span class="meta">${esc(subtitulo(p))}</span>
+    <div class="tx"><span class="kicker">${p.destacada ? `<span class="estrella" title="${L('Pieza destacada', 'Featured piece')}">★</span> ` : ''}${esc(tSub(p.subgrupo) || tTipo(p.tipo))}</span><h3>${esc(titulo(p))}</h3><span class="meta">${esc(subtitulo(p))}</span>
     <div class="foot">${price}<span>${esc(p.ref)}</span></div></div></a>`;
 }
 
@@ -602,7 +672,7 @@ function pintar(scroll){
 
 /* ---------- Portada ---------- */
 function vistaInicio(app){
-  document.title = CFG.titulo || 'Colección Numismática';
+  document.title = tituloSitio();
   const conFoto = P.filter(p => p.mini);
   // Selección destacada: cambia cada día, prioriza piezas con foto de anverso y reverso
   const dia = Math.floor(Date.now() / 864e5);
@@ -621,80 +691,81 @@ function vistaInicio(app){
   app.innerHTML = `
   <section class="hero"><div class="wrap">
     <div class="fade">
-      <div class="eyebrow">${esc(CFG.etiqueta || 'Colección particular')}</div>
-      <h1>${tituloHero(CFG.titulo || 'Colección Numismática')}</h1>
-      <p class="lead">${esc(CFG.subtitulo || 'Monedas, medallas y billetes catalogados pieza a pieza: historia que cabe en la palma de la mano.')}</p>
-      <a class="cta" href="#/catalogo">Explorar el catálogo <span aria-hidden="true">→</span></a>
-      <a class="cta ghost" href="#/coleccion" style="margin-left:8px">La colección</a>
+      <div class="eyebrow">${esc(TXT('etiqueta') || L('Colección particular', 'Private collection'))}</div>
+      <h1>${tituloHero(tituloSitio())}</h1>
+      <p class="lead">${esc(TXT('subtitulo') || L('Monedas, medallas y billetes catalogados pieza a pieza: historia que cabe en la palma de la mano.', 'Coins, medals and banknotes catalogued piece by piece: history that fits in the palm of your hand.'))}</p>
+      <a class="cta" href="#/catalogo">${L('Explorar el catálogo', 'Explore the catalogue')} <span aria-hidden="true">→</span></a>
+      <a class="cta ghost" href="#/coleccion" style="margin-left:8px">${L('La colección', 'The collection')}</a>
       <div class="stats">
-        <div><b>${fmtN(P.length)}</b><span>Piezas</span></div>
-        <div><b>${fmtN(paises.size)}</b><span>Países</span></div>
-        ${min != null ? `<div><b>${min < 0 ? -min + ' a. C.' : min}</b><span>Pieza más antigua</span></div>` : ''}
+        <div><b>${fmtN(P.length)}</b><span>${L('Piezas', 'Pieces')}</span></div>
+        <div><b>${fmtN(paises.size)}</b><span>${L('Países', 'Countries')}</span></div>
+        ${min != null ? `<div><b>${anioTxt(min)}</b><span>${L('Pieza más antigua', 'Oldest piece')}</span></div>` : ''}
       </div>
     </div>
-    <div class="showcase" aria-label="Piezas destacadas">${dest.map(p => `<a href="#/pieza/${p.id}" title="${esc(titulo(p) + ' · ' + subtitulo(p))}"><img src="${esc(p.mini)}" alt="${esc(titulo(p))}"></a>`).join('')}</div>
+    <div class="showcase" aria-label="${L('Piezas destacadas', 'Featured pieces')}">${dest.map(p => `<a href="#/pieza/${p.id}" title="${esc(titulo(p) + ' · ' + subtitulo(p))}"><img src="${esc(p.mini)}" alt="${esc(titulo(p))}"></a>`).join('')}</div>
   </div></section>
 
   ${destacadas.length ? `<section class="block"><div class="wrap">
-    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">Selección del coleccionista</div><h2>Piezas destacadas</h2></div>${destacadas.length > 8 ? `<a href="#/catalogo?dest=1">Ver las ${fmtN(destacadas.length)} →</a>` : ''}</div>
+    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">${L('Selección del coleccionista', "Collector's selection")}</div><h2>${L('Piezas destacadas', 'Featured pieces')}</h2></div>${destacadas.length > 8 ? `<a href="#/catalogo?dest=1">${L('Ver las', 'See all')} ${fmtN(destacadas.length)} →</a>` : ''}</div>
     <div class="grid">${mezcla(destacadas).slice(0, 8).map(tarjeta).join('')}</div>
   </div></section>` : ''}
 
   <section class="block"><div class="wrap">
-    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">Categorías</div><h2>Explore la colección</h2></div><a href="#/catalogo">Ver todo el catálogo →</a></div>
-    <div class="cats">${tipos.map(([t, l]) => { const f = l.find(p => p.mini); return `<a class="cat" href="#/catalogo?tipo=${encodeURIComponent(t)}"><div class="ph">${f ? `<img src="${esc(f.mini)}" alt="" loading="lazy">` : ''}</div><div class="tx"><b>${esc(t)}</b><span>${fmtN(l.length)} ${l.length === 1 ? 'pieza' : 'piezas'}</span></div></a>`; }).join('')}</div>
+    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">${L('Categorías', 'Categories')}</div><h2>${L('Explore la colección', 'Explore the collection')}</h2></div><a href="#/catalogo">${L('Ver todo el catálogo', 'See the whole catalogue')} →</a></div>
+    <div class="cats">${tipos.map(([t, l]) => { const f = l.find(p => p.mini); return `<a class="cat" href="#/catalogo?tipo=${encodeURIComponent(t)}"><div class="ph">${f ? `<img src="${esc(f.mini)}" alt="" loading="lazy">` : ''}</div><div class="tx"><b>${esc(tTipo(t))}</b><span>${nP(l.length)}</span></div></a>`; }).join('')}</div>
   </div></section>
 
   ${epocas.length ? `<section class="block"><div class="wrap">
-    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">Moneda española</div><h2>Un recorrido por la historia</h2></div></div>
-    <div class="timeline">${epocas.map(([s, l]) => `<a href="#/catalogo?tipo=${encodeURIComponent('Moneda española')}&sub=${encodeURIComponent(s)}"><b>${esc(s)}</b><span>${fmtN(l.length)} ${l.length === 1 ? 'pieza' : 'piezas'}</span></a>`).join('')}</div>
+    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">${tTipo('Moneda española')}</div><h2>${L('Un recorrido por la historia', 'A journey through history')}</h2></div></div>
+    <div class="timeline">${epocas.map(([s, l]) => `<a href="#/catalogo?tipo=${encodeURIComponent('Moneda española')}&sub=${encodeURIComponent(s)}"><b>${esc(tSub(s))}</b><span>${nP(l.length)}</span></a>`).join('')}</div>
   </div></section>` : ''}
 
   ${P.length ? `<section class="block"><div class="wrap"><div class="explora">
-    <a href="#/mapa" class="exp-card mapa"><span class="eyebrow">Explorar</span><b>La colección en el mapa</b><span>Descubra de qué países procede cada pieza y pulse un país para verlas.</span><i>Ver el mapa →</i></a>
-    <a href="#/cronologia" class="exp-card tiempo"><span class="eyebrow">Explorar</span><b>Línea del tiempo</b><span>Un viaje por la historia, de la pieza más antigua a la más moderna${min != null ? ` (desde ${min < 0 ? -min + ' a. C.' : min})` : ''}.</span><i>Ver la cronología →</i></a>
+    <a href="#/mapa" class="exp-card mapa"><span class="eyebrow">${L('Explorar', 'Explore')}</span><b>${L('La colección en el mapa', 'The collection on the map')}</b><span>${L('Descubra de qué países procede cada pieza y pulse un país para verlas.', 'Discover where each piece comes from and click a country to see them.')}</span><i>${L('Ver el mapa', 'View the map')} →</i></a>
+    <a href="#/cronologia" class="exp-card tiempo"><span class="eyebrow">${L('Explorar', 'Explore')}</span><b>${L('Línea del tiempo', 'Timeline')}</b><span>${L('Un viaje por la historia, de la pieza más antigua a la más moderna', 'A journey through history, from the oldest piece to the most recent')}${min != null ? ` (${L('desde', 'from')} ${anioTxt(min)})` : ''}.</span><i>${L('Ver la cronología', 'View the timeline')} →</i></a>
   </div></div></section>` : ''}
 
   ${topP.length ? `<section class="block"><div class="wrap">
-    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">Procedencia geográfica</div><h2>Por países</h2></div><a href="#/mapa">Ver en el mapa →</a></div>
-    <div class="chips">${topP.map(([n, l]) => `<a class="chip" href="#/catalogo?pais=${encodeURIComponent(n)}">${esc(n)} <i>${fmtN(l.length)}</i></a>`).join('')}</div>
+    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">${L('Procedencia geográfica', 'Geographical origin')}</div><h2>${L('Por países', 'By country')}</h2></div><a href="#/mapa">${L('Ver en el mapa', 'View on the map')} →</a></div>
+    <div class="chips">${topP.map(([n, l]) => `<a class="chip" href="#/catalogo?pais=${encodeURIComponent(n)}">${esc(tPais(n))} <i>${fmtN(l.length)}</i></a>`).join('')}</div>
   </div></section>` : ''}
 
   ${nuevas.length ? `<section class="block"><div class="wrap">
-    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">Novedades</div><h2>Últimas incorporaciones</h2></div><a href="#/catalogo?orden=nuevas">Ver más →</a></div>
+    <div class="sechead"><div><div class="eyebrow" style="color:var(--gold)">${L('Novedades', "What's new")}</div><h2>${L('Últimas incorporaciones', 'Latest additions')}</h2></div><a href="#/catalogo?orden=nuevas">${L('Ver más', 'See more')} →</a></div>
     <div class="grid">${nuevas.map(tarjeta).join('')}</div>
   </div></section>` : ''}
-  ${!P.length ? `<section class="block"><div class="wrap"><div class="empty">Todavía no hay piezas publicadas.</div></div></section>` : ''}`;
+  ${!P.length ? `<section class="block"><div class="wrap"><div class="empty">${L('Todavía no hay piezas publicadas.', 'No pieces have been published yet.')}</div></div></section>` : ''}`;
 }
+const tituloSitio = () => TXT('titulo') || L('Colección Numismática', 'Numismatic Collection');
 function tituloHero(t){ const w = esc(t).split(' '); if (w.length < 2) return w.join(' '); const last = w.pop(); return `${w.join(' ')} <em>${last}</em>`; }
 function agrupar(arr, fn){ const m = new Map(); arr.forEach(p => { const k = fn(p); if (!m.has(k)) m.set(k, []); m.get(k).push(p); }); return [...m.entries()]; }
 
 /* ---------- Catálogo ---------- */
 const FACETAS = [
-  {k:'tipo', q:'tipo', l:'Tipo de pieza', orden:(a,b) => ordenTipo(a) - ordenTipo(b)},
-  {k:'subgrupo', q:'sub', l:'Época / serie', dep:'tipo'},
-  {k:'pais', q:'pais', l:'País'},
-  {k:'material', q:'mat', l:'Material'},
-  {k:'conservacion', q:'cons', l:'Conservación', orden:(a,b) => ['SC','XF','VF','F'].indexOf(a) - ['SC','XF','VF','F'].indexOf(b)},
-  {k:'siglo', q:'siglo', l:'Siglo', orden:(a,b) => sigloNum(a) - sigloNum(b)},
-  {k:'estado', q:'est', l:'Disponibilidad', fmt:v => ESTADO_TXT[v] || v},
+  {k:'tipo', q:'tipo', get l(){ return L('Tipo de pieza', 'Type'); }, fmt:tTipo, orden:(a,b) => ordenTipo(a) - ordenTipo(b)},
+  {k:'subgrupo', q:'sub', get l(){ return L('Época / serie', 'Period / series'); }, fmt:tSub, dep:'tipo'},
+  {k:'pais', q:'pais', get l(){ return L('País', 'Country'); }, fmt:tPais},
+  {k:'material', q:'mat', l:'Material', fmt:tMat},
+  {k:'conservacion', q:'cons', get l(){ return L('Conservación', 'Grade'); }, fmt:v => LANG === 'en' ? `${tCons(v)} (${consTxt(v)})` : v, orden:(a,b) => ['SC','XF','VF','F'].indexOf(a) - ['SC','XF','VF','F'].indexOf(b)},
+  {k:'siglo', q:'siglo', get l(){ return L('Siglo', 'Century'); }, fmt:tSiglo, orden:(a,b) => sigloNum(a) - sigloNum(b)},
+  {k:'estado', q:'est', get l(){ return L('Disponibilidad', 'Availability'); }, fmt:v => ESTADO_TXT[v] || v},
 ];
 function sigloNum(s){ const P2 = P.find(p => siglo(p.anioNum) === s); return P2 ? P2.anioNum : 0; }
 const ORDENES = {
-  'relevancia': ['Orden de la colección', (a,b) => ordenTipo(a.tipo) - ordenTipo(b.tipo) || ordenSub(a) - ordenSub(b) || cmpTxt(a.pais, b.pais) || (a.anioNum ?? 9e9) - (b.anioNum ?? 9e9)],
-  'antiguas': ['Año: más antiguas primero', (a,b) => (a.anioNum ?? 9e9) - (b.anioNum ?? 9e9) || a.id - b.id],
-  'modernas': ['Año: más modernas primero', (a,b) => (b.anioNum ?? -9e9) - (a.anioNum ?? -9e9) || b.id - a.id],
-  'pais': ['País (A-Z)', (a,b) => cmpTxt(a.pais, b.pais) || (a.anioNum ?? 9e9) - (b.anioNum ?? 9e9)],
-  'nuevas': ['Últimas incorporaciones', (a,b) => b.id - a.id],
-  'precio': ['Precio', (a,b) => (a.precio || 9e9) - (b.precio || 9e9)],
+  'relevancia': [['Orden de la colección', 'Collection order'], (a,b) => ordenTipo(a.tipo) - ordenTipo(b.tipo) || ordenSub(a) - ordenSub(b) || cmpTxt(a.pais, b.pais) || (a.anioNum ?? 9e9) - (b.anioNum ?? 9e9)],
+  'antiguas': [['Año: más antiguas primero', 'Year: oldest first'], (a,b) => (a.anioNum ?? 9e9) - (b.anioNum ?? 9e9) || a.id - b.id],
+  'modernas': [['Año: más modernas primero', 'Year: newest first'], (a,b) => (b.anioNum ?? -9e9) - (a.anioNum ?? -9e9) || b.id - a.id],
+  'pais': [['País (A-Z)', 'Country (A-Z)'], (a,b) => cmpTxt(tPais(a.pais), tPais(b.pais)) || (a.anioNum ?? 9e9) - (b.anioNum ?? 9e9)],
+  'nuevas': [['Últimas incorporaciones', 'Latest additions'], (a,b) => b.id - a.id],
+  'precio': [['Precio', 'Price'], (a,b) => (a.precio || 9e9) - (b.precio || 9e9)],
 };
 const AGRUPAR = {
-  '': ['Sin agrupar'],
-  'tipo': ['Tipo', p => p.tipo || 'Otro', (a,b) => ordenTipo(a) - ordenTipo(b)],
-  'familia': ['Monedas / medallas', familia, (a,b) => ['Monedas','Medallas','Billetes','Otras piezas'].indexOf(a) - ['Monedas','Medallas','Billetes','Otras piezas'].indexOf(b)],
-  'pais': ['País', p => p.pais || 'Sin país', cmpTxt],
-  'subgrupo': ['Época / serie', p => p.subgrupo || 'Sin clasificar', null],
-  'siglo': ['Siglo', p => siglo(p.anioNum) || 'Sin fecha', (a,b) => sigloNum(a) - sigloNum(b)],
+  '': [['Sin agrupar', 'No grouping']],
+  'tipo': [['Tipo', 'Type'], p => p.tipo || 'Otro', (a,b) => ordenTipo(a) - ordenTipo(b), tTipo],
+  'familia': [['Monedas / medallas', 'Coins / medals'], familia, (a,b) => ['Monedas','Medallas','Billetes','Otras piezas'].indexOf(a) - ['Monedas','Medallas','Billetes','Otras piezas'].indexOf(b), tFam],
+  'pais': [['País', 'Country'], p => p.pais || '', (a,b) => cmpTxt(tPais(a), tPais(b)), v => tPais(v) || L('Sin país', 'No country')],
+  'subgrupo': [['Época / serie', 'Period / series'], p => p.subgrupo || '', null, v => tSub(v) || L('Sin clasificar', 'Unclassified')],
+  'siglo': [['Siglo', 'Century'], p => siglo(p.anioNum) || '', (a,b) => (a ? sigloNum(a) : 9e9) - (b ? sigloNum(b) : 9e9), v => tSiglo(v) || L('Sin fecha', 'Undated')],
 };
 let CAT = {cuantos: 48, vista: 'grid'};
 try{ CAT.vista = localStorage.getItem('cn-vista') || 'grid'; }catch{}
@@ -707,7 +778,7 @@ function filtrar(q, excepto){
     if (q.get('dest') && !p.destacada) return false;
     if (d != null && (p.anioNum == null || p.anioNum < d)) return false;
     if (h != null && (p.anioNum == null || p.anioNum > h)) return false;
-    if (t.length){ const txt = p.__txt || (p.__txt = norm([p.ref,p.tipo,p.subgrupo,p.pais,p.gobernante,p.valor,p.anio,p.ceca,p.material,p.leyAnverso,p.leyReverso,p.firma,p.canto,p.descripcion].join(' '))); if (!t.every(w => txt.includes(w))) return false; }
+    if (t.length){ const txt = p.__txt || (p.__txt = norm([p.ref,p.tipo,p.subgrupo,p.pais,p.gobernante,p.valor,p.anio,p.ceca,p.material,p.leyAnverso,p.leyReverso,p.firma,p.canto,p.descripcion,p.descripcionEn,DIC.tipo[p.tipo],DIC.sub[p.subgrupo],DIC.mat[p.material],p.pais && paisEn(p.pais)].join(' '))); if (!t.every(w => txt.includes(w))) return false; }
     return true;
   });
 }
@@ -723,8 +794,8 @@ function vistaCatalogo(app, q, scroll){
   lista.sort(ORDENES[orden][1]);
   ULTIMA = lista.map(p => p.id);
   const tipoSel = q.getAll('tipo');
-  const titulo1 = q.get('dest') && !tipoSel.length ? 'Piezas destacadas' : tipoSel.length === 1 ? tipoSel[0] : (q.get('pais') && !tipoSel.length ? q.get('pais') : 'Catálogo');
-  document.title = `${titulo1} · ${CFG.titulo || 'Colección Numismática'}`;
+  const titulo1 = q.get('dest') && !tipoSel.length ? L('Piezas destacadas', 'Featured pieces') : tipoSel.length === 1 ? tTipo(tipoSel[0]) : (q.get('pais') && !tipoSel.length ? tPais(q.get('pais')) : L('Catálogo', 'Catalogue'));
+  document.title = `${titulo1} · ${tituloSitio()}`;
   const prevFoco = document.activeElement && document.activeElement.id;
   const fac = FACETAS.map(f => {
     const base = filtrar(q, f.q);
@@ -742,42 +813,42 @@ function vistaCatalogo(app, q, scroll){
   const chips = [];
   FACETAS.forEach(f => q.getAll(f.q).forEach(v => chips.push(`<button type="button" data-quita="${f.q}" data-v="${esc(v)}">${esc(f.fmt ? f.fmt(v) : v)} ✕</button>`)));
   if (q.get('q')) chips.push(`<button type="button" data-quita="q">«${esc(q.get('q'))}» ✕</button>`);
-  if (q.get('dest')) chips.push(`<button type="button" data-quita="dest">★ Destacadas ✕</button>`);
-  if (q.get('desde') || q.get('hasta')) chips.push(`<button type="button" data-quita="anios">Años ${esc(q.get('desde') || '…')}–${esc(q.get('hasta') || '…')} ✕</button>`);
-  if (chips.length) chips.push(`<button type="button" class="clear" data-quita="todo">Quitar filtros</button>`);
+  if (q.get('dest')) chips.push(`<button type="button" data-quita="dest">★ ${L('Destacadas', 'Featured')} ✕</button>`);
+  if (q.get('desde') || q.get('hasta')) chips.push(`<button type="button" data-quita="anios">${L('Años', 'Years')} ${esc(q.get('desde') || '…')}–${esc(q.get('hasta') || '…')} ✕</button>`);
+  if (chips.length) chips.push(`<button type="button" class="clear" data-quita="todo">${L('Quitar filtros', 'Clear filters')}</button>`);
   let cuerpo = '';
   const mostrar = lista.slice(0, CAT.cuantos);
-  if (!lista.length) cuerpo = `<div class="empty"><b class="serif" style="font-size:1.5rem;color:var(--ink)">No hay piezas con esos criterios</b><br>Pruebe a quitar algún filtro.</div>`;
+  if (!lista.length) cuerpo = `<div class="empty"><b class="serif" style="font-size:1.5rem;color:var(--ink)">${L('No hay piezas con esos criterios', 'No pieces match these filters')}</b><br>${L('Pruebe a quitar algún filtro.', 'Try removing a filter.')}</div>`;
   else if (grp){
-    const [, fn, cmp] = AGRUPAR[grp];
+    const [, fn, cmp, fmtG] = AGRUPAR[grp];
     let grupos = agrupar(lista, fn);
     if (cmp) grupos.sort((a,b) => cmp(a[0], b[0]));
     else grupos.sort((a,b) => { const pa = a[1][0], pb = b[1][0]; return ordenTipo(pa.tipo) - ordenTipo(pb.tipo) || ordenSub(pa) - ordenSub(pb) || cmpTxt(a[0], b[0]); });
     let quedan = CAT.cuantos;
-    cuerpo = '<div class="grid">' + grupos.map(([g, l]) => { if (quedan <= 0) return ''; const v = l.slice(0, quedan); quedan -= v.length; return `<div class="grouph"><h2>${esc(g)}</h2><span>${fmtN(l.length)} ${l.length === 1 ? 'pieza' : 'piezas'}</span></div>` + v.map(tarjeta).join(''); }).join('') + '</div>';
+    cuerpo = '<div class="grid">' + grupos.map(([g, l]) => { if (quedan <= 0) return ''; const v = l.slice(0, quedan); quedan -= v.length; return `<div class="grouph"><h2>${esc(fmtG ? fmtG(g) : g)}</h2><span>${nP(l.length)}</span></div>` + v.map(tarjeta).join(''); }).join('') + '</div>';
   } else cuerpo = `<div class="grid">${mostrar.map(tarjeta).join('')}</div>`;
   app.innerHTML = `
-  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Catálogo${tipoSel.length === 1 ? ' › ' + esc(tipoSel[0]) : ''}</div>
-    <h1>${esc(titulo1)}</h1><p>${fmtN(lista.length)} de ${fmtN(P.length)} piezas</p></div></div>
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">${L('Inicio', 'Home')}</a> › ${L('Catálogo', 'Catalogue')}${tipoSel.length === 1 ? ' › ' + esc(tTipo(tipoSel[0])) : ''}</div>
+    <h1>${esc(titulo1)}</h1><p>${fmtN(lista.length)} ${L('de', 'of')} ${nP(P.length)}</p></div></div>
   <div class="wrap catalog">
-    <aside class="filters" id="filters" aria-label="Filtros">
-      <div class="fclose"><b class="serif" style="font-size:1.5rem">Filtros</b><button class="btn" type="button" id="fCerrar">Ver ${fmtN(lista.length)} piezas</button></div>
+    <aside class="filters" id="filters" aria-label="${L('Filtros', 'Filters')}">
+      <div class="fclose"><b class="serif" style="font-size:1.5rem">${L('Filtros', 'Filters')}</b><button class="btn" type="button" id="fCerrar">${L('Ver', 'Show')} ${nP(lista.length)}</button></div>
       <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Buscar: país, valor, leyenda…" value="${esc(q.get('q') || '')}" aria-label="Buscar"></div>
+        <input id="q" type="search" placeholder="${L('Buscar: país, valor, leyenda…', 'Search: country, value, legend…')}" value="${esc(q.get('q') || '')}" aria-label="${L('Buscar', 'Search')}"></div>
       ${fac}
-      <details class="fac" ${q.get('desde') || q.get('hasta') ? 'open' : ''}><summary>Año</summary><div class="years"><input id="desde" type="number" placeholder="Desde" value="${esc(q.get('desde') || '')}" aria-label="Desde el año"><span>–</span><input id="hasta" type="number" placeholder="Hasta" value="${esc(q.get('hasta') || '')}" aria-label="Hasta el año"></div><p style="font-size:.75rem;color:var(--muted);margin:6px 0 0">Para antes de Cristo use números negativos (−300).</p></details>
+      <details class="fac" ${q.get('desde') || q.get('hasta') ? 'open' : ''}><summary>${L('Año', 'Year')}</summary><div class="years"><input id="desde" type="number" placeholder="${L('Desde', 'From')}" value="${esc(q.get('desde') || '')}" aria-label="${L('Desde el año', 'From year')}"><span>–</span><input id="hasta" type="number" placeholder="${L('Hasta', 'To')}" value="${esc(q.get('hasta') || '')}" aria-label="${L('Hasta el año', 'To year')}"></div><p style="font-size:.75rem;color:var(--muted);margin:6px 0 0">${L('Para antes de Cristo use números negativos (−300).', 'For BC use negative numbers (−300).')}</p></details>
     </aside>
     <div class="${CAT.vista === 'list' ? 'list' : ''}" id="res">
       <div class="toolbar">
-        <button class="btn filtersBtn" type="button" id="fAbrir">Filtros${chips.length ? ' (' + (chips.length - 1) + ')' : ''}</button>
-        <div class="count">${fmtN(lista.length)} <span>${lista.length === 1 ? 'pieza' : 'piezas'}</span></div>
-        <label class="sel">Ordenar <select id="orden">${Object.entries(ORDENES).filter(([k]) => k !== 'precio' || CFG.mostrarPrecios).map(([k, v]) => `<option value="${k}" ${k === orden ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label>
-        <label class="sel">Agrupar <select id="agrupar">${Object.entries(AGRUPAR).map(([k, v]) => `<option value="${k}" ${k === grp ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label>
-        <div class="seg" role="group" aria-label="Vista"><button type="button" data-vista="grid" class="${CAT.vista !== 'list' ? 'on' : ''}" aria-label="Cuadrícula" title="Cuadrícula"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button><button type="button" data-vista="list" class="${CAT.vista === 'list' ? 'on' : ''}" aria-label="Lista" title="Lista"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="18" height="4" rx="1.5"/><rect x="3" y="16" width="18" height="4" rx="1.5"/></svg></button></div>
+        <button class="btn filtersBtn" type="button" id="fAbrir">${L('Filtros', 'Filters')}${chips.length ? ' (' + (chips.length - 1) + ')' : ''}</button>
+        <div class="count">${fmtN(lista.length)} <span>${lista.length === 1 ? L('pieza', 'piece') : L('piezas', 'pieces')}</span></div>
+        <label class="sel">${L('Ordenar', 'Sort')} <select id="orden">${Object.entries(ORDENES).filter(([k]) => k !== 'precio' || CFG.mostrarPrecios).map(([k, v]) => `<option value="${k}" ${k === orden ? 'selected' : ''}>${L(...v[0])}</option>`).join('')}</select></label>
+        <label class="sel">${L('Agrupar', 'Group')} <select id="agrupar">${Object.entries(AGRUPAR).map(([k, v]) => `<option value="${k}" ${k === grp ? 'selected' : ''}>${L(...v[0])}</option>`).join('')}</select></label>
+        <div class="seg" role="group" aria-label="${L('Vista', 'View')}"><button type="button" data-vista="grid" class="${CAT.vista !== 'list' ? 'on' : ''}" aria-label="${L('Cuadrícula', 'Grid')}" title="${L('Cuadrícula', 'Grid')}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></button><button type="button" data-vista="list" class="${CAT.vista === 'list' ? 'on' : ''}" aria-label="${L('Lista', 'List')}" title="${L('Lista', 'List')}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="18" height="4" rx="1.5"/><rect x="3" y="16" width="18" height="4" rx="1.5"/></svg></button></div>
       </div>
       ${chips.length ? `<div class="active">${chips.join('')}</div>` : ''}
       ${cuerpo}
-      ${lista.length > CAT.cuantos ? `<div class="more"><button class="btn" type="button" id="mas">Mostrar más (${fmtN(lista.length - CAT.cuantos)} restantes)</button></div>` : ''}
+      ${lista.length > CAT.cuantos ? `<div class="more"><button class="btn" type="button" id="mas">${L('Mostrar más', 'Show more')} (${fmtN(lista.length - CAT.cuantos)} ${L('restantes', 'remaining')})</button></div>` : ''}
     </div>
   </div>`;
   if (scroll) window.scrollTo({top:0, behavior:'instant'});
@@ -811,14 +882,14 @@ function pintarCat(){ const abierto = $('#filters') && $('#filters').classList.c
 /* ---------- Ficha de pieza ---------- */
 function vistaPieza(app, id){
   const p = BYID.get(id);
-  if (!p){ app.innerHTML = `<div class="wrap" style="padding:80px 24px"><div class="empty"><b class="serif" style="font-size:1.6rem;color:var(--ink)">Pieza no encontrada</b><br><a href="#/catalogo">Volver al catálogo</a></div></div>`; return; }
-  document.title = `${titulo(p)} · ${subtitulo(p)} · ${CFG.titulo || 'Colección Numismática'}`;
+  if (!p){ app.innerHTML = `<div class="wrap" style="padding:80px 24px"><div class="empty"><b class="serif" style="font-size:1.6rem;color:var(--ink)">${L('Pieza no encontrada', 'Piece not found')}</b><br><a href="#/catalogo">${L('Volver al catálogo', 'Back to the catalogue')}</a></div></div>`; return; }
+  document.title = `${titulo(p)} · ${subtitulo(p)} · ${tituloSitio()}`;
   const fotos = p.fotos && p.fotos.length ? p.fotos : (p.mini ? [p.mini] : []);
   const filas = [
-    ['Tipo', p.tipo], ['Época / serie', p.subgrupo], ['País', p.pais], ['Gobernante', p.gobernante], ['Valor', p.valor], ['Año', p.anio],
-    ['Ceca', p.ceca], ['Material', p.material], ['Peso', p.peso ? p.peso + ' g' : ''], ['Ley', p.ley ? p.ley + ' ‰' : ''], ['Diámetro', p.diametro ? p.diametro + ' mm' : ''],
-    ['Conservación', p.conservacion ? p.conservacion + (CONS[p.conservacion] ? ` <span style="color:var(--muted);font-weight:400">(${CONS[p.conservacion]})</span>` : '') : ''],
-    ['Firma', p.firma], ['Canto', p.canto], ['Disponibilidad', ESTADO_TXT[p.estado] || ''], ['Estuche', p.estuche === 'SI' ? 'Con estuche' : ''], ['Referencia', p.ref]
+    [L('Tipo', 'Type'), tTipo(p.tipo)], [L('Época / serie', 'Period / series'), tSub(p.subgrupo)], [L('País', 'Country'), tPais(p.pais)], [L('Gobernante', 'Ruler'), p.gobernante], [L('Valor', 'Denomination'), p.valor], [L('Año', 'Year'), anioVis(p.anio)],
+    [L('Ceca', 'Mint'), p.ceca], ['Material', tMat(p.material)], [L('Peso', 'Weight'), p.peso ? p.peso + ' g' : ''], [L('Ley', 'Fineness'), p.ley ? p.ley + ' ‰' : ''], [L('Diámetro', 'Diameter'), p.diametro ? p.diametro + ' mm' : ''],
+    [CONSL(), p.conservacion ? esc(tCons(p.conservacion)) + (consTxt(p.conservacion) ? ` <span style="color:var(--muted);font-weight:400">(${consTxt(p.conservacion)})</span>` : '') : ''],
+    [L('Firma', 'Signature'), p.firma], [L('Canto', 'Edge'), p.canto], [L('Disponibilidad', 'Availability'), ESTADO_TXT[p.estado] || ''], [L('Estuche', 'Case'), p.estuche === 'SI' ? L('Con estuche', 'With case') : ''], [L('Referencia', 'Reference'), p.ref]
   ].filter(f => f[1]);
   const i = ULTIMA.indexOf(p.id), ant = i > 0 ? ULTIMA[i - 1] : null, sig = i >= 0 && i < ULTIMA.length - 1 ? ULTIMA[i + 1] : null;
   const rel = P.filter(x => x.id !== p.id && x.tipo === p.tipo && (x.subgrupo === p.subgrupo || (!p.subgrupo && x.pais === p.pais))).slice(0, 4);
@@ -828,51 +899,52 @@ function vistaPieza(app, id){
   const anv = p.anv || fotos.find(f => /-2\.webp/.test(f)), rev = p.rev || fotos.find(f => /-3\.webp/.test(f));
   const moneda = !!(anv && rev);
   const vistas = moneda
-    ? [{t:'Moneda (pulse para girar)', src:anv, tipo:'moneda'}, ...fotos.filter(f => f !== anv && f !== rev).map((f, k) => ({t:'Imagen ' + (k + 1), src:f, tipo:'foto'}))]
-    : fotos.map((f, k) => ({t:'Imagen ' + (k + 1), src:f, tipo:'foto'}));
+    ? [{t:L('Moneda (pulse para girar)', 'Coin (click to flip)'), src:anv, tipo:'moneda'}, ...fotos.filter(f => f !== anv && f !== rev).map((f, k) => ({t:L('Imagen ', 'Image ') + (k + 1), src:f, tipo:'foto'}))]
+    : fotos.map((f, k) => ({t:L('Imagen ', 'Image ') + (k + 1), src:f, tipo:'foto'}));
   const flecha = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
-  const spec = filas.map(([k, v]) => `<div class="${k === 'Conservación' && String(v).length > 30 ? 'full' : ''}"><dt>${k}</dt><dd>${k === 'Conservación' ? v : esc(v)}</dd></div>`).join('');
-  const leyendas = [p.leyAnverso ? `<div class="legend"><small>Leyenda del anverso</small><p>${esc(p.leyAnverso)}</p></div>` : '', p.leyReverso ? `<div class="legend"><small>Leyenda del reverso</small><p>${esc(p.leyReverso)}</p></div>` : ''].join('');
+  const spec = filas.map(([k, v]) => `<div class="${k === CONSL() && String(v).length > 30 ? 'full' : ''}"><dt>${k}</dt><dd>${k === CONSL() ? v : esc(v)}</dd></div>`).join('');
+  const leyendas = [p.leyAnverso ? `<div class="legend"><small>${L('Leyenda del anverso', 'Obverse legend')}</small><p>${esc(p.leyAnverso)}</p></div>` : '', p.leyReverso ? `<div class="legend"><small>${L('Leyenda del reverso', 'Reverse legend')}</small><p>${esc(p.leyReverso)}</p></div>` : ''].join('');
+  const texto = LANG === 'en' && p.descripcionEn ? p.descripcionEn : p.descripcion, textoEs = LANG === 'en' && !p.descripcionEn && p.descripcion;
   app.innerHTML = `
   <div class="pv fade">
-    <div class="wrap pv-top"><div class="crumbs"><a href="#/">Inicio</a> › <a href="#/catalogo">Catálogo</a> › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo || '')}">${esc(p.tipo || '')}</a>${p.subgrupo ? ` › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo)}&sub=${encodeURIComponent(p.subgrupo)}">${esc(p.subgrupo)}</a>` : ''}${i >= 0 ? `<span class="pv-pos">· Pieza ${fmtN(i + 1)} de ${fmtN(ULTIMA.length)}</span>` : ''}</div></div>
+    <div class="wrap pv-top"><div class="crumbs"><a href="#/">${L('Inicio', 'Home')}</a> › <a href="#/catalogo">${L('Catálogo', 'Catalogue')}</a> › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo || '')}">${esc(tTipo(p.tipo))}</a>${p.subgrupo ? ` › <a href="#/catalogo?tipo=${encodeURIComponent(p.tipo)}&sub=${encodeURIComponent(p.subgrupo)}">${esc(tSub(p.subgrupo))}</a>` : ''}${i >= 0 ? `<span class="pv-pos">· ${L('Pieza', 'Piece')} ${fmtN(i + 1)} ${L('de', 'of')} ${fmtN(ULTIMA.length)}</span>` : ''}</div></div>
     <div class="wrap pv-main">
       <div class="gallery">
-        <div class="main" id="gMain" aria-label="Fotografía de la pieza">
-          ${moneda ? `<div class="flip" id="gFlip" role="button" tabindex="0" aria-label="Girar la moneda"><div class="in"><div class="cara a"><img src="${esc(anv)}" alt="Anverso"></div><div class="cara r"><img src="${esc(rev)}" alt="Reverso"></div></div></div><span class="gcara" id="gCara">Anverso</span>`
-            : fotos.length ? `<img src="${esc(fotos[0])}" alt="${esc(titulo(p))}">` : '<span class="noimg" style="color:var(--muted)">Sin fotografía</span>'}
-          ${fotos.length ? `<div class="gtools">${moneda ? '<button type="button" id="gGirar" title="Ver el otro lado">🔄 Girar</button>' : ''}<button type="button" id="gAmpliar" title="Ver a pantalla completa">⤢ Ampliar</button></div><div class="lupa" id="gLupa" aria-hidden="true"></div>` : ''}
+        <div class="main" id="gMain" aria-label="${L('Fotografía de la pieza', 'Photo of the piece')}">
+          ${moneda ? `<div class="flip" id="gFlip" role="button" tabindex="0" aria-label="${L('Girar la moneda', 'Flip the coin')}"><div class="in"><div class="cara a"><img src="${esc(anv)}" alt="${CARA(false)}"></div><div class="cara r"><img src="${esc(rev)}" alt="${CARA(true)}"></div></div></div><span class="gcara" id="gCara">${CARA(false)}</span>`
+            : fotos.length ? `<img src="${esc(fotos[0])}" alt="${esc(titulo(p))}">` : `<span class="noimg" style="color:var(--muted)">${L('Sin fotografía', 'No photo')}</span>`}
+          ${fotos.length ? `<div class="gtools">${moneda ? `<button type="button" id="gGirar" title="${L('Ver el otro lado', 'See the other side')}">🔄 ${L('Girar', 'Flip')}</button>` : ''}<button type="button" id="gAmpliar" title="${L('Ver a pantalla completa', 'View full screen')}">⤢ ${L('Ampliar', 'Enlarge')}</button></div><div class="lupa" id="gLupa" aria-hidden="true"></div>` : ''}
         </div>
         ${vistas.length > 1 ? `<div class="thumbs">${vistas.map((v, k) => `<button type="button" data-k="${k}" class="${k ? '' : 'on'}" aria-label="${esc(v.t)}" title="${esc(v.t)}"><img src="${esc(v.src)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
-        ${fotos.length ? `<div class="hint">${moneda ? 'Pulse la moneda para girarla · ' : ''}<span class="sololupa">pase el ratón para verla con lupa (la rueda cambia el aumento) · </span>«Ampliar» para pantalla completa.</div>` : ''}
+        ${fotos.length ? `<div class="hint">${moneda ? L('Pulse la moneda para girarla · ', 'Click the coin to flip it · ') : ''}<span class="sololupa">${L('pase el ratón para verla con lupa (la rueda cambia el aumento) · ', 'hover to magnify (the mouse wheel changes the zoom) · ')}</span>${L('«Ampliar» para pantalla completa.', '“Enlarge” for full screen.')}</div>` : ''}
       </div>
       <div class="info">
-        <div class="eyebrow" style="color:var(--gold)">${esc(p.tipo || '')}${p.subgrupo ? ' · ' + esc(p.subgrupo) : ''}</div>
+        <div class="eyebrow" style="color:var(--gold)">${esc(tTipo(p.tipo))}${p.subgrupo ? ' · ' + esc(tSub(p.subgrupo)) : ''}</div>
         <h1>${esc(titulo(p))}</h1>
         <div class="sub">${esc(subtitulo(p))} <span class="ref">${esc(p.ref)}</span></div>
         ${p.estado === 'en venta' || p.estado === 'vendido' || precioVisible ? `<div class="buy">
           ${precioVisible ? `<span class="p">${fmtEur(p.precio)}</span>` : ''}
-          <span class="st"><span class="badge ${ESTADO_CLS[p.estado]}" style="position:static;margin-right:8px">${ESTADO_TXT[p.estado]}</span>${p.estado === 'vendido' ? 'Esta pieza ya no está disponible.' : 'Pieza disponible para su adquisición.'}</span>
-          ${Tienda.vendible(p) ? `<button class="btn gold" type="button" id="addCart">Añadir a la cesta</button>` : (consulta && p.estado === 'en venta' ? `<a class="btn gold" href="${consulta}">Me interesa</a>` : '')}
+          <span class="st"><span class="badge ${ESTADO_CLS[p.estado]}" style="position:static;margin-right:8px">${ESTADO_TXT[p.estado]}</span>${p.estado === 'vendido' ? L('Esta pieza ya no está disponible.', 'This piece is no longer available.') : L('Pieza disponible para su adquisición.', 'This piece is available for purchase.')}</span>
+          ${Tienda.vendible(p) ? `<button class="btn gold" type="button" id="addCart">${L('Añadir a la cesta', 'Add to basket')}</button>` : (consulta && p.estado === 'en venta' ? `<a class="btn gold" href="${consulta}">${L('Me interesa', "I'm interested")}</a>` : '')}
         </div>` : ''}
         <dl class="specg">${spec}</dl>
         ${leyendas ? `<div class="legends">${leyendas}</div>` : ''}
-        ${p.descripcion ? `<div class="texto-pieza"><small>Sobre esta pieza</small>${p.descripcion.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : ''}
+        ${texto ? `<div class="texto-pieza"><small>${L('Sobre esta pieza', 'About this piece')}${textoEs ? ' <i style="text-transform:none;letter-spacing:0;font-weight:400">(in Spanish)</i>' : ''}</small>${texto.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : ''}
         <div class="actions">
-          ${consulta ? `<a class="btn" href="${consulta}">✉ Consultar</a>` : ''}
-          <button class="btn favbtn ${Fav.tiene(p.id) ? 'on' : ''}" type="button" data-fav="${p.id}" aria-pressed="${Fav.tiene(p.id)}" style="position:static">${CORAZON.replace('<svg ', '<svg width="18" height="18" ')}<span class="favtxt">${Fav.tiene(p.id) ? 'En favoritas' : 'Añadir a favoritas'}</span></button>
-          <button class="btn" type="button" id="share">🔗 Copiar enlace</button>
+          ${consulta ? `<a class="btn" href="${consulta}">✉ ${L('Consultar', 'Enquire')}</a>` : ''}
+          <button class="btn favbtn ${Fav.tiene(p.id) ? 'on' : ''}" type="button" data-fav="${p.id}" aria-pressed="${Fav.tiene(p.id)}" style="position:static">${CORAZON.replace('<svg ', '<svg width="18" height="18" ')}<span class="favtxt">${Fav.tiene(p.id) ? L('En favoritas', 'In favourites') : L('Añadir a favoritas', 'Add to favourites')}</span></button>
+          <button class="btn" type="button" id="share" aria-haspopup="menu">${ICO_COMPARTIR} ${L('Compartir', 'Share')}</button>
         </div>
       </div>
     </div>
-    <div class="pv-bottom"><button class="btn" type="button" id="volver">↩ Volver</button></div>
+    <div class="pv-bottom"><button class="btn" type="button" id="volver">↩ ${L('Volver', 'Back')}</button></div>
   </div>
-  <a class="pv-arrow l ${ant ? '' : 'off'}" ${ant ? `href="#/pieza/${ant}"` : 'aria-disabled="true"'} aria-label="Pieza anterior" title="Pieza anterior (tecla ←)">${flecha('l')}<span>Anterior</span></a>
-  <a class="pv-arrow r ${sig ? '' : 'off'}" ${sig ? `href="#/pieza/${sig}"` : 'aria-disabled="true"'} aria-label="Pieza siguiente" title="Pieza siguiente (tecla →)">${flecha('r')}<span>Siguiente</span></a>
-  ${rel.length ? `<div class="wrap"><section class="block" style="padding-top:40px"><div class="sechead"><h2>Piezas relacionadas</h2></div><div class="grid">${rel.map(tarjeta).join('')}</div></section></div>` : ''}`;
+  <a class="pv-arrow l ${ant ? '' : 'off'}" ${ant ? `href="#/pieza/${ant}"` : 'aria-disabled="true"'} aria-label="${L('Pieza anterior', 'Previous piece')}" title="${L('Pieza anterior (tecla ←)', 'Previous piece (← key)')}">${flecha('l')}<span>${L('Anterior', 'Previous')}</span></a>
+  <a class="pv-arrow r ${sig ? '' : 'off'}" ${sig ? `href="#/pieza/${sig}"` : 'aria-disabled="true"'} aria-label="${L('Pieza siguiente', 'Next piece')}" title="${L('Pieza siguiente (tecla →)', 'Next piece (→ key)')}">${flecha('r')}<span>${L('Siguiente', 'Next')}</span></a>
+  ${rel.length ? `<div class="wrap"><section class="block" style="padding-top:40px"><div class="sechead"><h2>${L('Piezas relacionadas', 'Related pieces')}</h2></div><div class="grid">${rel.map(tarjeta).join('')}</div></section></div>` : ''}`;
   $('#volver').onclick = () => { location.hash = ORIGEN || '#/catalogo'; };
   galeria(app, p, fotos, vistas, moneda, anv, rev);
-  $('#share').onclick = async () => { try{ await navigator.clipboard.writeText(location.href); toast('Enlace copiado'); }catch{ toast(location.href); } };
+  $('#share').onclick = e => compartir(p, e.currentTarget);
   const ac = $('#addCart'); if (ac) ac.onclick = () => Tienda.add(p.id);
   // Datos estructurados para buscadores (y futura tienda)
   let ld = $('#ld'); if (!ld){ ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ld'; document.head.appendChild(ld); }
@@ -891,7 +963,7 @@ function galeria(app, p, fotos, vistas, moneda, anv, rev){
     const v = vistas[vista];
     if (v.tipo === 'moneda'){
       if (!$('#gFlip', gm)){ const st = $(':scope > img', gm); if (st) st.remove();
-        gm.insertAdjacentHTML('afterbegin', `<div class="flip ${girada ? 'girada' : ''}" id="gFlip" role="button" tabindex="0" aria-label="Girar la moneda"><div class="in"><div class="cara a"><img src="${esc(anv)}" alt="Anverso"></div><div class="cara r"><img src="${esc(rev)}" alt="Reverso"></div></div></div><span class="gcara" id="gCara">${girada ? 'Reverso' : 'Anverso'}</span>`); enlazarFlip(); }
+        gm.insertAdjacentHTML('afterbegin', `<div class="flip ${girada ? 'girada' : ''}" id="gFlip" role="button" tabindex="0" aria-label="${L('Girar la moneda', 'Flip the coin')}"><div class="in"><div class="cara a"><img src="${esc(anv)}" alt="${CARA(false)}"></div><div class="cara r"><img src="${esc(rev)}" alt="${CARA(true)}"></div></div></div><span class="gcara" id="gCara">${CARA(girada)}</span>`); enlazarFlip(); }
     } else {
       const f = $('#gFlip', gm); if (f){ f.remove(); const c = $('#gCara', gm); if (c) c.remove(); }
       let im = $(':scope > img', gm); if (!im){ gm.insertAdjacentHTML('afterbegin', `<img src="" alt="${esc(titulo(p))}">`); im = $(':scope > img', gm); }
@@ -904,7 +976,7 @@ function galeria(app, p, fotos, vistas, moneda, anv, rev){
     const f = $('#gFlip', gm); if (!f) return;
     girada = !girada; girando = true; lupa.style.display = 'none';
     f.classList.toggle('girada', girada);
-    const c = $('#gCara', gm); if (c) c.textContent = girada ? 'Reverso' : 'Anverso';
+    const c = $('#gCara', gm); if (c) c.textContent = CARA(girada);
     setTimeout(() => { girando = false; }, 850);
   };
   const enlazarFlip = () => { const f = $('#gFlip', gm); if (!f) return; f.onclick = girar; f.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); girar(); } }; };
@@ -936,10 +1008,11 @@ function galeria(app, p, fotos, vistas, moneda, anv, rev){
   gm.addEventListener('mouseleave', () => { lupa.style.display = 'none'; gm.classList.remove('conlupa'); });
   gm.addEventListener('wheel', e => { if (lupa.style.display !== 'block') return; e.preventDefault(); Z = Math.min(6, Math.max(1.5, Z * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); mover(e); }, {passive:false});
 }
-const CONS = {SC:'sin circular', XF:'extraordinariamente bien conservada', VF:'muy bien conservada', F:'bien conservada'};
+const CONSL = () => L('Conservación', 'Grade');
+const CARA = r => r ? L('Reverso', 'Reverse') : L('Anverso', 'Obverse');
 function lightbox(fotos, k){
-  const d = document.createElement('div'); d.className = 'lightbox'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Imagen ampliada');
-  const pinta = () => d.innerHTML = `<img src="${esc(fotos[k])}" alt=""><button class="iconbtn x" aria-label="Cerrar">✕</button>${fotos.length > 1 ? '<button class="iconbtn nav l" aria-label="Anterior">‹</button><button class="iconbtn nav r" aria-label="Siguiente">›</button>' : ''}`;
+  const d = document.createElement('div'); d.className = 'lightbox'; d.setAttribute('role','dialog'); d.setAttribute('aria-label', L('Imagen ampliada', 'Enlarged image'));
+  const pinta = () => d.innerHTML = `<img src="${esc(fotos[k])}" alt=""><button class="iconbtn x" aria-label="${L('Cerrar', 'Close')}">✕</button>${fotos.length > 1 ? `<button class="iconbtn nav l" aria-label="${L('Anterior', 'Previous')}">‹</button><button class="iconbtn nav r" aria-label="${L('Siguiente', 'Next')}">›</button>` : ''}`;
   pinta();
   const cerrar = () => { d.remove(); document.removeEventListener('keydown', tecla); };
   const mover = n => { k = (k + n + fotos.length) % fotos.length; pinta(); };
@@ -951,63 +1024,42 @@ function lightbox(fotos, k){
 
 /* ---------- La colección ---------- */
 function vistaColeccion(app){
-  document.title = `La colección · ${CFG.titulo || 'Colección Numismática'}`;
+  document.title = `${L('La colección', 'The collection')} · ${tituloSitio()}`;
   const tipos = agrupar(P, p => p.tipo || 'Otro').sort((a,b) => ordenTipo(a[0]) - ordenTipo(b[0]));
   const paises = agrupar(P.filter(p => p.pais), p => p.pais).sort((a,b) => b[1].length - a[1].length).slice(0, 12);
   const sig = agrupar(P.filter(p => p.anioNum != null), p => siglo(p.anioNum)).sort((a,b) => a[1][0].anioNum - b[1][0].anioNum);
   const max = l => Math.max(1, ...l.map(x => x[1].length));
-  const barras = (l, q) => { const m = max(l); return `<div class="bars">${l.map(([k, v]) => `<a href="#/catalogo?${q}=${encodeURIComponent(k)}"><span>${esc(k)}</span><span class="b"><i style="width:${(v.length / m * 100).toFixed(1)}%"></i></span><em>${fmtN(v.length)}</em></a>`).join('')}</div>`; };
-  const sobre = (CFG.sobre || 'Esta colección reúne monedas, medallas y billetes reunidos a lo largo de los años con paciencia y afición. Cada pieza está catalogada con sus datos técnicos y fotografías propias.').split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('');
+  const barras = (l, q, f) => { const m = max(l); return `<div class="bars">${l.map(([k, v]) => `<a href="#/catalogo?${q}=${encodeURIComponent(k)}"><span>${esc(f(k))}</span><span class="b"><i style="width:${(v.length / m * 100).toFixed(1)}%"></i></span><em>${fmtN(v.length)}</em></a>`).join('')}</div>`; };
+  const sobre = (TXT('sobre') || L('Esta colección reúne monedas, medallas y billetes reunidos a lo largo de los años con paciencia y afición. Cada pieza está catalogada con sus datos técnicos y fotografías propias.', 'This collection brings together coins, medals and banknotes gathered over the years with patience and passion. Each piece is catalogued with its technical details and its own photographs.')).split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('');
   app.innerHTML = `
-  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › La colección</div><h1>La colección</h1><p>${fmtN(P.length)} piezas catalogadas</p></div></div>
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">${L('Inicio', 'Home')}</a> › ${L('La colección', 'The collection')}</div><h1>${L('La colección', 'The collection')}</h1><p>${nP(P.length)} ${L('catalogadas', 'catalogued')}</p></div></div>
   <div class="wrap">
     <section class="block" style="padding-top:40px"><div class="prose">${sobre}</div></section>
-    <section class="block"><div class="sechead"><h2>Por tipo de pieza</h2></div>${barras(tipos, 'tipo')}</section>
-    ${sig.length ? `<section class="block"><div class="sechead"><h2>Por siglo</h2></div>${barras(sig, 'siglo')}</section>` : ''}
-    ${paises.length ? `<section class="block"><div class="sechead"><h2>Países con más piezas</h2></div>${barras(paises, 'pais')}</section>` : ''}
+    <section class="block"><div class="sechead"><h2>${L('Por tipo de pieza', 'By type')}</h2></div>${barras(tipos, 'tipo', tTipo)}</section>
+    ${sig.length ? `<section class="block"><div class="sechead"><h2>${L('Por siglo', 'By century')}</h2></div>${barras(sig, 'siglo', tSiglo)}</section>` : ''}
+    ${paises.length ? `<section class="block"><div class="sechead"><h2>${L('Países con más piezas', 'Countries with most pieces')}</h2></div>${barras(paises, 'pais', tPais)}</section>` : ''}
   </div>`;
 }
 function vistaFavoritas(app){
-  document.title = `Favoritas · ${CFG.titulo || 'Colección Numismática'}`;
+  document.title = `${L('Favoritas', 'Favourites')} · ${tituloSitio()}`;
   const f = Fav.get(), lista = P.filter(p => f.has(p.id)).sort(ORDENES.relevancia[1]);
   ULTIMA = lista.map(p => p.id);
   app.innerHTML = `
-  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Favoritas</div><h1>♥ Mis favoritas</h1><p>${lista.length ? `${fmtN(lista.length)} ${lista.length === 1 ? 'pieza guardada' : 'piezas guardadas'} en este navegador` : 'Todavía no ha guardado ninguna pieza'}</p></div></div>
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">${L('Inicio', 'Home')}</a> › ${L('Favoritas', 'Favourites')}</div><h1>♥ ${L('Mis favoritas', 'My favourites')}</h1><p>${lista.length ? `${nP(lista.length)} ${L(lista.length === 1 ? 'guardada' : 'guardadas', 'saved')} ${L('en este navegador', 'in this browser')}` : L('Todavía no ha guardado ninguna pieza', "You haven't saved any pieces yet")}</p></div></div>
   <div class="wrap" style="padding-top:28px">
-    ${lista.length ? `<div class="grid">${lista.map(tarjeta).join('')}</div>` : `<div class="empty"><b class="serif" style="font-size:1.5rem;color:var(--ink)">Su lista de favoritas está vacía</b><br>Pulse el corazón <span style="color:#c0392b">♡</span> de cualquier pieza del catálogo para guardarla aquí.<br><br><a class="btn gold" href="#/catalogo">Ir al catálogo</a></div>`}
-    <p style="color:var(--muted);font-size:.85rem;margin-top:22px">Las favoritas se guardan en este navegador y solo las ve usted.</p>
+    ${lista.length ? `<div class="grid">${lista.map(tarjeta).join('')}</div>` : `<div class="empty"><b class="serif" style="font-size:1.5rem;color:var(--ink)">${L('Su lista de favoritas está vacía', 'Your favourites list is empty')}</b><br>${L('Pulse el corazón', 'Click the heart')} <span style="color:#c0392b">♡</span> ${L('de cualquier pieza del catálogo para guardarla aquí.', 'on any piece in the catalogue to save it here.')}<br><br><a class="btn gold" href="#/catalogo">${L('Ir al catálogo', 'Go to the catalogue')}</a></div>`}
+    <p style="color:var(--muted);font-size:.85rem;margin-top:22px">${L('Las favoritas se guardan en este navegador y solo las ve usted.', 'Favourites are stored in this browser and only you can see them.')}</p>
   </div>`;
 }
 /* ---------- Mapa del mundo ---------- */
 // País (como se escribe en la colección) → código ISO numérico del mapa. Incluye nombres históricos.
-const PAISES_ISO = [
- ['724','España','ESPAÑA','ESPANA','REINO DE ESPAÑA','AL-ANDALUS','HISPANIA','CASTILLA','ARAGON','CATALUÑA','NAVARRA','LEON'],
- ['620','Portugal','PORTUGAL'],['250','Francia','FRANCIA','GALIA'],['826','Reino Unido','REINO UNIDO','GRAN BRETAÑA','INGLATERRA','ESCOCIA','GALES','IRLANDA DEL NORTE','UK'],
- ['372','Irlanda','IRLANDA','EIRE'],['276','Alemania','ALEMANIA','PRUSIA','BAVIERA','SAJONIA','REP. FED. ALEMANA','REPUBLICA FEDERAL ALEMANA','RFA','RDA','REPUBLICA DEMOCRATICA ALEMANA','IMPERIO ALEMAN','TERCER REICH'],
- ['380','Italia','ITALIA','ROMA','IMPERIO ROMANO','REPUBLICA ROMANA','ESTADOS PAPALES','ESTADOS PONTIFICIOS','NAPOLES','SICILIA','CERDEÑA','VENECIA','GENOVA','FLORENCIA','TOSCANA','MILAN'],
- ['336','Vaticano','VATICANO','CIUDAD DEL VATICANO','SANTA SEDE'],['674','San Marino','SAN MARINO'],['492','Mónaco','MONACO'],['020','Andorra','ANDORRA'],['470','Malta','MALTA','ORDEN DE MALTA'],['438','Liechtenstein','LIECHTENSTEIN'],
- ['442','Luxemburgo','LUXEMBURGO'],['056','Bélgica','BELGICA'],['528','Países Bajos','PAISES BAJOS','HOLANDA'],['756','Suiza','SUIZA'],['040','Austria','AUSTRIA','AUSTRIA-HUNGRIA','IMPERIO AUSTROHUNGARO'],
- ['348','Hungría','HUNGRIA'],['203','Chequia','CHEQUIA','REPUBLICA CHECA','CHECOSLOVAQUIA','BOHEMIA'],['703','Eslovaquia','ESLOVAQUIA'],['616','Polonia','POLONIA'],
- ['643','Rusia','RUSIA','URSS','UNION SOVIETICA','IMPERIO RUSO'],['804','Ucrania','UCRANIA'],['112','Bielorrusia','BIELORRUSIA','BELARUS'],
- ['440','Lituania','LITUANIA'],['428','Letonia','LETONIA'],['233','Estonia','ESTONIA'],['246','Finlandia','FINLANDIA'],['752','Suecia','SUECIA'],['578','Noruega','NORUEGA'],['208','Dinamarca','DINAMARCA'],['352','Islandia','ISLANDIA'],['304','Groenlandia','GROENLANDIA'],
- ['705','Eslovenia','ESLOVENIA'],['191','Croacia','CROACIA'],['070','Bosnia y Herzegovina','BOSNIA','BOSNIA Y HERZEGOVINA','BOSNIA-HERZEGOVINA'],['688','Serbia','SERBIA','YUGOSLAVIA'],['499','Montenegro','MONTENEGRO'],
- ['807','Macedonia del Norte','MACEDONIA','MACEDONIA DEL NORTE'],['008','Albania','ALBANIA'],['300','Grecia','GRECIA','GRECIA ANTIGUA','ATENAS','MACEDONIA ANTIGUA'],['100','Bulgaria','BULGARIA'],['642','Rumanía','RUMANIA','RUMANÍA'],['498','Moldavia','MOLDAVIA'],
- ['792','Turquía','TURQUIA','IMPERIO OTOMANO','BIZANCIO','IMPERIO BIZANTINO'],['196','Chipre','CHIPRE'],['376','Israel','ISRAEL','JUDEA','PALESTINA'],['422','Líbano','LIBANO'],['760','Siria','SIRIA'],['400','Jordania','JORDANIA'],['368','Irak','IRAK','IRAQ','MESOPOTAMIA'],['364','Irán','IRAN','PERSIA','IMPERIO PERSA'],
- ['682','Arabia Saudí','ARABIA SAUDI','ARABIA SAUDITA'],['784','Emiratos Árabes Unidos','EMIRATOS ARABES UNIDOS','EMIRATOS ARABES'],['634','Catar','CATAR','QATAR'],['414','Kuwait','KUWAIT'],['048','Baréin','BAREIN','BAHREIN'],['512','Omán','OMAN'],['887','Yemen','YEMEN'],
- ['818','Egipto','EGIPTO'],['504','Marruecos','MARRUECOS'],['012','Argelia','ARGELIA'],['788','Túnez','TUNEZ','CARTAGO'],['434','Libia','LIBIA'],['729','Sudán','SUDAN'],['231','Etiopía','ETIOPIA'],['706','Somalia','SOMALIA'],['404','Kenia','KENIA'],['834','Tanzania','TANZANIA'],['800','Uganda','UGANDA'],
- ['566','Nigeria','NIGERIA'],['288','Ghana','GHANA'],['686','Senegal','SENEGAL'],['384','Costa de Marfil','COSTA DE MARFIL'],['466','Malí','MALI'],['478','Mauritania','MAURITANIA'],['562','Níger','NIGER'],['148','Chad','CHAD'],['120','Camerún','CAMERUN'],['226','Guinea Ecuatorial','GUINEA ECUATORIAL'],
- ['178','Congo','CONGO'],['180','R. D. del Congo','REPUBLICA DEMOCRATICA DEL CONGO','ZAIRE','CONGO BELGA'],['024','Angola','ANGOLA'],['508','Mozambique','MOZAMBIQUE'],['716','Zimbabue','ZIMBABUE','ZIMBABWE','RODESIA'],['894','Zambia','ZAMBIA'],['450','Madagascar','MADAGASCAR'],['516','Namibia','NAMIBIA'],['072','Botsuana','BOTSUANA'],['710','Sudáfrica','SUDAFRICA'],
- ['840','Estados Unidos','ESTADOS UNIDOS','EEUU','EE.UU.','EE. UU.','USA','ESTADOS UNIDOS DE AMERICA'],['124','Canadá','CANADA'],['484','México','MEXICO','NUEVA ESPAÑA'],['320','Guatemala','GUATEMALA'],['084','Belice','BELICE'],['340','Honduras','HONDURAS'],['222','El Salvador','EL SALVADOR'],['558','Nicaragua','NICARAGUA'],['188','Costa Rica','COSTA RICA'],['591','Panamá','PANAMA'],
- ['192','Cuba','CUBA'],['214','República Dominicana','REPUBLICA DOMINICANA','SANTO DOMINGO'],['332','Haití','HAITI'],['388','Jamaica','JAMAICA'],['044','Bahamas','BAHAMAS'],['630','Puerto Rico','PUERTO RICO'],['780','Trinidad y Tobago','TRINIDAD Y TOBAGO'],
- ['170','Colombia','COLOMBIA','NUEVA GRANADA'],['862','Venezuela','VENEZUELA'],['218','Ecuador','ECUADOR'],['604','Perú','PERU'],['068','Bolivia','BOLIVIA','POTOSI'],['152','Chile','CHILE'],['032','Argentina','ARGENTINA'],['858','Uruguay','URUGUAY'],['600','Paraguay','PARAGUAY'],['076','Brasil','BRASIL'],['328','Guyana','GUYANA'],['740','Surinam','SURINAM'],
- ['156','China','CHINA'],['158','Taiwán','TAIWAN','FORMOSA'],['344','Hong Kong','HONG KONG'],['392','Japón','JAPON'],['410','Corea del Sur','COREA DEL SUR','COREA'],['408','Corea del Norte','COREA DEL NORTE'],['496','Mongolia','MONGOLIA'],
- ['356','India','INDIA'],['586','Pakistán','PAKISTAN'],['050','Bangladés','BANGLADES','BANGLADESH'],['144','Sri Lanka','SRI LANKA','CEILAN'],['524','Nepal','NEPAL'],['004','Afganistán','AFGANISTAN'],
- ['764','Tailandia','TAILANDIA','SIAM'],['704','Vietnam','VIETNAM'],['116','Camboya','CAMBOYA'],['418','Laos','LAOS'],['104','Myanmar','MYANMAR','BIRMANIA'],['458','Malasia','MALASIA'],['702','Singapur','SINGAPUR'],['360','Indonesia','INDONESIA'],['608','Filipinas','FILIPINAS'],
- ['036','Australia','AUSTRALIA'],['554','Nueva Zelanda','NUEVA ZELANDA'],['398','Kazajistán','KAZAJISTAN'],['860','Uzbekistán','UZBEKISTAN'],['268','Georgia','GEORGIA'],['051','Armenia','ARMENIA'],['031','Azerbaiyán','AZERBAIYAN'],['292','Gibraltar','GIBRALTAR']
-];
+// País (como se escribe en la colección) → código ISO del mapa, con su nombre en español e inglés: en el diccionario común #dic
+const PAISES_ISO = DIC.paises;
+
 const normPais = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
 const ISO_DE = new Map(), NOMBRE_ISO = new Map();
-PAISES_ISO.forEach(([iso, nombre, ...al]) => { NOMBRE_ISO.set(iso, nombre); [nombre, ...al].forEach(a => ISO_DE.set(normPais(a), iso)); });
+const NOMBRE_ISO_EN = new Map();
+PAISES_ISO.forEach(([iso, nombre, en, ...al]) => { NOMBRE_ISO.set(iso, nombre); NOMBRE_ISO_EN.set(iso, en); [nombre, ...al].forEach(a => ISO_DE.set(normPais(a), iso)); });
 function isoDe(pais){
   const k = normPais(pais); if (ISO_DE.has(k)) return ISO_DE.get(k);
   const k2 = k.replace(/^(REPUBLICA|REINO|IMPERIO|PRINCIPADO|ESTADO|GRAN DUCADO|DUCADO|CONFEDERACION|FEDERACION)( DE(L)?| DE LA)? /, '');
@@ -1032,26 +1084,27 @@ function cargarMapa(){
   return MAPA.geo;
 }
 async function vistaMapa(app){
-  document.title = `Mapa · ${CFG.titulo || 'Colección Numismática'}`;
+  document.title = `${L('Mapa', 'Map')} · ${tituloSitio()}`;
   const porIso = new Map(), fuera = new Map();
   P.forEach(p => { if (!p.pais) return; const iso = isoDe(p.pais);
     if (iso){ const e = porIso.get(iso) || {n:0, nombres:new Set()}; e.n++; e.nombres.add(p.pais); porIso.set(iso, e); }
     else fuera.set(p.pais, (fuera.get(p.pais) || 0) + 1); });
   const nPaises = porIso.size + fuera.size;
   app.innerHTML = `
-  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Mapa</div><h1>La colección en el mapa</h1><p>${fmtN(nPaises)} ${nPaises === 1 ? 'país' : 'países'} · pulse un país para ver sus piezas</p></div></div>
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">${L('Inicio', 'Home')}</a> › ${L('Mapa', 'Map')}</div><h1>${L('La colección en el mapa', 'The collection on the map')}</h1><p>${fmtN(nPaises)} ${nPaises === 1 ? L('país', 'country') : L('países', 'countries')} · ${L('pulse un país para ver sus piezas', 'click a country to see its pieces')}</p></div></div>
   <div class="wrap" style="padding-top:24px">
-    <div class="mapbox" id="mapBox"><div class="maploading">Cargando el mapa…</div>
-      <div class="mapctl"><button type="button" data-z="in" aria-label="Acercar">+</button><button type="button" data-z="out" aria-label="Alejar">−</button><button type="button" data-z="eu" title="Ver Europa">Europa</button><button type="button" data-z="all" title="Ver el mundo entero">Mundo</button></div>
+    <div class="mapbox" id="mapBox"><div class="maploading">${L('Cargando el mapa…', 'Loading the map…')}</div>
+      <div class="mapctl"><button type="button" data-z="in" aria-label="${L('Acercar', 'Zoom in')}">+</button><button type="button" data-z="out" aria-label="${L('Alejar', 'Zoom out')}">−</button><button type="button" data-z="eu" title="${L('Ver Europa', 'Show Europe')}">${L('Europa', 'Europe')}</button><button type="button" data-z="all" title="${L('Ver el mundo entero', 'Show the whole world')}">${L('Mundo', 'World')}</button></div>
       <div class="maptip" id="mapTip" hidden></div></div>
     <div class="mapleg" id="mapLeg"></div>
     <div id="mapLista"></div>
   </div>`;
-  const lista = [...porIso.entries()].map(([iso, e]) => ({nombre:[...e.nombres].join(' / '), n:e.n, q:[...e.nombres]})).concat([...fuera.entries()].map(([k, n]) => ({nombre:k, n, q:[k], fuera:true}))).sort((a, b) => b.n - a.n || cmpTxt(a.nombre, b.nombre));
-  $('#mapLista').innerHTML = lista.length ? `<h2 class="serif" style="font-size:1.6rem;margin:26px 0 12px">Todos los países</h2><div class="chips">${lista.map(x => `<a class="chip" href="${qsCon(new URLSearchParams(), {pais:x.q})}">${esc(x.nombre)} <i>${fmtN(x.n)}</i>${x.fuera ? ' <i title="No se ha podido situar en el mapa">·</i>' : ''}</a>`).join('')}</div>` : '';
+  const nomIso = (iso, e) => LANG === 'en' ? [...new Set([...e.nombres].map(tPais))].join(' / ') : [...e.nombres].join(' / ');
+  const lista = [...porIso.entries()].map(([iso, e]) => ({nombre:nomIso(iso, e), n:e.n, q:[...e.nombres]})).concat([...fuera.entries()].map(([k, n]) => ({nombre:tPais(k), n, q:[k], fuera:true}))).sort((a, b) => b.n - a.n || cmpTxt(a.nombre, b.nombre));
+  $('#mapLista').innerHTML = lista.length ? `<h2 class="serif" style="font-size:1.6rem;margin:26px 0 12px">${L('Todos los países', 'All countries')}</h2><div class="chips">${lista.map(x => `<a class="chip" href="${qsCon(new URLSearchParams(), {pais:x.q})}">${esc(x.nombre)} <i>${fmtN(x.n)}</i>${x.fuera ? ` <i title="${L('No se ha podido situar en el mapa', 'Could not be placed on the map')}">·</i>` : ''}</a>`).join('')}</div>` : '';
   let feats;
   try{ feats = await cargarMapa(); }
-  catch{ if (ruta().parts[0] === 'mapa') $('#mapBox').innerHTML = '<div class="empty" style="margin:0">No se ha podido cargar el mapa (¿sin conexión?). Puede usar la lista de países de abajo.</div>'; return; }
+  catch{ if (ruta().parts[0] === 'mapa') $('#mapBox').innerHTML = `<div class="empty" style="margin:0">${L('No se ha podido cargar el mapa (¿sin conexión?). Puede usar la lista de países de abajo.', 'The map could not be loaded (offline?). You can use the list of countries below.')}</div>`; return; }
   if (ruta().parts[0] !== 'mapa' || !$('#mapBox')) return;
   $('.maploading').remove();
   const W = 960, H = 500, box = $('#mapBox');
@@ -1059,7 +1112,7 @@ async function vistaMapa(app){
   const max = Math.max(1, ...[...porIso.values()].map(e => e.n));
   const col = d3.scaleSequential(d3.interpolateRgb('#f1dfae', '#6e4f0e')).domain([0, Math.log(max + 1)]);
   const color = n => col(Math.log(n + 1));
-  const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Mapa del mundo con el número de piezas de cada país');
+  const svg = d3.select(box).insert('svg', ':first-child').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', L('Mapa del mundo con el número de piezas de cada país', 'World map showing the number of pieces from each country'));
   const g = svg.append('g');
   g.append('path').attr('class', 'mar').attr('d', path({type:'Sphere'}));
   g.append('path').attr('class', 'reticula').attr('d', path(d3.geoGraticule10()));
@@ -1067,7 +1120,7 @@ async function vistaMapa(app){
   const ir_ = e => { if (e) location.hash = qsCon(new URLSearchParams(), {pais:[...e.nombres]}); };
   const mostrar = (ev, iso) => {
     const e = porIso.get(iso), r = box.getBoundingClientRect();
-    tip.hidden = false; tip.innerHTML = `<b>${esc(e ? [...e.nombres].join(' / ') : (NOMBRE_ISO.get(iso) || ''))}</b><span>${e ? fmtN(e.n) + (e.n === 1 ? ' pieza' : ' piezas') : 'Sin piezas'}</span>`;
+    tip.hidden = false; tip.innerHTML = `<b>${esc(e ? nomIso(iso, e) : ((LANG === 'en' ? NOMBRE_ISO_EN : NOMBRE_ISO).get(iso) || ''))}</b><span>${e ? nP(e.n) : L('Sin piezas', 'No pieces')}</span>`;
     if (!tip.textContent.trim()){ tip.hidden = true; return; }
     tip.style.left = Math.min(r.width - 170, ev.clientX - r.left + 14) + 'px'; tip.style.top = (ev.clientY - r.top + 14) + 'px';
   };
@@ -1100,40 +1153,39 @@ async function vistaMapa(app){
   const enEuropa = [...porIso.entries()].filter(([iso]) => { const f = feats.find(x => x.id === iso); if (!f) return false; const [lon, lat] = d3.geoCentroid(f); return lon > -25 && lon < 45 && lat > 33 && lat < 72; }).reduce((t, [, e]) => t + e.n, 0);
   const total = [...porIso.values()].reduce((t, e) => t + e.n, 0);
   if (total && enEuropa / total > 0.6) verZona(-12, 34, 35, 61);
-  $('#mapLeg').innerHTML = `<span>Nº de piezas:</span><span>1</span><span class="esc"><i style="background:linear-gradient(90deg,${color(1)},${color(max)})"></i></span><span>${fmtN(max)}</span><span class="sinp"><i></i> Sin piezas</span>${fuera.size ? `<span class="nota">${fuera.size} ${fuera.size === 1 ? 'país no se puede situar' : 'países no se pueden situar'} en el mapa actual (están en la lista de abajo)</span>` : ''}`;
+  $('#mapLeg').innerHTML = `<span>${L('Nº de piezas:', 'Number of pieces:')}</span><span>1</span><span class="esc"><i style="background:linear-gradient(90deg,${color(1)},${color(max)})"></i></span><span>${fmtN(max)}</span><span class="sinp"><i></i> ${L('Sin piezas', 'No pieces')}</span>${fuera.size ? `<span class="nota">${fuera.size} ${fuera.size === 1 ? L('país no se puede situar', 'country cannot be placed') : L('países no se pueden situar', 'countries cannot be placed')} ${L('en el mapa actual (están en la lista de abajo)', 'on the modern map (they are in the list below)')}</span>` : ''}`;
 }
 
 /* ---------- Línea del tiempo ---------- */
 function vistaCronologia(app, q){
-  document.title = `Línea del tiempo · ${CFG.titulo || 'Colección Numismática'}`;
+  document.title = `${L('Línea del tiempo', 'Timeline')} · ${tituloSitio()}`;
   const fam = q.get('f') || '';
-  const FAM = [['', 'Todas'], ['Monedas', 'Monedas'], ['Medallas', 'Medallas'], ['Billetes', 'Billetes'], ['Otras piezas', 'Otras']];
+  const FAM = [['', L('Todas', 'All')], ['Monedas', tFam('Monedas')], ['Medallas', tFam('Medallas')], ['Billetes', tFam('Billetes')], ['Otras piezas', L('Otras', 'Others')]];
   const base = P.filter(p => !fam || familia(p) === fam);
   const lista = base.filter(p => p.anioNum != null).sort((a, b) => a.anioNum - b.anioNum || ordenTipo(a.tipo) - ordenTipo(b.tipo) || a.id - b.id);
   const sinFecha = base.filter(p => p.anioNum == null);
   ULTIMA = lista.concat(sinFecha).map(p => p.id);
   const siglos = agrupar(lista, p => siglo(p.anioNum));
-  const anioTxt = n => n < 0 ? `${-n} a. C.` : String(n);
   const item = p => `<a class="tl-card" href="#/pieza/${p.id}" title="${esc(titulo(p) + ' · ' + subtitulo(p))}">
-      <span class="tl-ph">${p.mini ? `<img src="${esc(p.mini)}" alt="" loading="lazy" decoding="async">` : '<span class="noimg">Sin foto</span>'}</span>
-      <span class="tl-tx"><b>${esc(p.valor || p.tipo || 'Pieza')}</b><span>${esc(p.pais || '')}${p.gobernante ? ' · ' + esc(p.gobernante) : ''}</span></span></a>`;
+      <span class="tl-ph">${p.mini ? `<img src="${esc(p.mini)}" alt="" loading="lazy" decoding="async">` : `<span class="noimg">${L('Sin foto', 'No photo')}</span>`}</span>
+      <span class="tl-tx"><b>${esc(p.valor || tTipo(p.tipo) || L('Pieza', 'Piece'))}</b><span>${esc(tPais(p.pais))}${p.gobernante ? ' · ' + esc(p.gobernante) : ''}</span></span></a>`;
   const seccion = ([sg, l]) => {
     const anios = agrupar(l, p => p.anioNum);
     const id = 'sg-' + norm(sg).replace(/[^a-z0-9]+/g, '-');
-    return `<section class="tl-siglo" id="${id}"><div class="tl-head"><h2>${esc(sg)}</h2><span>${l[0].anioNum === l[l.length - 1].anioNum ? anioTxt(l[0].anioNum) : anioTxt(l[0].anioNum) + ' – ' + anioTxt(l[l.length - 1].anioNum)} · ${fmtN(l.length)} ${l.length === 1 ? 'pieza' : 'piezas'}</span></div>
+    return `<section class="tl-siglo" id="${id}"><div class="tl-head"><h2>${esc(tSiglo(sg))}</h2><span>${l[0].anioNum === l[l.length - 1].anioNum ? anioTxt(l[0].anioNum) : anioTxt(l[0].anioNum) + ' – ' + anioTxt(l[l.length - 1].anioNum)} · ${nP(l.length)}</span></div>
       ${anios.map(([a, ps]) => `<div class="tl-anio"><div class="tl-marca"><span>${anioTxt(a)}</span></div><div class="tl-piezas">${ps.map(item).join('')}</div></div>`).join('')}</section>`;
   };
   app.innerHTML = `
-  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Línea del tiempo</div><h1>Línea del tiempo</h1>
-    <p>${lista.length ? `${fmtN(lista.length)} piezas desde ${anioTxt(lista[0].anioNum)} hasta ${anioTxt(lista[lista.length - 1].anioNum)}` : 'No hay piezas con año'}</p></div></div>
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">${L('Inicio', 'Home')}</a> › ${L('Línea del tiempo', 'Timeline')}</div><h1>${L('Línea del tiempo', 'Timeline')}</h1>
+    <p>${lista.length ? `${nP(lista.length)} ${L('desde', 'from')} ${anioTxt(lista[0].anioNum)} ${L('hasta', 'to')} ${anioTxt(lista[lista.length - 1].anioNum)}` : L('No hay piezas con año', 'No dated pieces')}</p></div></div>
   <div class="tl-barra"><div class="wrap">
-    <div class="seg" role="group" aria-label="Tipo de pieza">${FAM.map(([k, t]) => `<button type="button" data-fam="${esc(k)}" class="${k === fam ? 'on' : ''}">${t}</button>`).join('')}</div>
-    <nav class="tl-saltos" aria-label="Ir al siglo">${siglos.map(([sg]) => `<a href="#" data-ir="sg-${norm(sg).replace(/[^a-z0-9]+/g, '-')}">${esc(sg.replace('Siglo ', ''))}</a>`).join('')}${sinFecha.length ? '<a href="#" data-ir="sg-sin-fecha">Sin fecha</a>' : ''}</nav>
+    <div class="seg" role="group" aria-label="${L('Tipo de pieza', 'Type')}">${FAM.map(([k, t]) => `<button type="button" data-fam="${esc(k)}" class="${k === fam ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <nav class="tl-saltos" aria-label="${L('Ir al siglo', 'Go to century')}">${siglos.map(([sg]) => `<a href="#" data-ir="sg-${norm(sg).replace(/[^a-z0-9]+/g, '-')}">${esc(LANG === 'en' ? tSiglo(sg).replace(' century', '') : sg.replace('Siglo ', ''))}</a>`).join('')}${sinFecha.length ? `<a href="#" data-ir="sg-sin-fecha">${L('Sin fecha', 'Undated')}</a>` : ''}</nav>
   </div></div>
   <div class="wrap tl">
     ${siglos.map(seccion).join('')}
-    ${sinFecha.length ? `<section class="tl-siglo" id="sg-sin-fecha"><div class="tl-head"><h2>Sin fecha</h2><span>${fmtN(sinFecha.length)} ${sinFecha.length === 1 ? 'pieza' : 'piezas'}</span></div><div class="tl-anio"><div class="tl-marca"><span>—</span></div><div class="tl-piezas">${sinFecha.map(item).join('')}</div></div></section>` : ''}
-    ${!base.length ? '<div class="empty">No hay piezas de este tipo.</div>' : ''}
+    ${sinFecha.length ? `<section class="tl-siglo" id="sg-sin-fecha"><div class="tl-head"><h2>${L('Sin fecha', 'Undated')}</h2><span>${nP(sinFecha.length)}</span></div><div class="tl-anio"><div class="tl-marca"><span>—</span></div><div class="tl-piezas">${sinFecha.map(item).join('')}</div></div></section>` : ''}
+    ${!base.length ? `<div class="empty">${L('No hay piezas de este tipo.', 'There are no pieces of this type.')}</div>` : ''}
   </div>`;
   $$('[data-fam]', app).forEach(b => b.onclick = () => { history.replaceState(null, '', '#/cronologia' + (b.dataset.fam ? '?f=' + encodeURIComponent(b.dataset.fam) : '')); vistaCronologia(app, ruta().q); });
   $$('[data-ir]', app).forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.ir); if (t) window.scrollTo({top:t.getBoundingClientRect().top + scrollY - 140, behavior:'smooth'}); });
@@ -1141,31 +1193,32 @@ function vistaCronologia(app, q){
 
 /* ---------- Contacto: formulario que llega por correo sin publicar la dirección (Web3Forms) ---------- */
 const FORM_URL = window.__FORM_URL || 'https://api.web3forms.com/submit';
-const enlaceConsulta = p => CFG.formulario ? `#/contacto?pieza=${p.id}` : CFG.email ? `mailto:${CFG.email}?subject=${encodeURIComponent('Consulta sobre la pieza ' + p.ref)}&body=${encodeURIComponent(`Hola,\n\nMe gustaría recibir información sobre la pieza ${p.ref} (${titulo(p)} · ${subtitulo(p)}).\n\n${location.href}\n`)}` : '';
+const enlaceConsulta = p => CFG.formulario ? `#/contacto?pieza=${p.id}` : CFG.email ? `mailto:${CFG.email}?subject=${encodeURIComponent(L('Consulta sobre la pieza ', 'Enquiry about piece ') + p.ref)}&body=${encodeURIComponent(msgPieza(p) + location.href + '\n')}` : '';
+const msgPieza = p => L(`Hola,\n\nMe gustaría recibir información sobre la pieza ${p.ref} (${titulo(p)} · ${subtitulo(p)}).\n\n`, `Hello,\n\nI would like to receive information about piece ${p.ref} (${titulo(p)} · ${subtitulo(p)}).\n\n`);
 function vistaContacto(app, q){
-  document.title = `Contacto · ${CFG.titulo || 'Colección Numismática'}`;
+  document.title = `${L('Contacto', 'Contact')} · ${tituloSitio()}`;
   const pieza = q && q.get('pieza') ? BYID.get(+q.get('pieza')) : null;
   const pedido = q && q.get('pedido') ? Tienda.items().map(id => BYID.get(id)).filter(Boolean) : [];
-  const intro = CFG.contacto ? CFG.contacto.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('') : '<p>Si está interesado en alguna pieza de la colección o desea hacer cualquier consulta, escríbanos y le responderemos lo antes posible.</p>';
-  const asunto = pieza ? `Consulta sobre la pieza ${pieza.ref}` : pedido.length ? 'Pedido desde la web' : '';
-  const mensaje = pieza ? `Hola,\n\nMe gustaría recibir información sobre la pieza ${pieza.ref} (${titulo(pieza)} · ${subtitulo(pieza)}).\n\n` : pedido.length ? `Hola,\n\nMe interesan estas piezas:\n${pedido.map(p => `- ${p.ref} · ${titulo(p)}${p.precio ? ' · ' + fmtEur(p.precio) : ''}`).join('\n')}\n\n` : '';
+  const intro = TXT('contacto') ? TXT('contacto').split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('') : `<p>${L('Si está interesado en alguna pieza de la colección o desea hacer cualquier consulta, escríbanos y le responderemos lo antes posible.', 'If you are interested in any piece of the collection or have any question, write to us and we will reply as soon as possible.')}</p>`;
+  const asunto = pieza ? L('Consulta sobre la pieza ', 'Enquiry about piece ') + pieza.ref : pedido.length ? L('Pedido desde la web', 'Order from the website') : '';
+  const mensaje = pieza ? msgPieza(pieza) : pedido.length ? `${L('Hola,\n\nMe interesan estas piezas:', 'Hello,\n\nI am interested in these pieces:')}\n${pedido.map(p => `- ${p.ref} · ${titulo(p)}${p.precio ? ' · ' + fmtEur(p.precio) : ''}`).join('\n')}\n\n` : '';
   app.innerHTML = `
-  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">Inicio</a> › Contacto</div><h1>Contacto</h1><p>${pieza ? 'Consulta sobre una pieza de la colección' : '¿Tiene alguna pregunta sobre una pieza?'}</p></div></div>
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">${L('Inicio', 'Home')}</a> › ${L('Contacto', 'Contact')}</div><h1>${L('Contacto', 'Contact')}</h1><p>${pieza ? L('Consulta sobre una pieza de la colección', 'Enquiry about a piece of the collection') : L('¿Tiene alguna pregunta sobre una pieza?', 'Do you have a question about a piece?')}</p></div></div>
   <div class="wrap contacto">
     <div class="prose">${intro}
       ${pieza ? `<a class="ct-pieza" href="#/pieza/${pieza.id}">${pieza.mini ? `<img src="${esc(pieza.mini)}" alt="">` : ''}<span><b>${esc(titulo(pieza))}</b><br><small>${esc(subtitulo(pieza))} · ${esc(pieza.ref)}</small></span></a>` : ''}
       ${!CFG.formulario && CFG.email ? `<p><a class="btn gold" href="mailto:${esc(CFG.email)}">✉ ${esc(CFG.email)}</a></p>` : ''}
-      ${!CFG.formulario ? '<p style="color:var(--muted);font-size:.92rem">Para consultar por una pieza concreta, ábrala en el catálogo y pulse «Consultar»: el mensaje incluirá su referencia.</p>' : ''}
+      ${!CFG.formulario ? `<p style="color:var(--muted);font-size:.92rem">${L('Para consultar por una pieza concreta, ábrala en el catálogo y pulse «Consultar»: el mensaje incluirá su referencia.', 'To ask about a specific piece, open it in the catalogue and click “Enquire”: the message will include its reference.')}</p>` : ''}
     </div>
     ${CFG.formulario ? `<form class="ctform" id="ctForm" novalidate>
-      <div class="ct2"><label>Nombre *<input name="name" required autocomplete="name" maxlength="120"></label>
-      <label>Correo electrónico *<input name="email" type="email" required autocomplete="email" maxlength="160"></label></div>
-      <label>Teléfono <small>(opcional)</small><input name="telefono" type="tel" autocomplete="tel" maxlength="40"></label>
-      <label>Asunto<input name="asunto" value="${esc(asunto)}" maxlength="160"></label>
-      <label>Mensaje *<textarea name="message" rows="7" required maxlength="5000">${esc(mensaje)}</textarea></label>
+      <div class="ct2"><label>${L('Nombre', 'Name')} *<input name="name" required autocomplete="name" maxlength="120"></label>
+      <label>${L('Correo electrónico', 'Email')} *<input name="email" type="email" required autocomplete="email" maxlength="160"></label></div>
+      <label>${L('Teléfono', 'Phone')} <small>(${L('opcional', 'optional')})</small><input name="telefono" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>${L('Asunto', 'Subject')}<input name="asunto" value="${esc(asunto)}" maxlength="160"></label>
+      <label>${L('Mensaje', 'Message')} *<textarea name="message" rows="7" required maxlength="5000">${esc(mensaje)}</textarea></label>
       <input type="checkbox" name="botcheck" class="ct-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="ct-ok"><input type="checkbox" name="acepto" required> He leído y acepto que mis datos se usen únicamente para responder a esta consulta.</label>
-      <div class="ct-env"><button class="btn gold" type="submit" id="ctEnviar">✉ Enviar mensaje</button><span class="ct-est" id="ctEst" role="status"></span></div>
+      <label class="ct-ok"><input type="checkbox" name="acepto" required> ${L('He leído y acepto que mis datos se usen únicamente para responder a esta consulta.', 'I agree that my data will only be used to reply to this enquiry.')}</label>
+      <div class="ct-env"><button class="btn gold" type="submit" id="ctEnviar">✉ ${L('Enviar mensaje', 'Send message')}</button><span class="ct-est" id="ctEst" role="status"></span></div>
     </form>` : ''}
   </div>`;
   const f = $('#ctForm'); if (!f) return;
@@ -1174,19 +1227,19 @@ function vistaContacto(app, q){
     e.preventDefault();
     const est = $('#ctEst'), d = Object.fromEntries(new FormData(f));
     if (d.botcheck) return;                                         // casilla trampa para robots
-    const falta = !d.name.trim() ? 'su nombre' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim()) ? 'un correo válido' : !d.message.trim() ? 'el mensaje' : !d.acepto ? 'la aceptación del uso de sus datos' : '';
-    if (falta){ est.className = 'ct-est err'; est.textContent = `Falta ${falta}.`; return; }
-    const btn = $('#ctEnviar'); btn.disabled = true; est.className = 'ct-est'; est.textContent = 'Enviando…';
+    const falta = !d.name.trim() ? L('su nombre', 'your name') : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim()) ? L('un correo válido', 'a valid email') : !d.message.trim() ? L('el mensaje', 'the message') : !d.acepto ? L('la aceptación del uso de sus datos', 'your consent to the use of your data') : '';
+    if (falta){ est.className = 'ct-est err'; est.textContent = `${L('Falta', 'Missing:')} ${falta}.`; return; }
+    const btn = $('#ctEnviar'); btn.disabled = true; est.className = 'ct-est'; est.textContent = L('Enviando…', 'Sending…');
     const cuerpo = {access_key:CFG.formulario, subject:`[${CFG.titulo || 'Colección Numismática'}] ${d.asunto.trim() || 'Mensaje desde la web'}`, from_name:CFG.titulo || 'Colección Numismática',
-      name:d.name.trim(), email:d.email.trim(), telefono:d.telefono.trim() || undefined, message:d.message.trim(),
+      name:d.name.trim(), email:d.email.trim(), telefono:d.telefono.trim() || undefined, message:d.message.trim(), idioma: LANG === 'en' ? 'Inglés (visitante extranjero)' : undefined,
       pieza: pieza ? `${pieza.ref} · ${titulo(pieza)} · ${subtitulo(pieza)} · ${location.origin + location.pathname}#/pieza/${pieza.id}` : undefined};
     try{
       const r = await fetch(FORM_URL, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(cuerpo)});
       const j = await r.json().catch(() => ({}));
       if (!r.ok || j.success === false) throw new Error(j.message || 'Error ' + r.status);
-      f.outerHTML = `<div class="ct-gracias fade"><div class="serif" style="font-size:2rem;color:var(--ink)">¡Gracias, ${esc(d.name.trim().split(' ')[0])}!</div><p>Su mensaje se ha enviado correctamente. Le responderemos a <b>${esc(d.email.trim())}</b> lo antes posible.</p><a class="btn" href="#/catalogo">Volver al catálogo</a></div>`;
+      f.outerHTML = `<div class="ct-gracias fade"><div class="serif" style="font-size:2rem;color:var(--ink)">${L('¡Gracias', 'Thank you')}, ${esc(d.name.trim().split(' ')[0])}!</div><p>${L('Su mensaje se ha enviado correctamente. Le responderemos a', 'Your message has been sent. We will reply to')} <b>${esc(d.email.trim())}</b> ${L('lo antes posible.', 'as soon as possible.')}</p><a class="btn" href="#/catalogo">${L('Volver al catálogo', 'Back to the catalogue')}</a></div>`;
       if (pedido.length) Tienda.guardar([]);
-    }catch(err){ btn.disabled = false; est.className = 'ct-est err'; est.textContent = 'No se ha podido enviar el mensaje. Compruebe su conexión e inténtelo de nuevo.'; console.warn(err); }
+    }catch(err){ btn.disabled = false; est.className = 'ct-est err'; est.textContent = L('No se ha podido enviar el mensaje. Compruebe su conexión e inténtelo de nuevo.', 'The message could not be sent. Please check your connection and try again.'); console.warn(err); }
   };
 }
 
@@ -1231,6 +1284,71 @@ const Visitas = {
     document.head.appendChild(sc);
   }
 };
+/* ---------- Compartir una pieza (WhatsApp, redes, correo…) ----------
+   La aplicación publica para cada pieza una pequeña página p/<nº>.html (y p/<nº>-en.html) con su título,
+   descripción e imagen de vista previa: es lo que leen WhatsApp, Facebook, X… para mostrar la tarjeta con la foto. */
+const ICO_COMPARTIR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+const ICOS = {
+  wa:'<svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.1-.7-2.6-1-4.3-3.7-4.4-3.9-.1-.2-1-1.4-1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.8 2.3h7l4.8 6.4 5.6-6.4zm-1.2 17.9h1.9L7 4.2H5z"/></svg>',
+  tg:'<svg viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.6 8.2-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-3 5.4-4.9c.2-.2 0-.3-.3-.1l-6.7 4.2-2.9-.9c-.6-.2-.6-.6.1-.9l11.3-4.4c.5-.2 1 .1.7 1z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="#E60023" aria-hidden="true"><path d="M12 0a12 12 0 0 0-4.4 23.2c-.1-.9-.2-2.4 0-3.4l1.4-6s-.4-.7-.4-1.8c0-1.7 1-2.9 2.2-2.9 1 0 1.5.8 1.5 1.7 0 1-.7 2.6-1 4-.3 1.2.6 2.2 1.8 2.2 2.1 0 3.8-2.2 3.8-5.5 0-2.9-2.1-4.9-5-4.9-3.4 0-5.4 2.6-5.4 5.2 0 1 .4 2.1.9 2.7.1.1.1.2.1.4l-.3 1.4c-.1.2-.2.3-.4.2-1.5-.7-2.4-2.9-2.4-4.6 0-3.8 2.7-7.2 7.9-7.2 4.1 0 7.3 2.9 7.3 6.9 0 4.1-2.6 7.4-6.2 7.4-1.2 0-2.4-.6-2.7-1.4l-.8 2.8c-.3 1-1 2.3-1.5 3.1A12 12 0 1 0 12 0z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+};
+function urlCompartir(p){
+  const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+  return CFG.compartir && /^https?:/.test(location.protocol) ? `${base}p/${p.id}${LANG === 'en' ? '-en' : ''}.html` : base + (LANG === 'en' ? '?lang=en' : '') + '#/pieza/' + p.id;
+}
+function compartir(p, btn){
+  document.querySelectorAll('.sharemenu').forEach(m => m.remove());
+  const url = urlCompartir(p), texto = `${titulo(p)} · ${subtitulo(p)}`, sitio = tituloSitio(), e = encodeURIComponent;
+  // En el móvil se usa el menú de compartir del propio teléfono (incluye WhatsApp, Instagram, Telegram…)
+  if (navigator.share && matchMedia('(pointer:coarse)').matches){ navigator.share({title:texto, text:`${texto} — ${sitio}`, url}).catch(() => {}); return; }
+  const img = p.comp ? new URL(p.comp, location.href).href : '';
+  const ops = [
+    ['wa', 'WhatsApp', `https://wa.me/?text=${e(`${texto} — ${sitio}\n${url}`)}`],
+    ['fb', 'Facebook', `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`],
+    ['x', 'X (Twitter)', `https://twitter.com/intent/tweet?text=${e(texto)}&url=${e(url)}`],
+    ['tg', 'Telegram', `https://t.me/share/url?url=${e(url)}&text=${e(texto)}`],
+    ['pin', 'Pinterest', `https://pinterest.com/pin/create/button/?url=${e(url)}${img ? '&media=' + e(img) : ''}&description=${e(texto)}`],
+    ['mail', L('Correo electrónico', 'Email'), `mailto:?subject=${e(texto)}&body=${e(`${texto}\n${sitio}\n\n${url}`)}`]
+  ];
+  const m = document.createElement('div'); m.className = 'sharemenu fade'; m.setAttribute('role', 'menu');
+  m.innerHTML = ops.map(([k, t, h]) => `<a role="menuitem" href="${esc(h)}" ${k === 'mail' ? '' : 'target="_blank" rel="noopener"'}>${ICOS[k]}${esc(t)}</a>`).join('') + `<div class="sep"></div><button type="button" role="menuitem" data-copiar>${ICOS.link}${L('Copiar enlace', 'Copy link')}</button>`;
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect(), h = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, r.left + scrollX)) + 'px';
+  m.style.top = (r.bottom + h + 8 > innerHeight ? r.top + scrollY - h - 6 : r.bottom + scrollY + 6) + 'px';
+  const cerrar = () => { m.remove(); document.removeEventListener('pointerdown', fuera, true); document.removeEventListener('keydown', tecla); };
+  const fuera = ev => { if (!m.contains(ev.target) && ev.target !== btn && !btn.contains(ev.target)) cerrar(); };
+  const tecla = ev => { if (ev.key === 'Escape') cerrar(); };
+  setTimeout(() => { document.addEventListener('pointerdown', fuera, true); document.addEventListener('keydown', tecla); }, 0);
+  m.addEventListener('click', async ev => {
+    if (ev.target.closest('[data-copiar]')){ try{ await navigator.clipboard.writeText(url); toast(L('Enlace copiado', 'Link copied')); }catch{ toast(url); } cerrar(); }
+    else if (ev.target.closest('a')) setTimeout(cerrar, 100);
+  });
+  window.addEventListener('hashchange', cerrar, {once:true});
+}
+/* ---------- Cambio de idioma ---------- */
+function aplicarIdioma(){
+  document.documentElement.lang = LANG;
+  $$('[data-t]').forEach(e => { const [es, en] = e.dataset.t.split('|'); e.textContent = L(es, en); });
+  $('#langTxt').textContent = LANG === 'en' ? 'ES' : 'EN';
+  $('#langBtn').title = LANG === 'en' ? 'Ver en español' : 'View in English';
+  $('#themeBtn').title = L('Tema claro / oscuro', 'Light / dark theme'); $('#themeBtn').setAttribute('aria-label', $('#themeBtn').title);
+  $('#menuBtn').setAttribute('aria-label', L('Menú', 'Menu'));
+  const t = tituloSitio(); $('#siteTitle').textContent = t; $('#footTitle').textContent = t;
+  const et = TXT('etiqueta'); if (et) $('#siteTag').textContent = et;
+  const C = window.CATALOGO || {};
+  if (C.generado) $('#footUpd').textContent = L('Catálogo actualizado el ', 'Catalogue updated on ') + new Date(C.generado).toLocaleDateString(LOC(), {day:'numeric', month:'long', year:'numeric'});
+}
+$('#langBtn').onclick = () => {
+  LANG = LANG === 'en' ? 'es' : 'en'; try{ localStorage.setItem('cn-lang', LANG); }catch{}
+  const q = new URLSearchParams(location.search); if (q.has('lang')){ q.delete('lang'); const qs = q.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); }
+  aplicarIdioma(); Tienda.pintar(); pintar(false);
+};
 window.__arrancar = function(){
   const C = window.CATALOGO || {piezas:[]};
   CFG = window.WEBCONFIG || {};
@@ -1238,11 +1356,8 @@ window.__arrancar = function(){
   P.forEach(p => { const n = anioDe(p.anio); p.anioNum = n != null ? n : (typeof p.anioNum === 'number' ? p.anioNum : null); });
   BYID = new Map(P.map(p => [p.id, p]));
   ULTIMA = P.slice().sort(ORDENES.relevancia[1]).map(p => p.id);
-  const t = CFG.titulo || 'Colección Numismática';
-  $('#siteTitle').textContent = t; $('#footTitle').textContent = t;
-  if (CFG.etiqueta) $('#siteTag').textContent = CFG.etiqueta;
   $('#navContacto').hidden = !CFG.email && !CFG.contacto && !CFG.formulario;
-  if (C.generado) $('#footUpd').textContent = 'Catálogo actualizado el ' + new Date(C.generado).toLocaleDateString('es-ES', {day:'numeric', month:'long', year:'numeric'});
+  aplicarIdioma();
   Tienda.pintar();
   Fav.pintarContador();
   pintar(false);
