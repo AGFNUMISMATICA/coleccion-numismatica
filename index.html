@@ -62,7 +62,8 @@ header.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--g
 .top .wrap{display:flex;align-items:center;gap:22px;height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
 .brand svg{flex:none}
-.brand b{font:600 1.55rem/1 var(--serif);letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand>span{min-width:0} .top nav.main{flex:none}
+.brand b{display:block;font:600 1.55rem/1 var(--serif);letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;font:500 .68rem/1.2 var(--sans);letter-spacing:2.2px;text-transform:uppercase;color:var(--gold-2);margin-top:3px}
 nav.main{display:flex;gap:4px;margin-left:auto}
 nav.main a{text-decoration:none;padding:8px 12px;white-space:nowrap;border-radius:999px;font-weight:500;font-size:.95rem;color:#e9dfc8}
@@ -72,8 +73,11 @@ nav.main a.on{background:rgba(201,162,79,.18);color:#fff}
 .iconbtn:hover{background:rgba(255,255,255,.08)}
 .iconbtn .n{position:absolute;top:-4px;right:-4px;background:var(--gold-2);color:#1c1f22;font-size:.7rem;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .menuBtn{display:none}
-.langbtn{width:auto;min-width:40px;padding:0 10px;font-weight:700;font-size:.8rem;letter-spacing:.5px;margin-left:6px}
+.langbtn{width:auto;min-width:40px;padding:0 12px;gap:6px;font-weight:600;font-size:.85rem;margin-left:6px;border-radius:999px;display:inline-flex;align-items:center}
 nav.main + .langbtn{margin-left:8px}
+#langCorto{display:none}
+@media (max-width:1180px){ .langbtn #langTxt{display:none} .langbtn #langCorto{display:inline} .langbtn{padding:0 10px} }
+@media (max-width:520px){ .langbtn svg{display:none} }
 @media (max-width:860px){ .langbtn{margin-left:auto} .langbtn ~ .menuBtn{margin-left:0} }
 /* Menú de compartir */
 .sharemenu{position:absolute;z-index:80;min-width:230px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22);padding:6px}
@@ -457,7 +461,7 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
       <a href="#/coleccion" data-r="coleccion" data-t="La colección|The collection">La colección</a>
       <a href="#/contacto" data-r="contacto" id="navContacto" data-t="Contacto|Contact">Contacto</a>
     </nav>
-    <button class="iconbtn langbtn" id="langBtn" type="button" title="English / Español"><span id="langTxt">EN</span></button>
+    <button class="iconbtn langbtn" id="langBtn" type="button" title="English / Español"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="langTxt">English</span><span id="langCorto">EN</span></button>
     <button class="iconbtn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" title="Tema claro / oscuro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <button class="iconbtn" id="cartBtn" type="button" aria-label="Cesta" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="n" id="cartN">0</span></button>
     <button class="iconbtn menuBtn" id="menuBtn" type="button" aria-label="Menú"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1335,7 +1339,7 @@ function compartir(p, btn){
 function aplicarIdioma(){
   document.documentElement.lang = LANG;
   $$('[data-t]').forEach(e => { const [es, en] = e.dataset.t.split('|'); e.textContent = L(es, en); });
-  $('#langTxt').textContent = LANG === 'en' ? 'ES' : 'EN';
+  $('#langTxt').textContent = LANG === 'en' ? 'Español' : 'English'; $('#langCorto').textContent = LANG === 'en' ? 'ES' : 'EN';
   $('#langBtn').title = LANG === 'en' ? 'Ver en español' : 'View in English';
   $('#themeBtn').title = L('Tema claro / oscuro', 'Light / dark theme'); $('#themeBtn').setAttribute('aria-label', $('#themeBtn').title);
   $('#menuBtn').setAttribute('aria-label', L('Menú', 'Menu'));
