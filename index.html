@@ -451,7 +451,7 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
 /* Línea del tiempo: columna de contexto histórico, paralela a la de las piezas */
 .tlh-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;font:600 .82rem var(--sans);cursor:pointer}
 .tlh-btn.on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
-.tl.tlx .tl-siglo{content-visibility:visible}
+.tl .tl-siglo{content-visibility:visible}
 .tlx-cab{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:30px;margin-bottom:6px;font:600 .74rem var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
 .tlx-cab span:first-child{text-align:right;padding-right:26px}
 .tlx-fila{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:30px;align-items:start}
@@ -462,6 +462,8 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
 .tlh-ev::after{content:"";position:absolute;right:-7px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--hist)}
 .tlh-a{display:block;font:600 1.05rem/1 var(--serif);color:var(--hist)}
 .tlh-ev p{margin:4px 0 0;font-size:.84rem;line-height:1.4;color:var(--ink);opacity:.86}
+.tlh-w{color:var(--hist);text-decoration:none;font-size:.78rem}
+.tlh-cred{margin:18px 0 0;color:var(--muted);font-size:.78rem;text-align:center}.tlh-cred a{color:inherit}
 :root{--hist:#8a4b32}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hist:#d79a7a}}
 :root[data-theme="dark"]{--hist:#d79a7a}
@@ -712,6 +714,14 @@ function ruta(){
 }
 function ir(h){ location.hash = h; }
 let ORIGEN = '';                          // página (catálogo, favoritas…) desde la que se entró a las fichas
+/* Posición de cada página para volver al mismo punto al salir de una ficha (botón «Volver» o atrás del navegador) */
+const POS = {}; let RUTA_ANT = '', VOLVIENDO = false;
+window.addEventListener('scroll', () => { if (ruta().parts[0] !== 'pieza') POS[location.hash || '#/'] = scrollY; }, {passive:true});
+function restaurarPos(y){
+  const fin = () => window.scrollTo({top:y, behavior:'instant'});
+  fin(); requestAnimationFrame(() => { fin(); setTimeout(fin, 120); setTimeout(fin, 450); });
+  if (document.fonts) document.fonts.ready.then(() => setTimeout(fin, 30));
+}
 window.addEventListener('hashchange', () => pintar(true));
 document.addEventListener('keydown', e => {
   if (ruta().parts[0] !== 'pieza' || document.querySelector('.lightbox') || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -721,6 +731,8 @@ document.addEventListener('keydown', e => {
 });
 function pintar(scroll){
   const {parts, q} = ruta(), r = parts[0] || 'inicio';
+  const clave = location.hash || '#/', yVuelta = RUTA_ANT === 'pieza' && r !== 'pieza' && r !== 'catalogo' ? POS[clave] : undefined;
+  RUTA_ANT = r; VOLVIENDO = yVuelta != null;
   if (r !== 'pieza') ORIGEN = location.hash || '#/';
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r || (r === 'pieza' && a.dataset.r === 'catalogo')));
   $('#nav').classList.remove('open');
@@ -734,7 +746,9 @@ function pintar(scroll){
   else if (r === 'cronologia') vistaCronologia(app, q);
   else if (r === 'historia') vistaHistoria(app, q);
   else vistaInicio(app);
-  if (scroll && r !== 'catalogo') window.scrollTo({top:0, behavior:'instant'});
+  if (yVuelta != null) restaurarPos(yVuelta);
+  else if (scroll && r !== 'catalogo') window.scrollTo({top:0, behavior:'instant'});
+  VOLVIENDO = false;
 }
 
 /* ---------- Portada ---------- */
@@ -1247,7 +1261,7 @@ function vistaCronologia(app, q){
   const hist = histVisible();
   const columna = ([sg, l]) => {
     const evs = hechosFilas(agrupar(l, p => p.anioNum), l[0].anioNum);
-    return `<details class="tlh" ${esMovil() ? '' : 'open'}><summary>📜 ${L('Contexto histórico', 'Historical context')} · ${esc(tSiglo(sg))}${evs.length ? ` (${evs.length})` : ''}</summary><div class="tlh-col">${evs.map(h => `<div class="tlh-ev" data-a="${h[0]}"><span class="tlh-a">${anioTxt(h[0])}</span><p>${esc(L(h[2], h[3]))}</p></div>`).join('')}</div></details>`;
+    return `<details class="tlh" data-sg="${esc(sg)}" ${!esMovil() || HIST_ABIERTOS.has(sg) ? 'open' : ''}><summary>📜 ${L('Contexto histórico', 'Historical context')} · ${esc(tSiglo(sg))}${evs.length ? ` (${evs.length})` : ''}</summary><div class="tlh-col">${evs.map(h => `<div class="tlh-ev" data-a="${h[0]}"><span class="tlh-a">${anioTxt(h[0])}</span><p>${esc(L(h[2], h[3]))}${h[5] ? ` <a class="tlh-w" href="${esc(h[5])}" target="_blank" rel="noopener" title="Wikipedia">↗</a>` : ''}</p></div>`).join('')}</div></details>`;
   };
   const fila = s => hist ? `<div class="tlx-fila">${columna(s)}${seccion(s)}</div>` : seccion(s);
   app.innerHTML = `
@@ -1261,16 +1275,19 @@ function vistaCronologia(app, q){
   <div class="wrap tl${hist ? ' tlx' : ''}">
     ${hist && siglos.length ? `<div class="tlx-cab"><span>📜 ${L('Contexto histórico', 'Historical context')}</span><span>${L('Piezas de la colección', 'Pieces in the collection')}</span></div>` : ''}
     ${siglos.map(fila).join('')}
+    ${hist && (window.HECHOS_EXTRA || []).some(h => h[5]) ? `<p class="tlh-cred">${L('Algunos hechos proceden de Wikipedia', 'Some events come from Wikipedia')} (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.${LANG}" target="_blank" rel="noopener">CC BY-SA 4.0</a>).</p>` : ''}
     ${sinFecha.length ? `${hist ? '<div class="tlx-fila"><div></div>' : ''}<section class="tl-siglo" id="sg-sin-fecha"><div class="tl-head"><h2>${L('Sin fecha', 'Undated')}</h2><span>${nP(sinFecha.length)}</span></div><div class="tl-anio"><div class="tl-marca"><span>—</span></div><div class="tl-piezas">${sinFecha.map(item).join('')}</div></div></section>${hist ? '</div>' : ''}` : ''}
     ${!base.length ? `<div class="empty">${L('No hay piezas de este tipo.', 'There are no pieces of this type.')}</div>` : ''}
   </div>`;
   $$('[data-fam]', app).forEach(b => b.onclick = () => { history.replaceState(null, '', '#/cronologia' + (b.dataset.fam ? '?f=' + encodeURIComponent(b.dataset.fam) : '')); vistaCronologia(app, ruta().q); });
   $$('[data-ir]', app).forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.ir); if (t) window.scrollTo({top:t.getBoundingClientRect().top + scrollY - 140, behavior:'smooth'}); });
+  $$('.tlh', app).forEach(d => d.addEventListener('toggle', () => { if (!esMovil()) return; if (d.open) HIST_ABIERTOS.add(d.dataset.sg); else HIST_ABIERTOS.delete(d.dataset.sg); }));
   $('#tlhBtn', app).onclick = () => { try{ localStorage.setItem('cn-hist', hist ? '0' : '1'); }catch{} vistaCronologia(app, ruta().q); };
   if (hist){ requestAnimationFrame(colocarHechos); if (document.fonts) document.fonts.ready.then(() => { if (document.querySelector('.tlx-fila')) colocarHechos(); }); }
 }
 /* ---------- Hechos históricos para la línea del tiempo (columna izquierda) ----------
    [año, países (código ISO numérico, «W» = de alcance general), texto en español, texto en inglés, importancia 1-3] */
+/*HECHOS_INI*/
 const HECHOS = [
   [-776, 'W 300', 'Primeros Juegos Olímpicos en Olimpia', 'First Olympic Games at Olympia', 2],
   [-650, 'W 300 792', 'Las primeras monedas se acuñan en Lidia (Asia Menor) y en las ciudades griegas de Jonia', 'The first coins are struck in Lydia (Asia Minor) and the Greek cities of Ionia', 3],
@@ -1663,6 +1680,7 @@ HECHOS.push(
   [2022, 'W 804 643 826', 'Rusia invade Ucrania; muere la reina Isabel II', 'Russia invades Ukraine; Queen Elizabeth II dies', 2],
   [2023, '724', 'La princesa Leonor jura la Constitución', 'Princess Leonor swears the Constitution', 1],
 );
+/*HECHOS_FIN*/
 
 
 /* ---------- Historia: personajes de las piezas (biografías de Wikipedia preparadas en la aplicación) ---------- */
@@ -1728,12 +1746,12 @@ function vistaHistoria(app, q){
   let tq; $('#hpQ', app).addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { nav('q', e.target.value.trim()); const i = $('#hpQ'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 350); });
   // «Leer más» solo donde el texto se corta
   requestAnimationFrame(() => $$('.hp-bio', app).forEach(b => { const btn = b.nextElementSibling; if (btn && btn.classList.contains('hp-mas') && b.scrollHeight > b.clientHeight + 4){ btn.hidden = false; btn.onclick = () => { b.classList.toggle('abierta'); btn.textContent = b.classList.contains('abierta') ? L('Leer menos', 'Read less') : L('Leer más', 'Read more'); }; } }));
-  if (foco){ const el = app.querySelector('.hp-card.foco'); if (el) setTimeout(() => window.scrollTo({top:el.getBoundingClientRect().top + scrollY - 150, behavior:'smooth'}), 60); }
+  if (foco && !VOLVIENDO){ const el = app.querySelector('.hp-card.foco'); if (el) setTimeout(() => window.scrollTo({top:el.getBoundingClientRect().top + scrollY - 150, behavior:'smooth'}), 60); }
 }
 
 /* ---------- Línea del tiempo: columna de contexto histórico ---------- */
 const sigloRango = y => { if (y < 0){ const c = Math.floor((-y - 1) / 100) + 1; return [-c * 100, -(c - 1) * 100 - 1]; } const c = Math.floor((Math.max(y, 1) - 1) / 100) + 1; return [(c - 1) * 100 + 1, c * 100]; };
-let HECHOS_ISOS = null;
+let HECHOS_ISOS = null; const HIST_ABIERTOS = new Set();
 /** Un hecho para cada año con piezas: primero del mismo año y de los países de esas piezas; si no, uno general o el más cercano */
 function hechosFilas(filas, y0){
   if (!HECHOS_ISOS){ HECHOS_ISOS = new Set(['W']); P.forEach(p => { const i = isoDe(p.pais); if (i) HECHOS_ISOS.add(i); }); }
@@ -1944,6 +1962,7 @@ window.__arrancar = function(){
   BYID = new Map(P.map(p => [p.id, p]));
   ULTIMA = P.slice().sort(ORDENES.relevancia[1]).map(p => p.id);
   $('#navContacto').hidden = !CFG.email && !CFG.contacto && !CFG.formulario;
+  if (Array.isArray(window.HECHOS_EXTRA) && !HECHOS.__extra){ HECHOS.__extra = true; for (const h of window.HECHOS_EXTRA) if (Array.isArray(h) && h.length >= 4) HECHOS.push(h); }
   OCULTOS = new Set((window.HISTORIA || []).filter(h => h.oculto).map(h => claveP(h.nombre || h.k)));
   HIST = new Map((window.HISTORIA || []).filter(h => !h.oculto && h.bio).map(h => [claveP(h.nombre || h.k), h])); HECHOS_ISOS = null;
   $('#navHistoria').hidden = !P.some(p => nombresDe(p).some(n => !OCULTOS.has(claveP(n))));
