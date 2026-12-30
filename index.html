@@ -445,6 +445,65 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
 .fade{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Ficha: enlaces a la página Historia */
+.plink{color:inherit;text-decoration:underline;text-decoration-color:var(--gold-2);text-underline-offset:3px}.plink:hover{color:var(--gold)}
+/* Línea del tiempo: columna de contexto histórico, paralela a la de las piezas */
+.tlh-btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:6px 12px;font:600 .82rem var(--sans);cursor:pointer}
+.tlh-btn.on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.tl.tlx .tl-siglo{content-visibility:visible}
+.tlx-cab{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:30px;margin-bottom:6px;font:600 .74rem var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.tlx-cab span:first-child{text-align:right;padding-right:26px}
+.tlx-fila{display:grid;grid-template-columns:minmax(230px,300px) 1fr;gap:30px;align-items:start}
+.tlh{margin:0;padding-top:54px}
+.tlh>summary{display:none}
+.tlh-col{position:relative;border-right:2px solid color-mix(in srgb,var(--hist) 45%,transparent);min-height:20px}
+.tlh-ev{position:absolute;left:0;right:0;padding:12px 26px 0 0;text-align:right}
+.tlh-ev::after{content:"";position:absolute;right:-7px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--hist)}
+.tlh-a{display:block;font:600 1.05rem/1 var(--serif);color:var(--hist)}
+.tlh-ev p{margin:4px 0 0;font-size:.84rem;line-height:1.4;color:var(--ink);opacity:.86}
+:root{--hist:#8a4b32}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hist:#d79a7a}}
+:root[data-theme="dark"]{--hist:#d79a7a}
+@media (max-width:900px){
+  .tlx-cab{display:none}
+  .tlx-fila{display:block}
+  .tlh{padding-top:0;margin:10px 0 6px}
+  .tlh>summary{display:list-item;cursor:pointer;font:600 .86rem var(--sans);color:var(--hist);padding:9px 12px;border:1px solid color-mix(in srgb,var(--hist) 35%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--hist) 7%,var(--surface))}
+  .tlh[open]>summary{border-radius:10px 10px 0 0}
+  .tlh-col{border-right:0;border-left:2px solid color-mix(in srgb,var(--hist) 45%,transparent);margin:0 0 0 12px;padding:4px 0 8px}
+  .tlh-ev{position:relative;text-align:left;padding:8px 0 0 18px;top:auto!important}
+  .tlh-ev::after{left:-7px;right:auto;top:11px}
+}
+@media (max-width:640px){ .tl-card{box-sizing:border-box;max-width:100%} .tl-anio{grid-template-columns:70px minmax(0,1fr)} }
+/* Página Historia */
+.hp-barra{position:sticky;top:68px;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hp-barra .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.hp-buscar{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);flex:1;max-width:380px}
+.hp-buscar input{border:0;outline:0;background:transparent;font:inherit;color:var(--ink);width:100%}
+.hp-cuenta{color:var(--muted);font-size:.88rem;margin-left:auto}
+.hp{padding-top:22px;padding-bottom:46px}
+.hp-grupo{border-bottom:2px solid var(--gold);margin:22px 0 14px;padding-bottom:6px}.hp-grupo h2{font:600 1.9rem/1.1 var(--serif);margin:0}
+.hp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px}
+.hp-card{display:grid;grid-template-columns:132px 1fr;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);scroll-margin-top:150px}
+.hp-card.foco{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft),var(--shadow)}
+.hp-retrato{width:132px;height:164px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 35%,var(--surface),var(--surface-2));display:grid;place-items:center;border:1px solid var(--line)}
+.hp-retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hp-ini{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:600 2.4rem var(--serif);color:#fff6dc;background:radial-gradient(circle at 35% 30%,var(--gold-2),var(--gold));box-shadow:inset 0 0 0 4px rgba(255,255,255,.25)}
+.hp-cuerpo{min-width:0;display:flex;flex-direction:column}
+.hp-cuerpo h2{font:600 1.55rem/1.1 var(--serif);margin:0}
+.hp-desc{margin:4px 0 0;color:var(--gold);font-size:.88rem;font-weight:600}
+.hp-bio{margin:8px 0 0;font-size:.92rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.hp-bio.abierta{display:block}.hp-bio.sin{color:var(--muted);font-style:italic}
+.hp-nota{color:var(--muted);font-size:.8rem}
+.hp-mas{align-self:flex-start;border:0;background:none;color:var(--gold);font:600 .84rem var(--sans);padding:4px 0;cursor:pointer}
+.hp-piezas{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hp-piezas a{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,var(--surface),var(--surface-2));border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;text-decoration:none;font-size:.6rem;color:var(--muted)}
+.hp-piezas a:hover{border-color:var(--gold)}.hp-piezas img{width:100%;height:100%;object-fit:contain}
+.hp-pie{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:12px;font-size:.86rem}
+.hp-pie a{color:var(--gold);font-weight:600;text-decoration:none}.hp-pie span{color:var(--muted)}.hp-pie .hp-fuente{margin-left:auto;font-weight:500;color:var(--muted)}
+.hp-creditos{margin-top:26px;color:var(--muted);font-size:.8rem;text-align:center}.hp-creditos a{color:inherit}
+@media (max-width:640px){ .hp-card{grid-template-columns:84px 1fr;gap:12px;padding:12px} .hp-retrato{width:84px;height:106px} .hp-ini{width:58px;height:58px;font-size:1.7rem} .hp-cuerpo h2{font-size:1.3rem} .hp-buscar{max-width:none;flex-basis:100%} .hp-cuenta{margin-left:auto} }
 </style>
 </head>
 <body>
@@ -461,6 +520,7 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
       <a href="#/cronologia" data-r="cronologia" data-t="Cronología|Timeline">Cronología</a>
       <a href="#/favoritas" data-r="favoritas"><span data-t="♥ Favoritas|♥ Favourites">♥ Favoritas</span><span class="cnt" id="favN"></span></a>
       <a href="#/coleccion" data-r="coleccion" data-t="La colección|The collection">La colección</a>
+      <a href="#/historia" data-r="historia" id="navHistoria" data-t="Historia|History" hidden>Historia</a>
       <a href="#/contacto" data-r="contacto" id="navContacto" data-t="Contacto|Contact">Contacto</a>
     </nav>
     <button class="iconbtn langbtn" id="langBtn" type="button" title="English / Español"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span id="langTxt">English</span><span id="langCorto">EN</span></button>
@@ -473,12 +533,12 @@ footer.site .small{opacity:.7;font-size:.8rem;margin-top:8px}
 <footer class="site">
   <div class="wrap">
     <div><b id="footTitle">Colección Numismática</b><div class="small" id="footUpd"></div></div>
-    <div><a href="#/catalogo" data-t="Catálogo|Catalogue">Catálogo</a> · <a href="#/coleccion" data-t="La colección|The collection">La colección</a> · <a href="#/contacto" data-t="Contacto|Contact">Contacto</a><div class="small" data-t="Imágenes y textos propiedad de la colección. Prohibida su reproducción sin permiso.|Images and texts belong to the collection. Reproduction without permission is prohibited.">Imágenes y textos propiedad de la colección. Prohibida su reproducción sin permiso.</div><div class="small" id="footVisitas" hidden data-t="Esta web cuenta las visitas de forma anónima, sin cookies ni datos personales.|This website counts visits anonymously, without cookies or personal data.">Esta web cuenta las visitas de forma anónima, sin cookies ni datos personales.</div><div class="small" id="footAdmin" hidden data-t="👤 Modo propietario: sus visitas no se cuentan en este navegador.|👤 Owner mode: your visits are not counted in this browser.">👤 Modo propietario: sus visitas no se cuentan en este navegador.</div></div>
+    <div><a href="#/catalogo" data-t="Catálogo|Catalogue">Catálogo</a> · <a href="#/coleccion" data-t="La colección|The collection">La colección</a> · <a href="#/historia" data-t="Historia|History">Historia</a> · <a href="#/contacto" data-t="Contacto|Contact">Contacto</a><div class="small" data-t="Imágenes y textos propiedad de la colección. Prohibida su reproducción sin permiso.|Images and texts belong to the collection. Reproduction without permission is prohibited.">Imágenes y textos propiedad de la colección. Prohibida su reproducción sin permiso.</div><div class="small" id="footVisitas" hidden data-t="Esta web cuenta las visitas de forma anónima, sin cookies ni datos personales.|This website counts visits anonymously, without cookies or personal data.">Esta web cuenta las visitas de forma anónima, sin cookies ni datos personales.</div><div class="small" id="footAdmin" hidden data-t="👤 Modo propietario: sus visitas no se cuentan en este navegador.|👤 Owner mode: your visits are not counted in this browser.">👤 Modo propietario: sus visitas no se cuentan en este navegador.</div></div>
   </div>
 </footer>
 <aside class="drawer" id="drawer" aria-label="Cesta"></aside>
 
-<script id="dic" type="application/json">{"paises": [["724", "España", "Spain", "ESPAÑA", "ESPANA", "REINO DE ESPAÑA", "AL-ANDALUS", "HISPANIA", "CASTILLA", "ARAGON", "CATALUÑA", "NAVARRA", "LEON"], ["620", "Portugal", "Portugal", "PORTUGAL"], ["250", "Francia", "France", "FRANCIA", "GALIA"], ["826", "Reino Unido", "United Kingdom", "REINO UNIDO", "GRAN BRETAÑA", "INGLATERRA", "ESCOCIA", "GALES", "IRLANDA DEL NORTE", "UK"], ["372", "Irlanda", "Ireland", "IRLANDA", "EIRE"], ["276", "Alemania", "Germany", "ALEMANIA", "PRUSIA", "BAVIERA", "SAJONIA", "REP. FED. ALEMANA", "REPUBLICA FEDERAL ALEMANA", "RFA", "RDA", "REPUBLICA DEMOCRATICA ALEMANA", "IMPERIO ALEMAN", "TERCER REICH"], ["380", "Italia", "Italy", "ITALIA", "ROMA", "IMPERIO ROMANO", "REPUBLICA ROMANA", "ESTADOS PAPALES", "ESTADOS PONTIFICIOS", "NAPOLES", "SICILIA", "CERDEÑA", "VENECIA", "GENOVA", "FLORENCIA", "TOSCANA", "MILAN"], ["336", "Vaticano", "Vatican City", "VATICANO", "CIUDAD DEL VATICANO", "SANTA SEDE"], ["674", "San Marino", "San Marino", "SAN MARINO"], ["492", "Mónaco", "Monaco", "MONACO"], ["020", "Andorra", "Andorra", "ANDORRA"], ["470", "Malta", "Malta", "MALTA", "ORDEN DE MALTA"], ["438", "Liechtenstein", "Liechtenstein", "LIECHTENSTEIN"], ["442", "Luxemburgo", "Luxembourg", "LUXEMBURGO"], ["056", "Bélgica", "Belgium", "BELGICA"], ["528", "Países Bajos", "Netherlands", "PAISES BAJOS", "HOLANDA"], ["756", "Suiza", "Switzerland", "SUIZA"], ["040", "Austria", "Austria", "AUSTRIA", "AUSTRIA-HUNGRIA", "IMPERIO AUSTROHUNGARO"], ["348", "Hungría", "Hungary", "HUNGRIA"], ["203", "Chequia", "Czechia", "CHEQUIA", "REPUBLICA CHECA", "CHECOSLOVAQUIA", "BOHEMIA"], ["703", "Eslovaquia", "Slovakia", "ESLOVAQUIA"], ["616", "Polonia", "Poland", "POLONIA"], ["643", "Rusia", "Russia", "RUSIA", "URSS", "UNION SOVIETICA", "IMPERIO RUSO"], ["804", "Ucrania", "Ukraine", "UCRANIA"], ["112", "Bielorrusia", "Belarus", "BIELORRUSIA", "BELARUS"], ["440", "Lituania", "Lithuania", "LITUANIA"], ["428", "Letonia", "Latvia", "LETONIA"], ["233", "Estonia", "Estonia", "ESTONIA"], ["246", "Finlandia", "Finland", "FINLANDIA"], ["752", "Suecia", "Sweden", "SUECIA"], ["578", "Noruega", "Norway", "NORUEGA"], ["208", "Dinamarca", "Denmark", "DINAMARCA"], ["352", "Islandia", "Iceland", "ISLANDIA"], ["304", "Groenlandia", "Greenland", "GROENLANDIA"], ["705", "Eslovenia", "Slovenia", "ESLOVENIA"], ["191", "Croacia", "Croatia", "CROACIA"], ["070", "Bosnia y Herzegovina", "Bosnia and Herzegovina", "BOSNIA", "BOSNIA Y HERZEGOVINA", "BOSNIA-HERZEGOVINA"], ["688", "Serbia", "Serbia", "SERBIA", "YUGOSLAVIA"], ["499", "Montenegro", "Montenegro", "MONTENEGRO"], ["807", "Macedonia del Norte", "North Macedonia", "MACEDONIA", "MACEDONIA DEL NORTE"], ["008", "Albania", "Albania", "ALBANIA"], ["300", "Grecia", "Greece", "GRECIA", "GRECIA ANTIGUA", "ATENAS", "MACEDONIA ANTIGUA"], ["100", "Bulgaria", "Bulgaria", "BULGARIA"], ["642", "Rumanía", "Romania", "RUMANIA", "RUMANÍA"], ["498", "Moldavia", "Moldova", "MOLDAVIA"], ["792", "Turquía", "Turkey", "TURQUIA", "IMPERIO OTOMANO", "BIZANCIO", "IMPERIO BIZANTINO"], ["196", "Chipre", "Cyprus", "CHIPRE"], ["376", "Israel", "Israel", "ISRAEL", "JUDEA", "PALESTINA"], ["422", "Líbano", "Lebanon", "LIBANO"], ["760", "Siria", "Syria", "SIRIA"], ["400", "Jordania", "Jordan", "JORDANIA"], ["368", "Irak", "Iraq", "IRAK", "IRAQ", "MESOPOTAMIA"], ["364", "Irán", "Iran", "IRAN", "PERSIA", "IMPERIO PERSA"], ["682", "Arabia Saudí", "Saudi Arabia", "ARABIA SAUDI", "ARABIA SAUDITA"], ["784", "Emiratos Árabes Unidos", "United Arab Emirates", "EMIRATOS ARABES UNIDOS", "EMIRATOS ARABES"], ["634", "Catar", "Qatar", "CATAR", "QATAR"], ["414", "Kuwait", "Kuwait", "KUWAIT"], ["048", "Baréin", "Bahrain", "BAREIN", "BAHREIN"], ["512", "Omán", "Oman", "OMAN"], ["887", "Yemen", "Yemen", "YEMEN"], ["818", "Egipto", "Egypt", "EGIPTO"], ["504", "Marruecos", "Morocco", "MARRUECOS"], ["012", "Argelia", "Algeria", "ARGELIA"], ["788", "Túnez", "Tunisia", "TUNEZ", "CARTAGO"], ["434", "Libia", "Libya", "LIBIA"], ["729", "Sudán", "Sudan", "SUDAN"], ["231", "Etiopía", "Ethiopia", "ETIOPIA"], ["706", "Somalia", "Somalia", "SOMALIA"], ["404", "Kenia", "Kenya", "KENIA"], ["834", "Tanzania", "Tanzania", "TANZANIA"], ["800", "Uganda", "Uganda", "UGANDA"], ["566", "Nigeria", "Nigeria", "NIGERIA"], ["288", "Ghana", "Ghana", "GHANA"], ["686", "Senegal", "Senegal", "SENEGAL"], ["384", "Costa de Marfil", "Ivory Coast", "COSTA DE MARFIL"], ["466", "Malí", "Mali", "MALI"], ["478", "Mauritania", "Mauritania", "MAURITANIA"], ["562", "Níger", "Niger", "NIGER"], ["148", "Chad", "Chad", "CHAD"], ["120", "Camerún", "Cameroon", "CAMERUN"], ["226", "Guinea Ecuatorial", "Equatorial Guinea", "GUINEA ECUATORIAL"], ["178", "Congo", "Congo", "CONGO"], ["180", "R. D. del Congo", "DR Congo", "REPUBLICA DEMOCRATICA DEL CONGO", "ZAIRE", "CONGO BELGA"], ["024", "Angola", "Angola", "ANGOLA"], ["508", "Mozambique", "Mozambique", "MOZAMBIQUE"], ["716", "Zimbabue", "Zimbabwe", "ZIMBABUE", "ZIMBABWE", "RODESIA"], ["894", "Zambia", "Zambia", "ZAMBIA"], ["450", "Madagascar", "Madagascar", "MADAGASCAR"], ["516", "Namibia", "Namibia", "NAMIBIA"], ["072", "Botsuana", "Botswana", "BOTSUANA"], ["710", "Sudáfrica", "South Africa", "SUDAFRICA"], ["840", "Estados Unidos", "United States", "ESTADOS UNIDOS", "EEUU", "EE.UU.", "EE. UU.", "USA", "ESTADOS UNIDOS DE AMERICA"], ["124", "Canadá", "Canada", "CANADA"], ["484", "México", "Mexico", "MEXICO", "NUEVA ESPAÑA"], ["320", "Guatemala", "Guatemala", "GUATEMALA"], ["084", "Belice", "Belize", "BELICE"], ["340", "Honduras", "Honduras", "HONDURAS"], ["222", "El Salvador", "El Salvador", "EL SALVADOR"], ["558", "Nicaragua", "Nicaragua", "NICARAGUA"], ["188", "Costa Rica", "Costa Rica", "COSTA RICA"], ["591", "Panamá", "Panama", "PANAMA"], ["192", "Cuba", "Cuba", "CUBA"], ["214", "República Dominicana", "Dominican Republic", "REPUBLICA DOMINICANA", "SANTO DOMINGO"], ["332", "Haití", "Haiti", "HAITI"], ["388", "Jamaica", "Jamaica", "JAMAICA"], ["044", "Bahamas", "Bahamas", "BAHAMAS"], ["630", "Puerto Rico", "Puerto Rico", "PUERTO RICO"], ["780", "Trinidad y Tobago", "Trinidad and Tobago", "TRINIDAD Y TOBAGO"], ["170", "Colombia", "Colombia", "COLOMBIA", "NUEVA GRANADA"], ["862", "Venezuela", "Venezuela", "VENEZUELA"], ["218", "Ecuador", "Ecuador", "ECUADOR"], ["604", "Perú", "Peru", "PERU"], ["068", "Bolivia", "Bolivia", "BOLIVIA", "POTOSI"], ["152", "Chile", "Chile", "CHILE"], ["032", "Argentina", "Argentina", "ARGENTINA"], ["858", "Uruguay", "Uruguay", "URUGUAY"], ["600", "Paraguay", "Paraguay", "PARAGUAY"], ["076", "Brasil", "Brazil", "BRASIL"], ["328", "Guyana", "Guyana", "GUYANA"], ["740", "Surinam", "Suriname", "SURINAM"], ["156", "China", "China", "CHINA"], ["158", "Taiwán", "Taiwan", "TAIWAN", "FORMOSA"], ["344", "Hong Kong", "Hong Kong", "HONG KONG"], ["392", "Japón", "Japan", "JAPON"], ["410", "Corea del Sur", "South Korea", "COREA DEL SUR", "COREA"], ["408", "Corea del Norte", "North Korea", "COREA DEL NORTE"], ["496", "Mongolia", "Mongolia", "MONGOLIA"], ["356", "India", "India", "INDIA"], ["586", "Pakistán", "Pakistan", "PAKISTAN"], ["050", "Bangladés", "Bangladesh", "BANGLADES", "BANGLADESH"], ["144", "Sri Lanka", "Sri Lanka", "SRI LANKA", "CEILAN"], ["524", "Nepal", "Nepal", "NEPAL"], ["004", "Afganistán", "Afghanistan", "AFGANISTAN"], ["764", "Tailandia", "Thailand", "TAILANDIA", "SIAM"], ["704", "Vietnam", "Vietnam", "VIETNAM"], ["116", "Camboya", "Cambodia", "CAMBOYA"], ["418", "Laos", "Laos", "LAOS"], ["104", "Myanmar", "Myanmar", "MYANMAR", "BIRMANIA"], ["458", "Malasia", "Malaysia", "MALASIA"], ["702", "Singapur", "Singapore", "SINGAPUR"], ["360", "Indonesia", "Indonesia", "INDONESIA"], ["608", "Filipinas", "Philippines", "FILIPINAS"], ["036", "Australia", "Australia", "AUSTRALIA"], ["554", "Nueva Zelanda", "New Zealand", "NUEVA ZELANDA"], ["398", "Kazajistán", "Kazakhstan", "KAZAJISTAN"], ["860", "Uzbekistán", "Uzbekistan", "UZBEKISTAN"], ["268", "Georgia", "Georgia", "GEORGIA"], ["051", "Armenia", "Armenia", "ARMENIA"], ["031", "Azerbaiyán", "Azerbaijan", "AZERBAIYAN"], ["292", "Gibraltar", "Gibraltar", "GIBRALTAR"]], "historicos": {"ROMA": "Rome", "IMPERIO ROMANO": "Roman Empire", "REPUBLICA ROMANA": "Roman Republic", "PRUSIA": "Prussia", "URSS": "USSR", "UNION SOVIETICA": "Soviet Union", "PERSIA": "Persia", "IMPERIO OTOMANO": "Ottoman Empire", "BIZANCIO": "Byzantium", "IMPERIO BIZANTINO": "Byzantine Empire", "YUGOSLAVIA": "Yugoslavia", "CHECOSLOVAQUIA": "Czechoslovakia", "INGLATERRA": "England", "ESCOCIA": "Scotland", "GALES": "Wales", "HOLANDA": "Holland", "AUSTRIA-HUNGRIA": "Austria-Hungary", "IMPERIO AUSTROHUNGARO": "Austro-Hungarian Empire", "ESTADOS PONTIFICIOS": "Papal States", "ESTADOS PAPALES": "Papal States", "NUEVA ESPAÑA": "New Spain", "GRECIA ANTIGUA": "Ancient Greece", "CARTAGO": "Carthage", "AL-ANDALUS": "Al-Andalus", "HISPANIA": "Hispania", "CASTILLA": "Castile", "ARAGON": "Aragon", "CATALUÑA": "Catalonia", "NAVARRA": "Navarre", "LEON": "León", "NAPOLES": "Naples", "SICILIA": "Sicily", "CERDEÑA": "Sardinia", "VENECIA": "Venice", "GENOVA": "Genoa", "FLORENCIA": "Florence", "TOSCANA": "Tuscany", "MILAN": "Milan", "BAVIERA": "Bavaria", "SAJONIA": "Saxony", "IMPERIO ALEMAN": "German Empire", "TERCER REICH": "Third Reich", "RFA": "West Germany", "RDA": "East Germany", "REPUBLICA DEMOCRATICA ALEMANA": "East Germany", "REPUBLICA FEDERAL ALEMANA": "West Germany", "REP. FED. ALEMANA": "West Germany", "IMPERIO RUSO": "Russian Empire", "BOHEMIA": "Bohemia", "RODESIA": "Rhodesia", "ZAIRE": "Zaire", "CONGO BELGA": "Belgian Congo", "CEILAN": "Ceylon", "BIRMANIA": "Burma", "SIAM": "Siam", "FORMOSA": "Formosa", "NUEVA GRANADA": "New Granada", "POTOSI": "Potosí", "MESOPOTAMIA": "Mesopotamia", "JUDEA": "Judea", "ATENAS": "Athens", "MACEDONIA ANTIGUA": "Ancient Macedonia", "IMPERIO PERSA": "Persian Empire", "ORDEN DE MALTA": "Order of Malta", "SANTA SEDE": "Holy See", "SANTO DOMINGO": "Santo Domingo"}, "tipo": {"Moneda antigua": "Ancient coin", "Moneda española": "Spanish coin", "Moneda extranjera": "Foreign coin", "Medalla española": "Spanish medal", "Medalla extranjera": "Foreign medal", "Ficha": "Token (ficha)", "Token": "Token", "Jetón": "Jeton", "Billete": "Banknote", "Otro": "Other"}, "sub": {"Moneda ibérica": "Iberian coinage", "Moneda Hispanomusulmana": "Hispano-Muslim coinage", "Moneda Medieval": "Medieval coinage", "RRCC-Felipe II": "Catholic Monarchs – Philip II", "Felipe III-Felipe IV-Carlos II": "Philip III – Philip IV – Charles II", "Felipe V-Fernando VI": "Philip V – Ferdinand VI", "Carlos III-Carlos IV": "Charles III – Charles IV", "Bonaparte-Fernando VII": "Joseph Bonaparte – Ferdinand VII", "Isabel II": "Isabella II", "Gob. Provisional-Amadeo-Alfonso XII": "Provisional Government – Amadeo I – Alfonso XII", "Alfonso XIII": "Alfonso XIII", "2ª República-Guerra Civil": "Second Republic – Civil War", "Francisco Franco": "Francisco Franco", "Juan Carlos I-Felipe VI": "Juan Carlos I – Felipe VI", "Rusia / URSS": "Russia / USSR", "Otro": "Other", "Otras": "Others", "Grecia antigua": "Ancient Greece", "República romana": "Roman Republic", "Imperio romano": "Roman Empire", "Provinciales romanas": "Roman provincial", "Billete español": "Spanish banknote", "Billete extranjero": "Foreign banknote"}, "mat": {"Oro": "Gold", "Plata": "Silver", "Cobre": "Copper", "Bronce": "Bronze", "Bronce dorado": "Gilt bronze", "Bronce plateado": "Silvered bronze", "Níquel": "Nickel", "Metal blanco": "White metal", "Aluminio": "Aluminium", "Latón": "Brass", "Metal esmaltado": "Enamelled metal", "Porcelana": "Porcelain", "Cartón": "Cardboard", "Otro": "Other"}, "cons": {"SC": ["sin circular", "UNC", "uncirculated"], "XF": ["extraordinariamente bien conservada", "XF", "extremely fine"], "VF": ["muy bien conservada", "VF", "very fine"], "F": ["bien conservada", "F", "fine"]}}</script>
+<script id="dic" type="application/json">{"paises": [["724", "España", "Spain", "ESPAÑA", "ESPANA", "REINO DE ESPAÑA", "AL-ANDALUS", "HISPANIA", "CASTILLA", "ARAGON", "CATALUÑA", "NAVARRA", "LEON"], ["620", "Portugal", "Portugal", "PORTUGAL"], ["250", "Francia", "France", "FRANCIA", "GALIA"], ["826", "Reino Unido", "United Kingdom", "REINO UNIDO", "GRAN BRETAÑA", "INGLATERRA", "ESCOCIA", "GALES", "IRLANDA DEL NORTE", "UK"], ["372", "Irlanda", "Ireland", "IRLANDA", "EIRE"], ["276", "Alemania", "Germany", "ALEMANIA", "PRUSIA", "BAVIERA", "SAJONIA", "REP. FED. ALEMANA", "REPUBLICA FEDERAL ALEMANA", "RFA", "RDA", "REPUBLICA DEMOCRATICA ALEMANA", "IMPERIO ALEMAN", "TERCER REICH"], ["380", "Italia", "Italy", "ITALIA", "ROMA", "IMPERIO ROMANO", "REPUBLICA ROMANA", "ESTADOS PAPALES", "ESTADOS PONTIFICIOS", "NAPOLES", "SICILIA", "CERDEÑA", "VENECIA", "GENOVA", "FLORENCIA", "TOSCANA", "MILAN"], ["336", "Vaticano", "Vatican City", "VATICANO", "CIUDAD DEL VATICANO", "SANTA SEDE"], ["674", "San Marino", "San Marino", "SAN MARINO"], ["492", "Mónaco", "Monaco", "MONACO"], ["020", "Andorra", "Andorra", "ANDORRA"], ["470", "Malta", "Malta", "MALTA", "ORDEN DE MALTA"], ["438", "Liechtenstein", "Liechtenstein", "LIECHTENSTEIN"], ["442", "Luxemburgo", "Luxembourg", "LUXEMBURGO"], ["056", "Bélgica", "Belgium", "BELGICA"], ["528", "Países Bajos", "Netherlands", "PAISES BAJOS", "HOLANDA"], ["756", "Suiza", "Switzerland", "SUIZA"], ["040", "Austria", "Austria", "AUSTRIA", "AUSTRIA-HUNGRIA", "IMPERIO AUSTROHUNGARO"], ["348", "Hungría", "Hungary", "HUNGRIA"], ["203", "Chequia", "Czechia", "CHEQUIA", "REPUBLICA CHECA", "CHECOSLOVAQUIA", "BOHEMIA"], ["703", "Eslovaquia", "Slovakia", "ESLOVAQUIA"], ["616", "Polonia", "Poland", "POLONIA"], ["643", "Rusia", "Russia", "RUSIA", "URSS", "UNION SOVIETICA", "IMPERIO RUSO"], ["804", "Ucrania", "Ukraine", "UCRANIA"], ["112", "Bielorrusia", "Belarus", "BIELORRUSIA", "BELARUS"], ["440", "Lituania", "Lithuania", "LITUANIA"], ["428", "Letonia", "Latvia", "LETONIA"], ["233", "Estonia", "Estonia", "ESTONIA"], ["246", "Finlandia", "Finland", "FINLANDIA"], ["752", "Suecia", "Sweden", "SUECIA"], ["578", "Noruega", "Norway", "NORUEGA"], ["208", "Dinamarca", "Denmark", "DINAMARCA"], ["352", "Islandia", "Iceland", "ISLANDIA"], ["304", "Groenlandia", "Greenland", "GROENLANDIA"], ["705", "Eslovenia", "Slovenia", "ESLOVENIA"], ["191", "Croacia", "Croatia", "CROACIA"], ["070", "Bosnia y Herzegovina", "Bosnia and Herzegovina", "BOSNIA", "BOSNIA Y HERZEGOVINA", "BOSNIA-HERZEGOVINA"], ["688", "Serbia", "Serbia", "SERBIA", "YUGOSLAVIA"], ["499", "Montenegro", "Montenegro", "MONTENEGRO"], ["807", "Macedonia del Norte", "North Macedonia", "MACEDONIA", "MACEDONIA DEL NORTE"], ["008", "Albania", "Albania", "ALBANIA"], ["300", "Grecia", "Greece", "GRECIA", "GRECIA ANTIGUA", "ATENAS", "MACEDONIA ANTIGUA"], ["100", "Bulgaria", "Bulgaria", "BULGARIA"], ["642", "Rumanía", "Romania", "RUMANIA", "RUMANÍA"], ["498", "Moldavia", "Moldova", "MOLDAVIA"], ["792", "Turquía", "Turkey", "TURQUIA", "IMPERIO OTOMANO", "BIZANCIO", "IMPERIO BIZANTINO"], ["196", "Chipre", "Cyprus", "CHIPRE"], ["376", "Israel", "Israel", "ISRAEL", "JUDEA", "PALESTINA"], ["422", "Líbano", "Lebanon", "LIBANO"], ["760", "Siria", "Syria", "SIRIA"], ["400", "Jordania", "Jordan", "JORDANIA"], ["368", "Irak", "Iraq", "IRAK", "IRAQ", "MESOPOTAMIA"], ["364", "Irán", "Iran", "IRAN", "PERSIA", "IMPERIO PERSA"], ["682", "Arabia Saudí", "Saudi Arabia", "ARABIA SAUDI", "ARABIA SAUDITA"], ["784", "Emiratos Árabes Unidos", "United Arab Emirates", "EMIRATOS ARABES UNIDOS", "EMIRATOS ARABES"], ["634", "Catar", "Qatar", "CATAR", "QATAR"], ["414", "Kuwait", "Kuwait", "KUWAIT"], ["048", "Baréin", "Bahrain", "BAREIN", "BAHREIN"], ["512", "Omán", "Oman", "OMAN"], ["887", "Yemen", "Yemen", "YEMEN"], ["818", "Egipto", "Egypt", "EGIPTO"], ["504", "Marruecos", "Morocco", "MARRUECOS"], ["012", "Argelia", "Algeria", "ARGELIA"], ["788", "Túnez", "Tunisia", "TUNEZ", "CARTAGO"], ["434", "Libia", "Libya", "LIBIA"], ["729", "Sudán", "Sudan", "SUDAN"], ["231", "Etiopía", "Ethiopia", "ETIOPIA"], ["706", "Somalia", "Somalia", "SOMALIA"], ["404", "Kenia", "Kenya", "KENIA"], ["834", "Tanzania", "Tanzania", "TANZANIA"], ["800", "Uganda", "Uganda", "UGANDA"], ["566", "Nigeria", "Nigeria", "NIGERIA"], ["288", "Ghana", "Ghana", "GHANA"], ["686", "Senegal", "Senegal", "SENEGAL"], ["384", "Costa de Marfil", "Ivory Coast", "COSTA DE MARFIL"], ["466", "Malí", "Mali", "MALI"], ["478", "Mauritania", "Mauritania", "MAURITANIA"], ["562", "Níger", "Niger", "NIGER"], ["148", "Chad", "Chad", "CHAD"], ["120", "Camerún", "Cameroon", "CAMERUN"], ["226", "Guinea Ecuatorial", "Equatorial Guinea", "GUINEA ECUATORIAL"], ["178", "Congo", "Congo", "CONGO"], ["180", "R. D. del Congo", "DR Congo", "REPUBLICA DEMOCRATICA DEL CONGO", "ZAIRE", "CONGO BELGA"], ["024", "Angola", "Angola", "ANGOLA"], ["508", "Mozambique", "Mozambique", "MOZAMBIQUE"], ["716", "Zimbabue", "Zimbabwe", "ZIMBABUE", "ZIMBABWE", "RODESIA"], ["894", "Zambia", "Zambia", "ZAMBIA"], ["450", "Madagascar", "Madagascar", "MADAGASCAR"], ["516", "Namibia", "Namibia", "NAMIBIA"], ["072", "Botsuana", "Botswana", "BOTSUANA"], ["710", "Sudáfrica", "South Africa", "SUDAFRICA"], ["840", "Estados Unidos", "United States", "ESTADOS UNIDOS", "EEUU", "EE.UU.", "EE. UU.", "USA", "ESTADOS UNIDOS DE AMERICA"], ["124", "Canadá", "Canada", "CANADA"], ["484", "México", "Mexico", "MEXICO", "NUEVA ESPAÑA"], ["320", "Guatemala", "Guatemala", "GUATEMALA"], ["084", "Belice", "Belize", "BELICE"], ["340", "Honduras", "Honduras", "HONDURAS"], ["222", "El Salvador", "El Salvador", "EL SALVADOR"], ["558", "Nicaragua", "Nicaragua", "NICARAGUA"], ["188", "Costa Rica", "Costa Rica", "COSTA RICA"], ["591", "Panamá", "Panama", "PANAMA"], ["192", "Cuba", "Cuba", "CUBA"], ["214", "República Dominicana", "Dominican Republic", "REPUBLICA DOMINICANA", "SANTO DOMINGO"], ["332", "Haití", "Haiti", "HAITI"], ["388", "Jamaica", "Jamaica", "JAMAICA"], ["044", "Bahamas", "Bahamas", "BAHAMAS"], ["630", "Puerto Rico", "Puerto Rico", "PUERTO RICO"], ["780", "Trinidad y Tobago", "Trinidad and Tobago", "TRINIDAD Y TOBAGO"], ["170", "Colombia", "Colombia", "COLOMBIA", "NUEVA GRANADA"], ["862", "Venezuela", "Venezuela", "VENEZUELA"], ["218", "Ecuador", "Ecuador", "ECUADOR"], ["604", "Perú", "Peru", "PERU"], ["068", "Bolivia", "Bolivia", "BOLIVIA", "POTOSI"], ["152", "Chile", "Chile", "CHILE"], ["032", "Argentina", "Argentina", "ARGENTINA"], ["858", "Uruguay", "Uruguay", "URUGUAY"], ["600", "Paraguay", "Paraguay", "PARAGUAY"], ["076", "Brasil", "Brazil", "BRASIL"], ["328", "Guyana", "Guyana", "GUYANA"], ["740", "Surinam", "Suriname", "SURINAM"], ["156", "China", "China", "CHINA"], ["158", "Taiwán", "Taiwan", "TAIWAN", "FORMOSA"], ["344", "Hong Kong", "Hong Kong", "HONG KONG"], ["392", "Japón", "Japan", "JAPON"], ["410", "Corea del Sur", "South Korea", "COREA DEL SUR", "COREA"], ["408", "Corea del Norte", "North Korea", "COREA DEL NORTE"], ["496", "Mongolia", "Mongolia", "MONGOLIA"], ["356", "India", "India", "INDIA"], ["586", "Pakistán", "Pakistan", "PAKISTAN"], ["050", "Bangladés", "Bangladesh", "BANGLADES", "BANGLADESH"], ["144", "Sri Lanka", "Sri Lanka", "SRI LANKA", "CEILAN"], ["524", "Nepal", "Nepal", "NEPAL"], ["004", "Afganistán", "Afghanistan", "AFGANISTAN"], ["764", "Tailandia", "Thailand", "TAILANDIA", "SIAM"], ["704", "Vietnam", "Vietnam", "VIETNAM"], ["116", "Camboya", "Cambodia", "CAMBOYA"], ["418", "Laos", "Laos", "LAOS"], ["104", "Myanmar", "Myanmar", "MYANMAR", "BIRMANIA"], ["458", "Malasia", "Malaysia", "MALASIA"], ["702", "Singapur", "Singapore", "SINGAPUR"], ["360", "Indonesia", "Indonesia", "INDONESIA"], ["608", "Filipinas", "Philippines", "FILIPINAS"], ["036", "Australia", "Australia", "AUSTRALIA"], ["554", "Nueva Zelanda", "New Zealand", "NUEVA ZELANDA"], ["398", "Kazajistán", "Kazakhstan", "KAZAJISTAN"], ["860", "Uzbekistán", "Uzbekistan", "UZBEKISTAN"], ["268", "Georgia", "Georgia", "GEORGIA"], ["051", "Armenia", "Armenia", "ARMENIA"], ["031", "Azerbaiyán", "Azerbaijan", "AZERBAIYAN"], ["292", "Gibraltar", "Gibraltar", "GIBRALTAR"]], "historicos": {"ROMA": "Rome", "IMPERIO ROMANO": "Roman Empire", "REPUBLICA ROMANA": "Roman Republic", "PRUSIA": "Prussia", "URSS": "USSR", "UNION SOVIETICA": "Soviet Union", "PERSIA": "Persia", "IMPERIO OTOMANO": "Ottoman Empire", "BIZANCIO": "Byzantium", "IMPERIO BIZANTINO": "Byzantine Empire", "YUGOSLAVIA": "Yugoslavia", "CHECOSLOVAQUIA": "Czechoslovakia", "INGLATERRA": "England", "ESCOCIA": "Scotland", "GALES": "Wales", "HOLANDA": "Holland", "AUSTRIA-HUNGRIA": "Austria-Hungary", "IMPERIO AUSTROHUNGARO": "Austro-Hungarian Empire", "ESTADOS PONTIFICIOS": "Papal States", "ESTADOS PAPALES": "Papal States", "NUEVA ESPAÑA": "New Spain", "GRECIA ANTIGUA": "Ancient Greece", "CARTAGO": "Carthage", "AL-ANDALUS": "Al-Andalus", "HISPANIA": "Hispania", "CASTILLA": "Castile", "ARAGON": "Aragon", "CATALUÑA": "Catalonia", "NAVARRA": "Navarre", "LEON": "León", "NAPOLES": "Naples", "SICILIA": "Sicily", "CERDEÑA": "Sardinia", "VENECIA": "Venice", "GENOVA": "Genoa", "FLORENCIA": "Florence", "TOSCANA": "Tuscany", "MILAN": "Milan", "BAVIERA": "Bavaria", "SAJONIA": "Saxony", "IMPERIO ALEMAN": "German Empire", "TERCER REICH": "Third Reich", "RFA": "West Germany", "RDA": "East Germany", "REPUBLICA DEMOCRATICA ALEMANA": "East Germany", "REPUBLICA FEDERAL ALEMANA": "West Germany", "REP. FED. ALEMANA": "West Germany", "IMPERIO RUSO": "Russian Empire", "BOHEMIA": "Bohemia", "RODESIA": "Rhodesia", "ZAIRE": "Zaire", "CONGO BELGA": "Belgian Congo", "CEILAN": "Ceylon", "BIRMANIA": "Burma", "SIAM": "Siam", "FORMOSA": "Formosa", "NUEVA GRANADA": "New Granada", "POTOSI": "Potosí", "MESOPOTAMIA": "Mesopotamia", "JUDEA": "Judea", "ATENAS": "Athens", "MACEDONIA ANTIGUA": "Ancient Macedonia", "IMPERIO PERSA": "Persian Empire", "ORDEN DE MALTA": "Order of Malta", "SANTA SEDE": "Holy See", "SANTO DOMINGO": "Santo Domingo"}, "tipo": {"Moneda antigua": "Ancient coin", "Moneda española": "Spanish coin", "Moneda extranjera": "Foreign coin", "Medalla española": "Spanish medal", "Medalla extranjera": "Foreign medal", "Ficha": "Token (ficha)", "Token": "Token", "Jetón": "Jeton", "Billete": "Banknote", "Otro": "Other"}, "sub": {"Moneda ibérica": "Iberian coinage", "Moneda Hispanomusulmana": "Hispano-Muslim coinage", "Moneda Medieval": "Medieval coinage", "RRCC-Felipe II": "Catholic Monarchs – Philip II", "Felipe III-Felipe IV-Carlos II": "Philip III – Philip IV – Charles II", "Felipe V-Fernando VI": "Philip V – Ferdinand VI", "Carlos III-Carlos IV": "Charles III – Charles IV", "Bonaparte-Fernando VII": "Joseph Bonaparte – Ferdinand VII", "Isabel II": "Isabella II", "Gob. Provisional-Amadeo-Alfonso XII": "Provisional Government – Amadeo I – Alfonso XII", "Alfonso XIII": "Alfonso XIII", "2ª República-Guerra Civil": "Second Republic – Civil War", "Francisco Franco": "Francisco Franco", "Juan Carlos I-Felipe VI": "Juan Carlos I – Felipe VI", "Rusia / URSS": "Russia / USSR", "Otro": "Other", "Otras": "Others", "Grecia antigua": "Ancient Greece", "República romana": "Roman Republic", "Imperio romano": "Roman Empire", "Provinciales romanas": "Roman provincial", "Billete español": "Spanish banknote", "Billete extranjero": "Foreign banknote"}, "mat": {"Oro": "Gold", "Plata": "Silver", "Vellón": "Billon", "Cobre": "Copper", "Bronce": "Bronze", "Bronce dorado": "Gilt bronze", "Bronce plateado": "Silvered bronze", "Níquel": "Nickel", "Metal dorado": "Gilt metal", "Metal blanco": "White metal", "Aluminio": "Aluminium", "Latón": "Brass", "Metal esmaltado": "Enamelled metal", "Bimetal": "Bimetallic", "Porcelana": "Porcelain", "Cartón": "Cardboard", "Otro": "Other"}, "cons": {"SC": ["sin circular", "UNC", "uncirculated"], "XF": ["extraordinariamente bien conservada", "XF", "extremely fine"], "VF": ["muy bien conservada", "VF", "very fine"], "F": ["bien conservada", "F", "fine"]}}</script>
 <script>
 /* Datos: los genera la aplicación «Mi Colección Numismática» en datos/catalogo.js
    (window.CATALOGO y window.WEBCONFIG). Se cargan con marca de tiempo para no usar copias antiguas. */
@@ -672,6 +732,7 @@ function pintar(scroll){
   else if (r === 'contacto') vistaContacto(app, q);
   else if (r === 'mapa') vistaMapa(app);
   else if (r === 'cronologia') vistaCronologia(app, q);
+  else if (r === 'historia') vistaHistoria(app, q);
   else vistaInicio(app);
   if (scroll && r !== 'catalogo') window.scrollTo({top:0, behavior:'instant'});
 }
@@ -784,7 +845,7 @@ function filtrar(q, excepto){
     if (q.get('dest') && !p.destacada) return false;
     if (d != null && (p.anioNum == null || p.anioNum < d)) return false;
     if (h != null && (p.anioNum == null || p.anioNum > h)) return false;
-    if (t.length){ const txt = p.__txt || (p.__txt = norm([p.ref,p.tipo,p.subgrupo,p.pais,p.gobernante,p.valor,p.anio,p.ceca,p.material,p.leyAnverso,p.leyReverso,p.firma,p.canto,p.descripcion,p.descripcionEn,DIC.tipo[p.tipo],DIC.sub[p.subgrupo],DIC.mat[p.material],p.pais && paisEn(p.pais)].join(' '))); if (!t.every(w => txt.includes(w))) return false; }
+    if (t.length){ const txt = p.__txt || (p.__txt = norm([p.ref,p.tipo,p.subgrupo,p.pais,p.gobernante,p.valor,p.anio,p.ceca,p.material,p.leyAnverso,p.leyReverso,p.firma,p.canto,p.personajes,p.referencias,p.tirada,p.descripcion,p.descripcionEn,DIC.tipo[p.tipo],DIC.sub[p.subgrupo],DIC.mat[p.material],p.pais && paisEn(p.pais)].join(' '))); if (!t.every(w => txt.includes(w))) return false; }
     return true;
   });
 }
@@ -892,10 +953,12 @@ function vistaPieza(app, id){
   document.title = `${titulo(p)} · ${subtitulo(p)} · ${tituloSitio()}`;
   const fotos = p.fotos && p.fotos.length ? p.fotos : (p.mini ? [p.mini] : []);
   const filas = [
-    [L('Tipo', 'Type'), tTipo(p.tipo)], [L('Época / serie', 'Period / series'), tSub(p.subgrupo)], [L('País', 'Country'), tPais(p.pais)], [L('Gobernante', 'Ruler'), p.gobernante], [L('Valor', 'Denomination'), p.valor], [L('Año', 'Year'), anioVis(p.anio)],
-    [L('Ceca', 'Mint'), p.ceca], ['Material', tMat(p.material)], [L('Peso', 'Weight'), p.peso ? p.peso + ' g' : ''], [L('Ley', 'Fineness'), p.ley ? p.ley + ' ‰' : ''], [L('Diámetro', 'Diameter'), p.diametro ? p.diametro + ' mm' : ''],
+    [L('Tipo', 'Type'), tTipo(p.tipo)], [L('Época / serie', 'Period / series'), tSub(p.subgrupo)], [L('País', 'Country'), tPais(p.pais)], [L('Gobernante', 'Ruler'), p.gobernante ? enlacePersona(p.gobernante) : '', 1], [L('Valor', 'Denomination'), p.valor], [L('Año', 'Year'), anioVis(p.anio)],
+    [L('Ceca', 'Mint'), p.ceca], ['Material', tMat(p.material)], [L('Peso', 'Weight'), p.peso ? p.peso + ' g' : ''], [L('Ley', 'Fineness'), p.ley ? p.ley + ' ‰' : ''], [L('Diámetro', 'Diameter'), p.diametro ? p.diametro + ' mm' : ''], [L('Tirada', 'Mintage'), p.tirada],
     [CONSL(), p.conservacion ? esc(tCons(p.conservacion)) + (consTxt(p.conservacion) ? ` <span style="color:var(--muted);font-weight:400">(${consTxt(p.conservacion)})</span>` : '') : ''],
-    [L('Firma', 'Signature'), p.firma], [L('Canto', 'Edge'), p.canto], [L('Disponibilidad', 'Availability'), ESTADO_TXT[p.estado] || ''], [L('Estuche', 'Case'), p.estuche === 'SI' ? L('Con estuche', 'With case') : ''], [L('Referencia', 'Reference'), p.ref]
+    [L('Firma', 'Signature'), p.firma], [L('Canto', 'Edge'), p.canto], [L('Disponibilidad', 'Availability'), ESTADO_TXT[p.estado] || ''], [L('Estuche', 'Case'), p.estuche === 'SI' ? L('Con estuche', 'With case') : ''],
+    [L('Personajes', 'Figures'), nombresDe(p).filter(n => claveP(n) !== claveP(p.gobernante || '')).map(enlacePersona).join(' · '), 1],
+    [L('Referencias de catálogo', 'Catalogue references'), p.referencias], [L('Referencia', 'Reference'), p.ref]
   ].filter(f => f[1]);
   const i = ULTIMA.indexOf(p.id), ant = i > 0 ? ULTIMA[i - 1] : null, sig = i >= 0 && i < ULTIMA.length - 1 ? ULTIMA[i + 1] : null;
   const rel = P.filter(x => x.id !== p.id && x.tipo === p.tipo && (x.subgrupo === p.subgrupo || (!p.subgrupo && x.pais === p.pais))).slice(0, 4);
@@ -908,7 +971,7 @@ function vistaPieza(app, id){
     ? [{t:L('Moneda (pulse para girar)', 'Coin (click to flip)'), src:anv, tipo:'moneda'}, ...fotos.filter(f => f !== anv && f !== rev).map((f, k) => ({t:L('Imagen ', 'Image ') + (k + 1), src:f, tipo:'foto'}))]
     : fotos.map((f, k) => ({t:L('Imagen ', 'Image ') + (k + 1), src:f, tipo:'foto'}));
   const flecha = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg>`;
-  const spec = filas.map(([k, v]) => `<div class="${k === CONSL() && String(v).length > 30 ? 'full' : ''}"><dt>${k}</dt><dd>${k === CONSL() ? v : esc(v)}</dd></div>`).join('');
+  const spec = filas.map(([k, v, html]) => `<div class="${(k === CONSL() || k === L('Referencias de catálogo', 'Catalogue references') || html) && String(v).replace(/<[^>]+>/g, '').length > 30 ? 'full' : ''}"><dt>${k}</dt><dd>${k === CONSL() || html ? v : esc(v)}</dd></div>`).join('');
   const leyendas = [p.leyAnverso ? `<div class="legend"><small>${L('Leyenda del anverso', 'Obverse legend')}</small><p>${esc(p.leyAnverso)}</p></div>` : '', p.leyReverso ? `<div class="legend"><small>${L('Leyenda del reverso', 'Reverse legend')}</small><p>${esc(p.leyReverso)}</p></div>` : ''].join('');
   const texto = LANG === 'en' && p.descripcionEn ? p.descripcionEn : p.descripcion, textoEs = LANG === 'en' && !p.descripcionEn && p.descripcion;
   app.innerHTML = `
@@ -1179,23 +1242,289 @@ function vistaCronologia(app, q){
     const anios = agrupar(l, p => p.anioNum);
     const id = 'sg-' + norm(sg).replace(/[^a-z0-9]+/g, '-');
     return `<section class="tl-siglo" id="${id}"><div class="tl-head"><h2>${esc(tSiglo(sg))}</h2><span>${l[0].anioNum === l[l.length - 1].anioNum ? anioTxt(l[0].anioNum) : anioTxt(l[0].anioNum) + ' – ' + anioTxt(l[l.length - 1].anioNum)} · ${nP(l.length)}</span></div>
-      ${anios.map(([a, ps]) => `<div class="tl-anio"><div class="tl-marca"><span>${anioTxt(a)}</span></div><div class="tl-piezas">${ps.map(item).join('')}</div></div>`).join('')}</section>`;
+      ${anios.map(([a, ps]) => `<div class="tl-anio" data-a="${a}"><div class="tl-marca"><span>${anioTxt(a)}</span></div><div class="tl-piezas">${ps.map(item).join('')}</div></div>`).join('')}</section>`;
   };
+  const hist = histVisible();
+  const columna = ([sg, l]) => {
+    const evs = hechosDe(l[0].anioNum, agrupar(l, p => p.anioNum).length);
+    return `<details class="tlh" ${esMovil() ? '' : 'open'}><summary>📜 ${L('Contexto histórico', 'Historical context')} · ${esc(tSiglo(sg))}${evs.length ? ` (${evs.length})` : ''}</summary><div class="tlh-col">${evs.map(h => `<div class="tlh-ev" data-a="${h[0]}"><span class="tlh-a">${anioTxt(h[0])}</span><p>${esc(L(h[2], h[3]))}</p></div>`).join('')}</div></details>`;
+  };
+  const fila = s => hist ? `<div class="tlx-fila">${columna(s)}${seccion(s)}</div>` : seccion(s);
   app.innerHTML = `
   <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">${L('Inicio', 'Home')}</a> › ${L('Línea del tiempo', 'Timeline')}</div><h1>${L('Línea del tiempo', 'Timeline')}</h1>
     <p>${lista.length ? `${nP(lista.length)} ${L('desde', 'from')} ${anioTxt(lista[0].anioNum)} ${L('hasta', 'to')} ${anioTxt(lista[lista.length - 1].anioNum)}` : L('No hay piezas con año', 'No dated pieces')}</p></div></div>
   <div class="tl-barra"><div class="wrap">
     <div class="seg" role="group" aria-label="${L('Tipo de pieza', 'Type')}">${FAM.map(([k, t]) => `<button type="button" data-fam="${esc(k)}" class="${k === fam ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <button type="button" class="tlh-btn ${hist ? 'on' : ''}" id="tlhBtn" aria-pressed="${hist}" title="${L('Mostrar u ocultar los hechos históricos', 'Show or hide historical events')}">📜 ${L('Historia', 'History')}</button>
     <nav class="tl-saltos" aria-label="${L('Ir al siglo', 'Go to century')}">${siglos.map(([sg]) => `<a href="#" data-ir="sg-${norm(sg).replace(/[^a-z0-9]+/g, '-')}">${esc(LANG === 'en' ? tSiglo(sg).replace(' century', '') : sg.replace('Siglo ', ''))}</a>`).join('')}${sinFecha.length ? `<a href="#" data-ir="sg-sin-fecha">${L('Sin fecha', 'Undated')}</a>` : ''}</nav>
   </div></div>
-  <div class="wrap tl">
-    ${siglos.map(seccion).join('')}
-    ${sinFecha.length ? `<section class="tl-siglo" id="sg-sin-fecha"><div class="tl-head"><h2>${L('Sin fecha', 'Undated')}</h2><span>${nP(sinFecha.length)}</span></div><div class="tl-anio"><div class="tl-marca"><span>—</span></div><div class="tl-piezas">${sinFecha.map(item).join('')}</div></div></section>` : ''}
+  <div class="wrap tl${hist ? ' tlx' : ''}">
+    ${hist && siglos.length ? `<div class="tlx-cab"><span>📜 ${L('Contexto histórico', 'Historical context')}</span><span>${L('Piezas de la colección', 'Pieces in the collection')}</span></div>` : ''}
+    ${siglos.map(fila).join('')}
+    ${sinFecha.length ? `${hist ? '<div class="tlx-fila"><div></div>' : ''}<section class="tl-siglo" id="sg-sin-fecha"><div class="tl-head"><h2>${L('Sin fecha', 'Undated')}</h2><span>${nP(sinFecha.length)}</span></div><div class="tl-anio"><div class="tl-marca"><span>—</span></div><div class="tl-piezas">${sinFecha.map(item).join('')}</div></div></section>${hist ? '</div>' : ''}` : ''}
     ${!base.length ? `<div class="empty">${L('No hay piezas de este tipo.', 'There are no pieces of this type.')}</div>` : ''}
   </div>`;
   $$('[data-fam]', app).forEach(b => b.onclick = () => { history.replaceState(null, '', '#/cronologia' + (b.dataset.fam ? '?f=' + encodeURIComponent(b.dataset.fam) : '')); vistaCronologia(app, ruta().q); });
   $$('[data-ir]', app).forEach(a => a.onclick = e => { e.preventDefault(); const t = document.getElementById(a.dataset.ir); if (t) window.scrollTo({top:t.getBoundingClientRect().top + scrollY - 140, behavior:'smooth'}); });
+  $('#tlhBtn', app).onclick = () => { try{ localStorage.setItem('cn-hist', hist ? '0' : '1'); }catch{} vistaCronologia(app, ruta().q); };
+  if (hist){ requestAnimationFrame(colocarHechos); if (document.fonts) document.fonts.ready.then(() => { if (document.querySelector('.tlx-fila')) colocarHechos(); }); }
 }
+/* ---------- Hechos históricos para la línea del tiempo (columna izquierda) ----------
+   [año, países (código ISO numérico, «W» = de alcance general), texto en español, texto en inglés, importancia 1-3] */
+const HECHOS = [
+  [-776, 'W 300', 'Primeros Juegos Olímpicos en Olimpia', 'First Olympic Games at Olympia', 2],
+  [-650, 'W 300 792', 'Las primeras monedas se acuñan en Lidia (Asia Menor) y en las ciudades griegas de Jonia', 'The first coins are struck in Lydia (Asia Minor) and the Greek cities of Ionia', 3],
+  [-594, '300', 'Reformas de Solón en Atenas', 'Solon’s reforms in Athens', 1],
+  [-509, '380', 'Fundación de la República romana', 'Founding of the Roman Republic', 3],
+  [-490, '300', 'Batalla de Maratón: Atenas vence a los persas', 'Battle of Marathon: Athens defeats the Persians', 2],
+  [-480, '300', 'Batallas de las Termópilas y de Salamina', 'Battles of Thermopylae and Salamis', 2],
+  [-447, '300', 'Comienza la construcción del Partenón de Atenas', 'Construction of the Parthenon in Athens begins', 2],
+  [-431, '300', 'Guerra del Peloponeso entre Atenas y Esparta', 'Peloponnesian War between Athens and Sparta', 2],
+  [-399, '300', 'Muerte de Sócrates', 'Death of Socrates', 1],
+  [-336, 'W 300', 'Alejandro Magno, rey de Macedonia', 'Alexander the Great becomes king of Macedon', 3],
+  [-323, '300', 'Muerte de Alejandro Magno: nacen los reinos helenísticos', 'Death of Alexander the Great: the Hellenistic kingdoms are born', 2],
+  [-270, '380 300', 'Hierón II, rey de Siracusa (Sicilia)', 'Hiero II becomes king of Syracuse (Sicily)', 1],
+  [-264, '380', 'Comienza la primera guerra púnica entre Roma y Cartago', 'The First Punic War between Rome and Carthage begins', 2],
+  [-237, '724', 'Los cartagineses de Amílcar Barca se establecen en Hispania', 'Hamilcar Barca’s Carthaginians settle in Hispania', 2],
+  [-218, '724 380', 'Segunda guerra púnica: Aníbal cruza los Alpes y Roma desembarca en Ampurias', 'Second Punic War: Hannibal crosses the Alps and Rome lands at Emporion', 3],
+  [-211, '380', 'Roma crea el denario de plata', 'Rome introduces the silver denarius', 3],
+  [-206, '724', 'Fundación de Itálica, primera ciudad romana de Hispania', 'Founding of Italica, the first Roman city in Hispania', 2],
+  [-197, '724', 'Hispania se divide en dos provincias: Citerior y Ulterior', 'Hispania is divided into two provinces: Citerior and Ulterior', 1],
+  [-146, '380 300', 'Roma destruye Cartago y Corinto; Grecia pasa a ser romana', 'Rome destroys Carthage and Corinth; Greece becomes Roman', 2],
+  [-133, '724', 'Caída de Numancia', 'Fall of Numantia', 2],
+  [-44, 'W 380', 'Asesinato de Julio César', 'Assassination of Julius Caesar', 3],
+  [-27, 'W 380', 'Augusto, primer emperador romano', 'Augustus becomes the first Roman emperor', 3],
+  [-19, '724', 'Fin de las guerras cántabras: toda Hispania es romana', 'End of the Cantabrian Wars: all of Hispania is Roman', 1],
+  [14, '380', 'Muere Augusto; Tiberio le sucede', 'Augustus dies; Tiberius succeeds him', 1],
+  [41, '380', 'Claudio sucede a Calígula como emperador', 'Claudius succeeds Caligula as emperor', 1],
+  [64, '380', 'Gran incendio de Roma en tiempos de Nerón', 'Great Fire of Rome under Nero', 2],
+  [69, '380', 'Año de los cuatro emperadores: Galba, Otón, Vitelio y Vespasiano', 'Year of the Four Emperors: Galba, Otho, Vitellius and Vespasian', 2],
+  [79, '380', 'La erupción del Vesubio sepulta Pompeya', 'The eruption of Vesuvius buries Pompeii', 2],
+  [98, '380 724', 'Trajano, nacido en Itálica, primer emperador de origen hispano', 'Trajan, born in Italica, the first emperor from Hispania', 3],
+  [117, '380 724', 'Muere Trajano con el Imperio en su máxima extensión; le sucede Adriano', 'Trajan dies with the Empire at its greatest extent; Hadrian succeeds him', 2],
+  [212, '380', 'Edicto de Caracalla: ciudadanía romana para los hombres libres del Imperio', 'Edict of Caracalla: Roman citizenship for all free men of the Empire', 2],
+  [235, '380', 'Comienza la crisis del siglo III', 'The Crisis of the Third Century begins', 2],
+  [270, '380', 'Aureliano reunifica el Imperio (270-275)', 'Aurelian reunifies the Empire (270-275)', 1],
+  [284, '380', 'Diocleciano emperador: nace la tetrarquía', 'Diocletian becomes emperor: the Tetrarchy is born', 2],
+  [301, '380', 'Edicto de Precios Máximos de Diocleciano', 'Diocletian’s Edict on Maximum Prices', 1],
+  [313, 'W 380', 'Edicto de Milán: libertad de culto para los cristianos', 'Edict of Milan: freedom of worship for Christians', 2],
+  [330, 'W 792', 'Constantino funda Constantinopla, nueva capital del Imperio', 'Constantine founds Constantinople, the Empire’s new capital', 3],
+  [395, '380 792', 'División definitiva del Imperio en Oriente y Occidente', 'Final division of the Empire into East and West', 2],
+  [409, '724', 'Suevos, vándalos y alanos entran en Hispania', 'Suebi, Vandals and Alans enter Hispania', 2],
+  [476, 'W 380', 'Fin del Imperio romano de Occidente', 'Fall of the Western Roman Empire', 3],
+  [507, '724', 'Tras la batalla de Vouillé, el reino visigodo se centra en Hispania', 'After the Battle of Vouillé, the Visigothic kingdom centres on Hispania', 1],
+  [527, '792', 'Justiniano, emperador de Bizancio', 'Justinian becomes Byzantine emperor', 2],
+  [589, '724', 'III Concilio de Toledo: Recaredo se convierte al catolicismo', 'Third Council of Toledo: Reccared converts to Catholicism', 2],
+  [711, '724', 'Los musulmanes cruzan el Estrecho: fin del reino visigodo', 'Muslims cross the Strait: end of the Visigothic kingdom', 3],
+  [722, '724', 'Batalla de Covadonga', 'Battle of Covadonga', 2],
+  [756, '724', 'Abd al-Rahman I funda el emirato independiente de Córdoba', 'Abd al-Rahman I founds the independent Emirate of Córdoba', 3],
+  [800, 'W 250 276', 'Carlomagno, coronado emperador en Roma', 'Charlemagne is crowned emperor in Rome', 3],
+  [929, '724', 'Abd al-Rahman III proclama el califato de Córdoba', 'Abd al-Rahman III proclaims the Caliphate of Córdoba', 3],
+  [1031, '724', 'Fin del califato de Córdoba: los reinos de taifas', 'End of the Caliphate of Córdoba: the taifa kingdoms', 2],
+  [1066, '826', 'Batalla de Hastings: conquista normanda de Inglaterra', 'Battle of Hastings: Norman conquest of England', 2],
+  [1085, '724', 'Alfonso VI de Castilla conquista Toledo', 'Alfonso VI of Castile conquers Toledo', 2],
+  [1086, '724', 'Los almorávides llegan a la Península (batalla de Sagrajas)', 'The Almoravids arrive in Iberia (Battle of Sagrajas)', 1],
+  [1096, 'W', 'Primera cruzada', 'First Crusade', 2],
+  [1137, '724', 'Unión dinástica de Aragón y Cataluña', 'Dynastic union of Aragon and Catalonia', 1],
+  [1143, '620', 'Tratado de Zamora: Portugal se independiza', 'Treaty of Zamora: Portugal becomes independent', 2],
+  [1147, '724', 'Los almohades dominan al-Ándalus', 'The Almohads take control of al-Andalus', 1],
+  [1212, '724', 'Batalla de las Navas de Tolosa', 'Battle of Las Navas de Tolosa', 3],
+  [1248, '724', 'Fernando III conquista Sevilla', 'Ferdinand III conquers Seville', 2],
+  [1252, '380', 'Florencia acuña el florín de oro', 'Florence strikes the gold florin', 2],
+  [1284, '380', 'Venecia acuña el ducado de oro', 'Venice strikes the gold ducat', 1],
+  [1337, '250 826', 'Comienza la guerra de los Cien Años', 'The Hundred Years’ War begins', 2],
+  [1348, 'W', 'La peste negra asola Europa', 'The Black Death ravages Europe', 3],
+  [1369, '724', 'Enrique II de Trastámara, rey de Castilla', 'Henry II of Trastámara becomes king of Castile', 1],
+  [1453, 'W 792', 'Caída de Constantinopla en manos otomanas', 'Fall of Constantinople to the Ottomans', 3],
+  [1455, 'W 276', 'Gutenberg imprime su Biblia: comienza la era de la imprenta', 'Gutenberg prints his Bible: the age of printing begins', 2],
+  [1469, '724', 'Boda de Isabel de Castilla y Fernando de Aragón', 'Marriage of Isabella of Castile and Ferdinand of Aragon', 2],
+  [1492, 'W 724', 'Toma de Granada y primer viaje de Colón a América', 'Fall of Granada and Columbus’s first voyage to America', 3],
+  [1497, '724', 'Pragmática de Medina del Campo: reforma monetaria de los Reyes Católicos', 'Pragmatic of Medina del Campo: monetary reform of the Catholic Monarchs', 2],
+  [1516, '724', 'Carlos I, rey de España (emperador desde 1519)', 'Charles I becomes king of Spain (emperor from 1519)', 2],
+  [1517, '276', 'Lutero inicia la Reforma protestante', 'Luther starts the Protestant Reformation', 2],
+  [1519, 'W 724', 'Primera vuelta al mundo: expedición de Magallanes y Elcano (1519-1522)', 'First circumnavigation: the Magellan–Elcano expedition (1519-1522)', 3],
+  [1521, '484 724', 'Hernán Cortés conquista Tenochtitlan', 'Hernán Cortés conquers Tenochtitlan', 2],
+  [1535, '484 724', 'Se funda la Casa de Moneda de México, la primera de América', 'The Mexico City Mint is founded, the first in the Americas', 3],
+  [1545, '724 068', 'Descubrimiento de la plata del cerro de Potosí', 'Discovery of the silver of Potosí', 2],
+  [1556, '724', 'Felipe II, rey de España', 'Philip II becomes king of Spain', 2],
+  [1561, '724', 'Madrid, sede de la corte', 'Madrid becomes the seat of the court', 1],
+  [1571, '724 380', 'Batalla de Lepanto', 'Battle of Lepanto', 2],
+  [1580, '724 620', 'Unión de las coronas de España y Portugal', 'Union of the crowns of Spain and Portugal', 2],
+  [1588, '724 826', 'Fracaso de la Gran Armada contra Inglaterra', 'Failure of the Spanish Armada against England', 2],
+  [1609, '724', 'Expulsión de los moriscos (1609-1614)', 'Expulsion of the Moriscos (1609-1614)', 1],
+  [1618, 'W 276 040', 'Comienza la guerra de los Treinta Años', 'The Thirty Years’ War begins', 2],
+  [1640, '724 620', 'Portugal recupera su independencia; revuelta de Cataluña', 'Portugal regains independence; revolt of Catalonia', 2],
+  [1648, '528 724', 'Paz de Westfalia: España reconoce la independencia de las Provincias Unidas', 'Peace of Westphalia: Spain recognises the independence of the Dutch Republic', 2],
+  [1700, '724', 'Muere Carlos II; Felipe V, primer rey Borbón', 'Charles II dies; Philip V, the first Bourbon king', 3],
+  [1707, '826', 'Acta de Unión: nace el Reino de Gran Bretaña', 'Acts of Union: the Kingdom of Great Britain is born', 1],
+  [1713, '724', 'Tratado de Utrecht: España pierde Gibraltar y Menorca', 'Treaty of Utrecht: Spain loses Gibraltar and Minorca', 2],
+  [1721, '643', 'Pedro I el Grande, emperador de Rusia', 'Peter the Great becomes emperor of Russia', 1],
+  [1732, '484 724', 'Empieza en México la acuñación del real de a ocho «columnario»', 'Mexico begins striking the "pillar" eight reales', 2],
+  [1759, '724', 'Carlos III, rey de España', 'Charles III becomes king of Spain', 1],
+  [1772, '724 484', 'Reforma monetaria: el busto del rey sustituye a las columnas en la plata americana', 'Monetary reform: the king’s bust replaces the pillars on American silver', 1],
+  [1776, 'W 840', 'Declaración de independencia de los Estados Unidos', 'United States Declaration of Independence', 3],
+  [1789, 'W 250', 'Revolución francesa', 'French Revolution', 3],
+  [1792, '840', 'Ley de acuñación: nace la Casa de la Moneda de los Estados Unidos', 'Coinage Act: the United States Mint is created', 1],
+  [1804, '250', 'Napoleón, emperador de los franceses', 'Napoleon becomes Emperor of the French', 2],
+  [1805, '724 826', 'Batalla de Trafalgar', 'Battle of Trafalgar', 2],
+  [1808, '724', 'Guerra de la Independencia; José I Bonaparte, rey', 'Peninsular War; Joseph Bonaparte becomes king', 3],
+  [1810, '484', 'Grito de Dolores: comienza la independencia de México', 'Cry of Dolores: Mexico’s War of Independence begins', 2],
+  [1811, '862', 'Venezuela declara su independencia', 'Venezuela declares independence', 2],
+  [1812, '724', 'Constitución de Cádiz, «la Pepa»', 'Constitution of Cádiz, "La Pepa"', 3],
+  [1815, 'W 250 528', 'Waterloo y Congreso de Viena; nace el Reino de los Países Bajos', 'Waterloo and the Congress of Vienna; the Kingdom of the Netherlands is born', 2],
+  [1824, '724', 'Batalla de Ayacucho: fin del dominio español en Sudamérica', 'Battle of Ayacucho: end of Spanish rule in South America', 2],
+  [1830, '056', 'Independencia de Bélgica', 'Belgian independence', 2],
+  [1833, '724', 'Isabel II, reina; primera guerra carlista', 'Isabella II becomes queen; First Carlist War', 2],
+  [1837, '826', 'Victoria, reina del Reino Unido', 'Victoria becomes queen of the United Kingdom', 1],
+  [1848, 'W 040', 'Revoluciones de 1848; Francisco José, emperador de Austria', 'Revolutions of 1848; Franz Joseph becomes emperor of Austria', 1],
+  [1848, '724', 'Primer ferrocarril de la Península: Barcelona-Mataró', 'First railway in Spain: Barcelona–Mataró', 1],
+  [1852, '250', 'Napoleón III, emperador de los franceses', 'Napoleon III becomes Emperor of the French', 1],
+  [1861, '380', 'Unificación de Italia', 'Unification of Italy', 2],
+  [1861, '840', 'Guerra de Secesión (1861-1865)', 'American Civil War (1861-1865)', 2],
+  [1864, '484', 'Maximiliano de Habsburgo, emperador de México', 'Maximilian of Habsburg becomes emperor of Mexico', 1],
+  [1865, '250 056 380 756', 'Unión Monetaria Latina (Francia, Bélgica, Italia y Suiza)', 'Latin Monetary Union (France, Belgium, Italy and Switzerland)', 2],
+  [1867, '040', 'Compromiso austrohúngaro', 'Austro-Hungarian Compromise', 1],
+  [1868, '724', 'La Gloriosa destrona a Isabel II; nace la peseta', 'The Glorious Revolution deposes Isabella II; the peseta is born', 3],
+  [1869, 'W', 'Apertura del canal de Suez', 'Opening of the Suez Canal', 1],
+  [1870, '250 276', 'Guerra franco-prusiana; III República francesa', 'Franco-Prussian War; French Third Republic', 2],
+  [1871, '276', 'Unificación de Alemania: nace el Imperio alemán', 'Unification of Germany: the German Empire is born', 2],
+  [1871, '724', 'Amadeo I de Saboya, rey de España (1871-1873)', 'Amadeo I of Savoy becomes king of Spain (1871-1873)', 1],
+  [1873, '724', 'Primera República española', 'First Spanish Republic', 2],
+  [1874, '724', 'Restauración borbónica: Alfonso XII, rey', 'Bourbon Restoration: Alfonso XII becomes king', 2],
+  [1886, '724', 'Nace Alfonso XIII, rey desde su nacimiento; regencia de María Cristina', 'Alfonso XIII is born king; regency of Maria Christina', 2],
+  [1888, '724', 'Exposición Universal de Barcelona', 'Barcelona Universal Exposition', 2],
+  [1889, '250', 'Exposición Universal de París: la torre Eiffel', 'Paris Universal Exposition: the Eiffel Tower', 2],
+  [1898, '724 840', 'Guerra con Estados Unidos: España pierde Cuba, Puerto Rico y Filipinas', 'War with the United States: Spain loses Cuba, Puerto Rico and the Philippines', 3],
+  [1910, '484 620', 'Revolución mexicana; Portugal proclama la república', 'Mexican Revolution; Portugal becomes a republic', 1],
+  [1914, 'W', 'Primera Guerra Mundial (1914-1918)', 'First World War (1914-1918)', 3],
+  [1917, '643', 'Revolución rusa', 'Russian Revolution', 3],
+  [1923, '724', 'Dictadura de Primo de Rivera', 'Dictatorship of Primo de Rivera', 2],
+  [1929, '724', 'Exposiciones de Sevilla y Barcelona', 'Seville and Barcelona Expositions', 1],
+  [1929, 'W 840', 'Crac de la Bolsa de Nueva York', 'Wall Street Crash', 2],
+  [1929, '336 380', 'Pactos de Letrán: nace el Estado de la Ciudad del Vaticano', 'Lateran Treaty: Vatican City State is born', 2],
+  [1931, '724', 'Segunda República española', 'Second Spanish Republic', 3],
+  [1936, '724', 'Guerra Civil española (1936-1939)', 'Spanish Civil War (1936-1939)', 3],
+  [1939, 'W', 'Segunda Guerra Mundial (1939-1945)', 'Second World War (1939-1945)', 3],
+  [1939, '724', 'Fin de la Guerra Civil: Francisco Franco, jefe del Estado', 'End of the Civil War: Francisco Franco becomes head of state', 2],
+  [1945, 'W', 'Nace la ONU', 'The United Nations is founded', 1],
+  [1949, '276', 'Nacen la República Federal Alemana y la República Democrática Alemana', 'West Germany and East Germany are founded', 1],
+  [1955, '724', 'España ingresa en la ONU', 'Spain joins the United Nations', 1],
+  [1957, 'W 250 276 380 056 528', 'Tratado de Roma: nace la Comunidad Económica Europea', 'Treaty of Rome: the European Economic Community is born', 2],
+  [1959, '724', 'Plan de Estabilización', 'Stabilisation Plan', 1],
+  [1963, '336', 'Pablo VI, papa', 'Paul VI becomes pope', 1],
+  [1969, 'W', 'El hombre llega a la Luna', 'Man lands on the Moon', 2],
+  [1975, '724', 'Muere Franco; Juan Carlos I, rey', 'Franco dies; Juan Carlos I becomes king', 3],
+  [1978, '724', 'Constitución española', 'Spanish Constitution', 3],
+  [1978, '336', 'Juan Pablo II, papa', 'John Paul II becomes pope', 1],
+  [1982, '724', 'Mundial de fútbol en España', 'Football World Cup in Spain', 1],
+  [1986, '724 620', 'España y Portugal entran en la Comunidad Europea', 'Spain and Portugal join the European Community', 2],
+  [1989, 'W 276', 'Caída del muro de Berlín', 'Fall of the Berlin Wall', 3],
+  [1991, '643', 'Disolución de la URSS', 'Dissolution of the USSR', 2],
+  [1992, '724', 'Juegos Olímpicos de Barcelona y Exposición Universal de Sevilla', 'Barcelona Olympic Games and Seville Expo', 2],
+  [2002, 'W 724 250 276 380', 'El euro entra en circulación', 'Euro banknotes and coins enter circulation', 3],
+  [2014, '724', 'Felipe VI, rey de España', 'Felipe VI becomes king of Spain', 2],
+  [2020, 'W', 'Pandemia de COVID-19', 'COVID-19 pandemic', 1],
+];
+
+/* ---------- Historia: personajes de las piezas (biografías de Wikipedia preparadas en la aplicación) ---------- */
+const claveP = n => norm(n).replace(/\s+/g, ' ');
+let HIST = new Map(), OCULTOS = new Set();                       // clave → {titulo, desc, bio, img, url, en}
+function nombresDe(p){
+  const l = String(p.personajes || p.gobernante || '').split(/\s*;\s*/).map(x => x.trim()).filter(x => x.length > 1);
+  return [...new Map(l.map(n => [claveP(n), n])).values()];
+}
+const titP = t => String(t || '').toLowerCase().replace(/(^|[\s(«"'-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/\b(I{1,3}|IV|V|VI{1,3}|IX|X{1,3}|XI{1,3}|XIV|XV|XVI{1,3}|XIX|XX)\b/gi, m => m.toUpperCase()).replace(/\b(De|Del|La|Las|Los|Y|El|Al)\b/g, m => m.toLowerCase());
+/** Personas que aparecen en las piezas publicadas, con sus piezas, de la más antigua a la más moderna */
+function personas(){
+  const m = new Map();
+  for (const p of P) for (const n of nombresDe(p)){
+    const k = claveP(n); const e = m.get(k) || {k, nombre:n, piezas:[], min:null};
+    e.piezas.push(p); if (p.anioNum != null && (e.min == null || p.anioNum < e.min)) e.min = p.anioNum;
+    m.set(k, e);
+  }
+  return [...m.values()].filter(e => !OCULTOS.has(e.k)).map(e => Object.assign(e, {h:HIST.get(e.k) || null}));
+}
+const enlacePersona = n => HIST.has(claveP(n)) ? `<a class="plink" href="#/historia?p=${encodeURIComponent(claveP(n))}" title="${L('Ver su biografía', 'See biography')}">${esc(n)}</a>` : esc(n);
+function vistaHistoria(app, q){
+  document.title = `${L('Historia', 'History')} · ${tituloSitio()}`;
+  const orden = q.get('orden') === 'az' ? 'az' : 'tiempo', buscar = q.get('q') || '', foco = q.get('p') || '';
+  let lista = personas();
+  const nombreVis = e => (e.h && (LANG === 'en' && e.h.en && e.h.en.titulo ? e.h.en.titulo : e.h.titulo)) || titP(e.nombre);
+  if (buscar){ const t = norm(buscar).split(/\s+/).filter(Boolean); lista = lista.filter(e => { const s = norm([e.nombre, nombreVis(e), e.h && e.h.desc, e.h && e.h.bio, e.h && e.h.en && e.h.en.bio].join(' ')); return t.every(w => s.includes(w)); }); }
+  lista.sort(orden === 'az' ? (a, b) => nombreVis(a).localeCompare(nombreVis(b), LOC()) : (a, b) => (a.min ?? 99999) - (b.min ?? 99999) || nombreVis(a).localeCompare(nombreVis(b), LOC()));
+  const total = personas().length, conBio = personas().filter(e => e.h).length;
+  const tarjeta = e => {
+    const h = e.h || {}, en = LANG === 'en' && h.en ? h.en : null;
+    const bio = en ? en.bio : h.bio, desc = en && en.desc ? en.desc : h.desc, url = en && en.url ? en.url : h.url;
+    const soloEs = LANG === 'en' && h.bio && !en;
+    const anios = e.piezas.map(p => p.anioNum).filter(x => x != null).sort((a, b) => a - b);
+    const rango = anios.length ? (anios[0] === anios[anios.length - 1] ? anioTxt(anios[0]) : `${anioTxt(anios[0])} – ${anioTxt(anios[anios.length - 1])}`) : '';
+    const ini = nombreVis(e).replace(/^(san|santa|papa|rey|reina)\s+/i, '').slice(0, 1).toUpperCase();
+    return `<article class="hp-card${e.k === foco ? ' foco' : ''}" id="hp-${esc(e.k.replace(/[^a-z0-9]+/g, '-'))}">
+      <div class="hp-retrato">${h.img ? `<img src="${esc(h.img)}" alt="${esc(nombreVis(e))}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;hp-ini&quot;>${esc(ini)}</span>'">` : `<span class="hp-ini">${esc(ini)}</span>`}</div>
+      <div class="hp-cuerpo">
+        <h2>${esc(nombreVis(e))}</h2>
+        ${desc ? `<p class="hp-desc">${esc(desc)}</p>` : ''}
+        ${bio ? `<p class="hp-bio">${esc(bio)}${soloEs ? ` <span class="hp-nota">(${L('en español', 'in Spanish')})</span>` : ''}</p><button type="button" class="hp-mas" hidden>${L('Leer más', 'Read more')}</button>` : `<p class="hp-bio sin">${L('Personaje que aparece en piezas de la colección.', 'A figure who appears on pieces in the collection.')}</p>`}
+        <div class="hp-piezas">${e.piezas.slice(0, 6).map(p => `<a href="#/pieza/${p.id}" title="${esc(titulo(p) + ' · ' + subtitulo(p))}">${p.mini ? `<img src="${esc(p.mini)}" alt="" loading="lazy" decoding="async">` : `<span>${esc(p.valor || '?')}</span>`}</a>`).join('')}</div>
+        <div class="hp-pie"><a href="#/catalogo?q=${encodeURIComponent(e.nombre)}">${e.piezas.length === 1 ? L('Ver su pieza', 'See the piece') : L(`Ver sus ${e.piezas.length} piezas`, `See the ${e.piezas.length} pieces`)} →</a>${rango ? `<span>${rango}</span>` : ''}${url ? `<a class="hp-fuente" href="${esc(url)}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ''}</div>
+      </div></article>`;
+  };
+  const grupos = orden === 'az' ? [['', lista]] : agrupar(lista, e => e.min == null ? '' : siglo(e.min));
+  app.innerHTML = `
+  <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="#/">${L('Inicio', 'Home')}</a> › ${L('Historia', 'History')}</div><h1>${L('Historia', 'History')}</h1>
+    <p>${L('Reyes, emperadores, papas y otros personajes que aparecen en las monedas, medallas y billetes de la colección, con una breve biografía.', 'Kings, emperors, popes and other figures who appear on the coins, medals and banknotes of the collection, with a short biography.')}</p></div></div>
+  <div class="hp-barra"><div class="wrap">
+    <label class="hp-buscar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="hpQ" value="${esc(buscar)}" placeholder="${L('Buscar un personaje…', 'Search for a figure…')}" aria-label="${L('Buscar', 'Search')}"></label>
+    <div class="seg" role="group" aria-label="${L('Orden', 'Order')}"><button type="button" data-orden="tiempo" class="${orden === 'tiempo' ? 'on' : ''}">${L('Por época', 'By period')}</button><button type="button" data-orden="az" class="${orden === 'az' ? 'on' : ''}">A–Z</button></div>
+    <span class="hp-cuenta">${L(`${total} personajes`, `${total} figures`)}${conBio < total ? '' : ''}</span>
+  </div></div>
+  <div class="wrap hp">
+    ${grupos.map(([g, l]) => `${g ? `<div class="hp-grupo"><h2>${esc(tSiglo(g))}</h2></div>` : ''}<div class="hp-grid">${l.map(tarjeta).join('')}</div>`).join('')}
+    ${!lista.length ? `<div class="empty">${buscar ? L('Ningún personaje coincide con la búsqueda.', 'No figure matches your search.') : L('Todavía no hay personajes.', 'There are no figures yet.')}</div>` : ''}
+    ${HIST.size ? `<p class="hp-creditos">${L('Biografías y retratos: Wikipedia, con licencia', 'Biographies and portraits: Wikipedia, licensed under')} <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.${LANG}" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>` : ''}
+  </div>`;
+  const nav = (k, v) => { const p = ruta().q; if (v) p.set(k, v); else p.delete(k); p.delete('p'); history.replaceState(null, '', '#/historia' + (p.toString() ? '?' + p : '')); vistaHistoria(app, ruta().q); };
+  $$('[data-orden]', app).forEach(b => b.onclick = () => nav('orden', b.dataset.orden === 'az' ? 'az' : ''));
+  let tq; $('#hpQ', app).addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { nav('q', e.target.value.trim()); const i = $('#hpQ'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 350); });
+  // «Leer más» solo donde el texto se corta
+  requestAnimationFrame(() => $$('.hp-bio', app).forEach(b => { const btn = b.nextElementSibling; if (btn && btn.classList.contains('hp-mas') && b.scrollHeight > b.clientHeight + 4){ btn.hidden = false; btn.onclick = () => { b.classList.toggle('abierta'); btn.textContent = b.classList.contains('abierta') ? L('Leer menos', 'Read less') : L('Leer más', 'Read more'); }; } }));
+  if (foco){ const el = app.querySelector('.hp-card.foco'); if (el) setTimeout(() => window.scrollTo({top:el.getBoundingClientRect().top + scrollY - 150, behavior:'smooth'}), 60); }
+}
+
+/* ---------- Línea del tiempo: columna de contexto histórico ---------- */
+const sigloRango = y => { if (y < 0){ const c = Math.floor((-y - 1) / 100) + 1; return [-c * 100, -(c - 1) * 100 - 1]; } const c = Math.floor((Math.max(y, 1) - 1) / 100) + 1; return [(c - 1) * 100 + 1, c * 100]; };
+let HECHOS_ISOS = null;
+function hechosDe(y0, filas){
+  if (!HECHOS_ISOS){ HECHOS_ISOS = new Set(['W']); P.forEach(p => { const i = isoDe(p.pais); if (i) HECHOS_ISOS.add(i); }); }
+  const [a, b] = sigloRango(y0);
+  const cand = HECHOS.filter(h => h[0] >= a && h[0] <= b).map(h => { const isos = h[1].split(' '); const propio = isos.some(i => i !== 'W' && HECHOS_ISOS.has(i)); return {h, ok:propio || isos.includes('W'), s:h[4] * 10 + (propio ? 6 : 0)}; }).filter(x => x.ok);
+  const max = Math.max(3, Math.min(10, 2 + filas * 2));
+  return cand.sort((x, y) => y.s - x.s).slice(0, max).map(x => x.h).sort((x, y) => x[0] - y[0]);
+}
+const histVisible = () => { try{ return localStorage.getItem('cn-hist') !== '0'; }catch{ return true; } };
+const esMovil = () => matchMedia('(max-width: 900px)').matches;
+function colocarHechos(){
+  const movil = esMovil();
+  $$('.tlx-fila').forEach(f => {
+    const sec = f.querySelector('.tl-siglo'), col = f.querySelector('.tlh-col'), det = f.querySelector('.tlh');
+    if (!sec || !col) return;
+    const evs = [...col.querySelectorAll('.tlh-ev')];
+    if (movil){ col.style.height = ''; evs.forEach(e => e.style.top = ''); return; }
+    if (det && !det.open) det.open = true;
+    const base = col.getBoundingClientRect().top, filas = [...sec.querySelectorAll('.tl-anio[data-a]')].map(el => ({a:+el.dataset.a, top:el.getBoundingClientRect().top - base}));
+    let fin = 0;
+    for (const e of evs){
+      const y = +e.dataset.a; let t = filas.length ? filas[0].top : 0;
+      for (const r of filas) if (r.a <= y) t = r.top;
+      t = Math.max(t, fin ? fin + 10 : 0);
+      e.style.top = t + 'px'; fin = t + e.offsetHeight;
+    }
+    col.style.height = fin + 'px';
+  });
+}
+let tColocar; window.addEventListener('resize', () => { clearTimeout(tColocar); tColocar = setTimeout(() => { if (document.querySelector('.tlx-fila')) colocarHechos(); }, 150); });
+
 
 /* ---------- Contacto: formulario que llega por correo sin publicar la dirección (Web3Forms) ---------- */
 const FORM_URL = window.__FORM_URL || 'https://api.web3forms.com/submit';
@@ -1363,6 +1692,9 @@ window.__arrancar = function(){
   BYID = new Map(P.map(p => [p.id, p]));
   ULTIMA = P.slice().sort(ORDENES.relevancia[1]).map(p => p.id);
   $('#navContacto').hidden = !CFG.email && !CFG.contacto && !CFG.formulario;
+  OCULTOS = new Set((window.HISTORIA || []).filter(h => h.oculto).map(h => claveP(h.nombre || h.k)));
+  HIST = new Map((window.HISTORIA || []).filter(h => !h.oculto && h.bio).map(h => [claveP(h.nombre || h.k), h])); HECHOS_ISOS = null;
+  $('#navHistoria').hidden = !P.some(p => nombresDe(p).some(n => !OCULTOS.has(claveP(n))));
   aplicarIdioma();
   Tienda.pintar();
   Fav.pintarContador();
